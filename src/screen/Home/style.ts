@@ -1,0 +1,71 @@
+import { StyleSheetCreate } from "../../utils/responsive_utils";
+
+const style = StyleSheetCreate({
+  container: {
+    padding: 32,
+  },
+  touchBox: {
+    width: 342,
+    height: 248,
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  iconImage: {
+    width: 126,
+    height: 100,
+  },
+  text: {
+    fontWeight: '600',
+    fontSize: 32,
+    color: '#FFFFFF',
+    marginTop: 22
+    // lineHeight: 46
+  },
+  imageBox: {
+    borderRadius: 16,
+    // marginTop: 32,
+    // marginHorizontal: 16,
+    overflow: 'hidden',
+    // paddingBottom: 30,
+  },
+  imageItem: {
+    flex: 1,
+    backgroundColor: 'red'
+  },
+  toastBox: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    // paddingVertical: 25,
+    paddingHorizontal: 20,
+  },
+  moreImageText: {
+    fontSize: 28,
+    lineHeight: 40,
+    color: '#FFFFFF',
+  },
+  tabBox: {
+    marginTop: 58
+  },
+  tabItemBox: {
+    marginBottom: 48
+  },
+  tabItemImage: {
+    width: 68,
+    height: 68
+  },
+  tabItemText: {
+    fontSize: 28,
+    color: '#CCC',
+    marginTop: 28,
+    textAlign: 'center',
+    // lineHeight: 40
+  },
+  tabItem: {
+    flex: 1
+  }
+})
+export default style
