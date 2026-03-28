@@ -3,6 +3,8 @@ import React, { useEffect } from 'react'
 import { Button, Provider } from '@ant-design/react-native'
 import currentTheme from './theme'
 import Home from './src/screen/Home/Index'
+import MyCenter from './src/screen/MyCenter'
+import MyProject from './src/screen/MyProject'
 
 const App = () => {
 
@@ -10,7 +12,7 @@ const App = () => {
     <SafeAreaView style={[styles.container, { paddingTop: StatusBar.currentHeight, backgroundColor: currentTheme.fill_body }]}>
       <StatusBar translucent backgroundColor={'transparent'} />
       <Provider theme={currentTheme}>
-        <Home />
+        <MyProject />
       </Provider>
       {/* <Button type="primary" onPressOut={() => console.log('111')}>primary</Button> */}
     </SafeAreaView>
