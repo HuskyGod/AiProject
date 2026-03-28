@@ -23,16 +23,27 @@ const CustomButton: FC<Props> = (props) => {
     props.onPressOut && props.onPressOut(...arge);
   }
 
-  return (
-    <TouchableOpacity onPressOut={onPress}>
+  const WarpBox: FC<{ children: React.ReactNode }> = ({ children }) => {
+    if (props.disable) {
+      return <View style={[styles.buttonBox, { backgroundColor: "#3D3D4F", height: adaptWidth(height), borderRadius: adaptWidth(borderRadius) }]}>{children}</View>
+    }
+    return (
       <LinearGradient
         colors={currentTheme.buttonColor}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={[styles.buttonBox, { height: adaptWidth(height), borderRadius: adaptWidth(borderRadius) }]}
       >
-        <Text style={[styles.title, { fontSize: adaptWidth(size) }]}>{props.title}</Text>
+        {children}
       </LinearGradient>
+    )
+  }
+
+  return (
+    <TouchableOpacity onPressOut={onPress}>
+      <WarpBox>
+        <Text style={[styles.title, props.disable ? { color: '#FEFEFE' } : null, { fontSize: adaptWidth(size) }]}>{props.title}</Text>
+      </WarpBox>
     </TouchableOpacity>
   )
 }
