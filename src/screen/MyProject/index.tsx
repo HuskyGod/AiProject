@@ -4,6 +4,8 @@ import { Flex, Tabs } from '@ant-design/react-native'
 import style from './style'
 import LinearGradient from 'react-native-linear-gradient'
 import { adaptWidth } from '../../utils/responsive_utils'
+import Empty from '../../component/Empty'
+import CustomButton from '../../component/Button'
 
 const Project: FC<{ type: 1 | 2 | 3 }> = ({ type }) => {
   const textList = useMemo(() => { 
@@ -90,9 +92,10 @@ const MyProject = () => {
         <Project type={3} />
         <Project type={3} />
       </Flex>
-      <View>
-        <Text style={{ color: '#fff' }}>Content of Second Tab</Text>
-      </View>
+      <Flex direction='column' style={{ height: '100%', paddingHorizontal: adaptWidth(48), overflow: 'hidden' }}>
+        <View style={{ height: '80%' }}><Empty /></View>
+        <View style={{ width: '100%' }}><CustomButton title='去创作' /></View>
+      </Flex>
       <View>
         <Text style={{ color: '#fff' }}>Content of Third Tab</Text>
       </View>
