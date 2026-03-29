@@ -30,6 +30,20 @@ const MyCenter = () => {
 
   return (
     <View>
+      {/* 头部 */}
+      <Flex justify='between' style={style.headerBox}>
+        <TouchableOpacity>
+          <Image source={require('../../assets/common/more.png')} style={style.headerIcon} />
+        </TouchableOpacity>
+        <Flex>
+          <TouchableOpacity style={[{ marginRight: adaptWidth(34) }]}>
+            <Image source={require('../../assets/common/setting.png')} style={style.headerIcon} />
+          </TouchableOpacity>
+          <TouchableOpacity>
+            <Image source={require('../../assets/common/reload.png')} style={style.headerIcon} />
+          </TouchableOpacity>
+        </Flex>
+      </Flex>
       {/* 用户信息 */}
       <Flex style={style.userInfo} direction='column' justify='center' align='center'>
         <View><Text style={style.userTitle}>LOOPY YA</Text></View>

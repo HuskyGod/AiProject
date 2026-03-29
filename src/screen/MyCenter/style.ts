@@ -1,6 +1,14 @@
 import { StyleSheetCreate } from "../../utils/responsive_utils";
 
 const style = StyleSheetCreate({
+  headerBox: {
+    paddingVertical: 10,
+    paddingHorizontal: 32,
+  },
+  headerIcon: {
+    width: 54,
+    height: 54,
+  },
   userInfo: {
     paddingTop: 40,
     paddingBottom: 77
