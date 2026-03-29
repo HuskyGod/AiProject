@@ -114,7 +114,7 @@ const MyCenter = () => {
         colors={currentTheme.colorLine}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        style={style.vipBox}
+        style={[style.vipBox, { marginBottom: adaptWidth(20) }]}
       >
         <Flex justify='between' align='center' style={style.vipBoxContent}>
           <View>
