@@ -1,6 +1,43 @@
 import { StyleSheetCreate } from "../../utils/responsive_utils";
 
 const style = StyleSheetCreate({
+  header: {
+    paddingHorizontal: 32,
+    paddingVertical: 20,
+  },
+  vipBox: {
+    width: 40,
+    height: 40,
+    marginRight: 26
+  },
+  headerText: {
+    fontSize: 28,
+    color: '#FFFFFF',
+  },
+  integrationWarp: {
+    backgroundColor: '#333',
+    borderRadius: 23,
+    position: 'absolute',
+    bottom: 20,
+    right: 32,
+  },
+  integrationBox: {
+    paddingVertical: 5,
+    paddingHorizontal: 15,
+  },
+  integrationBoxBorder: {
+    borderRightColor: '#010101',
+    borderRightWidth: 2,
+  },
+  integrationIcon: {
+    width: 30,
+    height: 30,
+    marginRight: 5
+  },
+  integrationText: {
+    fontSize: 24,
+    color: '#FFFFFF',
+  },
   container: {
     padding: 32,
   },
