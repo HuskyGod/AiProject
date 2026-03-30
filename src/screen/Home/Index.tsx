@@ -1,15 +1,17 @@
 import { Image, ImageBackground, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import React, { useMemo, useRef } from 'react'
+import React, { useContext, useMemo, useRef } from 'react'
 import style from './style'
 import { Carousel, Flex, Icon, ViewProps } from '@ant-design/react-native'
 import { adaptHeight, adaptWidth } from '../../utils/responsive_utils'
 import { useNavigation } from '@react-navigation/native'
+import UserContext from '../../context/userInfo'
 
 const Home = () => {
   const navigation = useNavigation();
   const [height, setHeight] = React.useState(0)
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const carouselRef = useRef(null);
+  const userInfo = useContext(UserContext)
 
   const list = useMemo(() => {
     return [
@@ -85,12 +87,12 @@ const Home = () => {
           {/* 临时的 */}
           <Flex style={[style.integrationBox, style.integrationBoxBorder]}>
             <Image source={require('../../assets/home/temporary.png')} style={style.integrationIcon} />
-            <Text style={style.integrationText}>9999</Text>
+            <Text style={style.integrationText}>{userInfo.daily_score}</Text>
           </Flex>
           {/* 永久的 */}
           <Flex style={[style.integrationBox]}>
             <Image source={require('../../assets/home/everlasting.png')} style={style.integrationIcon} />
-            <Text style={style.integrationText}>9999</Text>
+            <Text style={style.integrationText}>{userInfo.long_score}</Text>
           </Flex>
         </Flex>
       </Flex>

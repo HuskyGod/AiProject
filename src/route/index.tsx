@@ -12,6 +12,7 @@ import currentTheme from '../../theme';
 import MyHeader from './MyHeader';
 import CreateAi from '../screen/CreateAi'
 import BecameVip from '../screen/BecameVip'
+import Login from '../screen/Login';
 
 // tab路由
 const tabNavigator = createBottomTabNavigator({
@@ -23,6 +24,7 @@ const tabNavigator = createBottomTabNavigator({
 });
 
 const RootStack = createNativeStackNavigator({
+  // initialRouteName: 'Login',
   initialRouteName: 'tab',
   screenOptions: {
     // header?: (props: NativeStackHeaderProps) => React.ReactNode;
@@ -33,6 +35,7 @@ const RootStack = createNativeStackNavigator({
     MyProject: { screen: Warp(MyProject, false), options: { title: '我的作品' } },
     CreateAi: { screen: Warp(CreateAi, false), options: { title: '' } },
     BecameVip: { screen: Warp(BecameVip, false), options: { title: '' } },
+    Login: { screen: Warp(Login, false), options: { headerShown: false } },
   }
 })
 

@@ -3,15 +3,21 @@ import React, { useEffect } from 'react'
 import { Button, Provider } from '@ant-design/react-native'
 import currentTheme from './theme'
 import RouteView from './src/route'
+import { useLoginHook } from './src/hooks/login'
+import UserContext from './src/context/userInfo'
 
 const App = () => {
+  const userInfo = useLoginHook()
+
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: currentTheme.fill_body }]}>
-      <StatusBar translucent backgroundColor={'transparent'} />
-      <Provider theme={currentTheme}>
-        <RouteView />
-      </Provider>
-    </SafeAreaView>
+    <UserContext.Provider value={userInfo}>
+      <SafeAreaView style={[styles.container, { backgroundColor: currentTheme.fill_body }]}>
+        <StatusBar translucent backgroundColor={'transparent'} />
+        <Provider theme={currentTheme}>
+          <RouteView />
+        </Provider>
+      </SafeAreaView>
+    </UserContext.Provider>
   )
 }
 

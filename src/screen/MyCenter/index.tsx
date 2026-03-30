@@ -1,15 +1,19 @@
 import { Image, ImageBackground, Text, TouchableOpacity, View } from 'react-native'
-import React from 'react'
-import { Flex, Icon } from '@ant-design/react-native'
+import React, { useContext } from 'react'
+import { Flex, Icon, Toast } from '@ant-design/react-native'
 import style from './style'
 import CustomButton from '../../component/Button'
 import LinearGradient from 'react-native-linear-gradient'
 import currentTheme from '../../../theme'
 import { adaptWidth } from '../../utils/responsive_utils'
 import { useNavigation } from '@react-navigation/native'
+import UserContext from '../../context/userInfo'
+import Clipboard from '@react-native-clipboard/clipboard'
+import { checkIn } from '../../service/huanlian'
 
 const MyCenter = () => {
   const navigation = useNavigation();
+  const userInfo = useContext(UserContext)
   const list = [
     {
       title: '我的作品',
@@ -30,8 +34,16 @@ const MyCenter = () => {
     {
       title: '签到领积分',
       icon: require('../../assets/myCenter/signIn.png'),
+      onClick: () => {
+        checkIn()
+      }
     },
   ];
+
+  const copyToClipboard = () => {
+    Clipboard.setString(userInfo.uid!);
+    Toast.info('复制成功');
+  };
 
   return (
     <View>
@@ -53,8 +65,8 @@ const MyCenter = () => {
       <Flex style={style.userInfo} direction='column' justify='center' align='center'>
         <View><Text style={style.userTitle}>LOOPY YA</Text></View>
         <Flex align='center'>
-          <Text style={style.id}>ID：85987632</Text>
-          <TouchableOpacity><Image source={require('../../assets/myCenter/copy.png')} style={style.copy} /></TouchableOpacity>
+          <Text style={style.id}>ID：{userInfo.uid || '--'}</Text>
+          <TouchableOpacity onPress={copyToClipboard}><Image source={require('../../assets/myCenter/copy.png')} style={style.copy} /></TouchableOpacity>
         </Flex>
       </Flex>
       {/* 用户消费信息 */}
