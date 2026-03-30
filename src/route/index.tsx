@@ -7,9 +7,11 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import TabView from './tabView';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Warp from './warp';
-// import MyProject from './src/screen/MyProject'
-// import CreateAi from './src/screen/CreateAi'
-// import BecameVip from './src/screen/BecameVip'
+import MyProject from '../screen/MyProject'
+import currentTheme from '../../theme';
+import MyHeader from './MyHeader';
+import CreateAi from '../screen/CreateAi'
+import BecameVip from '../screen/BecameVip'
 
 // tab路由
 const tabNavigator = createBottomTabNavigator({
@@ -22,8 +24,15 @@ const tabNavigator = createBottomTabNavigator({
 
 const RootStack = createNativeStackNavigator({
   initialRouteName: 'tab',
+  screenOptions: {
+    // header?: (props: NativeStackHeaderProps) => React.ReactNode;
+    header: MyHeader
+  },
   screens: {
     tab: { screen: tabNavigator, options: { headerShown: false } },
+    MyProject: { screen: Warp(MyProject, false), options: { title: '我的作品' } },
+    CreateAi: { screen: Warp(CreateAi, false), options: { title: '' } },
+    BecameVip: { screen: Warp(BecameVip, false), options: { title: '' } },
   }
 })
 

@@ -8,8 +8,11 @@ const Warp = (Component: () => React.ReactNode, needPaddingTop = true) => {
     <Flex direction='column' style={{ height: '100%' }}>
       {/* 弄个高度占空间 */}
       <View style={{ width: '100%', backgroundColor: currentTheme.fill_body, height: needPaddingTop ? StatusBar.currentHeight : 0 }} />
-      <ScrollView style={{ width: '100%', flex: 1, backgroundColor: currentTheme.fill_body }}>
+      <ScrollView style={{ width: '100%', flex: 1, backgroundColor: currentTheme.fill_body, overflow: 'hidden' }}>
         <Component />
+        {/* <View style={{ height: '100%', backgroundColor: 'red' }}>
+          <Text>1</Text>
+        </View> */}
       </ScrollView>
     </Flex>
   )

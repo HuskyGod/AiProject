@@ -1,6 +1,16 @@
 import { StyleSheetCreate } from "../../utils/responsive_utils";
 
 const styles = StyleSheetCreate({
+  reloadIcon: {
+    marginRight: 5,
+    width: 54,
+    height: 54,
+  },
+  reloadText: {
+    fontSize: 28,
+    color: '#FFFFFF',
+    lineHeight: 30
+  },
   topBackgound: {
     position: 'absolute',
     left: 0,

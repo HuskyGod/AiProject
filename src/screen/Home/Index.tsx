@@ -3,8 +3,10 @@ import React, { useMemo, useRef } from 'react'
 import style from './style'
 import { Carousel, Flex, Icon, ViewProps } from '@ant-design/react-native'
 import { adaptHeight, adaptWidth } from '../../utils/responsive_utils'
+import { useNavigation } from '@react-navigation/native'
 
 const Home = () => {
+  const navigation = useNavigation();
   const [height, setHeight] = React.useState(0)
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const carouselRef = useRef(null);
@@ -97,14 +99,14 @@ const Home = () => {
         {/* 上边 */}
         <Flex justify="between">
           {/* 照相机 */}
-          <TouchableOpacity style={style.touchBox}>
-            <ImageBackground style={style.touchBox} source={require('../../assets/home/background.png')}>
+          <TouchableOpacity style={style.touchBox} onPress={() => navigation.navigate('CreateAi')}>
+            <ImageBackground style={style.touchBox} source={require('../../assets/home/background.png')} >
               <Image source={require('../../assets/home/camera.png')} style={style.iconImage} />
               <Text style={style.text}>AI 图片创作</Text>
             </ImageBackground>
           </TouchableOpacity>
           {/* 视频 */}
-          <TouchableOpacity style={style.touchBox}>
+          <TouchableOpacity style={style.touchBox} onPress={() => navigation.navigate('BecameVip')}>
             <ImageBackground style={style.touchBox} source={require('../../assets/home/background.png')}>
               <Image source={require('../../assets/home/video.png')} style={style.iconImage} />
               <Text style={style.text}>AI 视频创作</Text>

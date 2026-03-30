@@ -1,12 +1,14 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import React, { FC, useState } from 'react'
+import React, { FC, useEffect, useState } from 'react'
 import styles from './style'
 import { Flex } from '@ant-design/react-native';
 import CustomButton from '../../component/Button';
 import { adaptWidth } from '../../utils/responsive_utils';
 import LinearGradient from 'react-native-linear-gradient';
+import { useNavigation } from '@react-navigation/native';
 
 const BecameVip = () => {
+  const navigation = useNavigation()
   const [selectedPrice, setSelectedPrice] = useState(0);
   const priceStepList = [
     { price: 4.88, title: '1天会员' },
@@ -21,6 +23,19 @@ const BecameVip = () => {
     "获得专属的下载加速，以及换脸任务排队优先处理",
     "如果想不限量使用视频功能，请联系客服开通视频包月套餐"
   ];
+
+  useEffect(() => {
+    navigation.setOptions({
+      rightIcon: (
+        <TouchableOpacity>
+          <Flex align='center'>
+            <View><Image source={require('../../assets/common/reload.png')} style={styles.reloadIcon} /></View>
+            <Text style={styles.reloadText}>恢复购买</Text>
+          </Flex>
+        </TouchableOpacity>
+      )
+    })
+  }, []);
 
   const Warp: FC<{ children: React.ReactNode, index: number }> = ({ children, index }) => {
     if (selectedPrice === index) {
@@ -48,6 +63,7 @@ const BecameVip = () => {
       <Image style={styles.topBackgound} source={require('../../assets/vip/background.png')} resizeMode="contain" />
       {/* 成为会员文案 */}
       <Flex direction='column' style={{ height: '100%' }}>
+        <View style={{ height: adaptWidth(130), width: '100%' }} />
         {/* 上边区域 */}
         <View style={styles.container}>
           <Text style={styles.title}>成为会员</Text>

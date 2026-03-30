@@ -6,13 +6,18 @@ import CustomButton from '../../component/Button'
 import LinearGradient from 'react-native-linear-gradient'
 import currentTheme from '../../../theme'
 import { adaptWidth } from '../../utils/responsive_utils'
+import { useNavigation } from '@react-navigation/native'
 
 const MyCenter = () => {
+  const navigation = useNavigation();
   const list = [
     {
       title: '我的作品',
       icon: require('../../assets/myCenter/project.png'),
-      value: '12'
+      value: '12',
+      onClick: () => {
+        navigation.navigate('MyProject', {});
+      }
     },
     {
       title: '联系客服',
@@ -94,7 +99,7 @@ const MyCenter = () => {
       <View style={style.listBox}>
         {
           list.map((item, index) => (
-            <TouchableOpacity key={`${index}`}>
+            <TouchableOpacity key={`${index}`} onPress={item.onClick}>
               <Flex style={[style.listItem, { borderTopColor: index === 0 ? 'transparent' : 'rgba(65, 65, 86, 1)' }]} justify='between' align='center'>
                 <Flex align='center'>
                   <Image source={item.icon} style={style.listItemImage} />
