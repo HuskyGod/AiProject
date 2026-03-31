@@ -1,21 +1,24 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import React, { FC, useEffect, useState } from 'react'
+import React, { FC, useEffect, useMemo, useState } from 'react'
 import styles from './style'
 import { Flex } from '@ant-design/react-native';
 import CustomButton from '../../component/Button';
 import { adaptWidth } from '../../utils/responsive_utils';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
+import { getPayProduct } from '../../service/payments';
+import { Pay } from '../../model/PayProduct';
 
 const BecameVip = () => {
   const navigation = useNavigation()
   const [selectedPrice, setSelectedPrice] = useState(0);
-  const priceStepList = [
-    { price: 4.88, title: '1天会员' },
-    { price: 8.88, title: '3天会员' },
-    { price: 88.88, title: '30会员' },
-    { price: 365, title: '365会员' },
-  ]
+  // const priceStepList = [
+  //   { price: 4.88, title: '1天会员' },
+  //   { price: 8.88, title: '3天会员' },
+  //   { price: 88.88, title: '30会员' },
+  //   { price: 365, title: '365会员' },
+  // ]
+  const [priceStepList, setPriceStepList] = useState<Pay[]>([])
   const list = [
     "需要会员功能不限量使用",
     "每日零点恢复每日积分，积分可以使用需要积分的功能，恢复数量：45",
@@ -24,7 +27,18 @@ const BecameVip = () => {
     "如果想不限量使用视频功能，请联系客服开通视频包月套餐"
   ];
 
+  const getPriceStepList = async () => {
+    console.log('111')
+    const result = await getPayProduct();
+    setPriceStepList(result.data.pay_product[0].pay_item)
+  }
+
+  const currentPrice = useMemo(() => {
+    return priceStepList[selectedPrice] || {}
+  }, [selectedPrice, priceStepList])
+
   useEffect(() => {
+    getPriceStepList()
     navigation.setOptions({
       rightIcon: (
         <TouchableOpacity>
@@ -84,17 +98,17 @@ const BecameVip = () => {
               <TouchableOpacity key={`${index}`} onPress={() => setSelectedPrice(index)}>
                 <Warp index={index}>
                   <Flex justify='between' align='center' style={[{ height: '100%' }]}>
-                    <Text style={styles.priceTitle}>{item.title}</Text>
+                    <Text style={styles.priceTitle}>{item.tip}</Text>
                     <Flex align='baseline'>
                       <Text style={styles.priceUnit}>¥</Text>
-                      <Text style={styles.priceText}>{item.price}</Text>
+                      <Text style={styles.priceText}>{item.price || 0}</Text>
                     </Flex>
                   </Flex>
                 </Warp>
               </TouchableOpacity>
             ))}
           </View>
-          <CustomButton title={`立即购买 ${priceStepList[selectedPrice].price}元`} />
+          {priceStepList.length ? (<CustomButton title={`立即购买 ${currentPrice.price || 0}元`} />) : null}
           <Flex justify='center' align='center' style={{ marginTop: adaptWidth(20) }}>
             <Text style={styles.agreementText}>我已同意</Text>
             <TouchableOpacity><Text style={styles.underlineText}>用户协议</Text></TouchableOpacity>

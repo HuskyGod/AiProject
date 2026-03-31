@@ -27,10 +27,10 @@ const MyCenter = () => {
       title: '联系客服',
       icon: require('../../assets/myCenter/customerService.png'),
     },
-    {
-      title: '看广告赚积分',
-      icon: require('../../assets/myCenter/advertising.png'),
-    },
+    // {
+    //   title: '看广告赚积分',
+    //   icon: require('../../assets/myCenter/advertising.png'),
+    // },
     {
       title: '签到领积分',
       icon: require('../../assets/myCenter/signIn.png'),
@@ -43,6 +43,10 @@ const MyCenter = () => {
   const copyToClipboard = () => {
     Clipboard.setString(userInfo.uid!);
     Toast.info('复制成功');
+  };
+
+  const onLinkBecameVip = () => {
+    navigation.navigate('BecameVip');
   };
 
   return (
@@ -103,7 +107,7 @@ const MyCenter = () => {
             <Text style={style.vipSubText}>获取您的专属服务 特权福利</Text>
           </View>
           <View style={style.vipButton}>
-            <CustomButton size='small' title="开通会员" />
+            <CustomButton onPressOut={onLinkBecameVip} size='small' title="开通会员" />
           </View>
         </Flex>
       </LinearGradient>
@@ -139,7 +143,7 @@ const MyCenter = () => {
             <Text style={style.vipSubText}>到期时间： 2026年02月04日</Text>
           </View>
           <View style={style.vipButton}>
-            <CustomButton size='small' title="获取积分" />
+            <CustomButton onPressOut={onLinkBecameVip} size='small' title="获取积分" />
           </View>
         </Flex>
       </LinearGradient>
