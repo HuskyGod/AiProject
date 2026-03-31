@@ -1,11 +1,13 @@
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import React, { FC, useMemo } from 'react'
+import { Image, ScrollView, ScrollViewProps, Text, TouchableOpacity, View } from 'react-native'
+import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Flex, Tabs } from '@ant-design/react-native'
 import style from './style'
 import LinearGradient from 'react-native-linear-gradient'
 import { adaptWidth } from '../../utils/responsive_utils'
 import Empty from '../../component/Empty'
 import CustomButton from '../../component/Button'
+import { HuanLianJobList } from '../../service/huanlian'
+import { JobList } from '../../model/JobList'
 
 const Project: FC<{ type: 1 | 2 | 3 }> = ({ type }) => {
   const textList = useMemo(() => { 
@@ -77,6 +79,59 @@ const Project: FC<{ type: 1 | 2 | 3 }> = ({ type }) => {
   )
 }
 
+const ScrollViewProject: FC<{ type: 0 | 1 | 2 }> = ({ type }) => {
+  const [end, setEnd] = useState(false);
+  const [list, setList] = useState<JobList[]>([])
+  const page = useRef(1);
+  const hasLoad = useRef(false);
+  // 获取数据
+  const getList = async (pageSize: number) => {
+    const data = await HuanLianJobList({ page_number: page.current, page_size: 20, type })
+    setList((state) => [...state, ...data.data.list]);
+    setEnd(data.data.has_next === true);
+  }
+
+  const handleScroll: ScrollViewProps['onScroll'] = useCallback((event: any) => {
+    const offsetY = event.nativeEvent.contentOffset.y;
+    const contentSizeHeight = event.nativeEvent.contentSize.height;
+    const oriageScrollHeight = event.nativeEvent.layoutMeasurement.height;
+    console.log(contentSizeHeight)
+    // 判断是否滚动到底部
+    if (offsetY + oriageScrollHeight >= contentSizeHeight && !end) {
+      console.log('滚动到底部了');
+      page.current += 1;
+      setTimeout(() => {
+        getList(page.current)
+      }, 500);
+      // 在这里添加滚动到底部后要执行的逻辑
+    }
+  }, [end]);
+
+  useEffect(() => {
+    if (hasLoad.current) return
+    hasLoad.current = true
+    console.log('useEffect2', type);
+    setEnd(false)
+    setList([])
+    getList(page.current)
+  }, []);
+
+  if (list.length === 0 && end) {
+    return (
+      <Flex direction='column' style={{ height: '100%', paddingHorizontal: adaptWidth(48), overflow: 'hidden' }}>
+        <View style={{ height: '80%' }}><Empty /></View>
+        <View style={{ width: '100%' }}><CustomButton title='去创作' /></View>
+      </Flex>
+    )
+  }
+  return (
+    <ScrollView nestedScrollEnabled={true} style={{ flex: 1 }} onScroll={handleScroll}>
+      <Flex direction='column' justify='around' wrap='wrap'>
+      </Flex>
+    </ScrollView>
+  )
+}
+
 const MyProject = () => {
   const tabs = [
     { title: '全部' },
@@ -85,20 +140,10 @@ const MyProject = () => {
   ]
 
   return (
-    <Tabs tabBarUnderlineStyle={{ backgroundColor: 'white'  }} tabBarTextStyle={{ color: 'white'  }} tabs={tabs} tabBarBackgroundColor="transparent">
-      <Flex justify='around' wrap='wrap'>
-        <Project type={1} />
-        <Project type={2} />
-        <Project type={3} />
-        <Project type={3} />
-      </Flex>
-      <Flex direction='column' style={{ height: '100%', paddingHorizontal: adaptWidth(48), overflow: 'hidden' }}>
-        <View style={{ height: '80%' }}><Empty /></View>
-        <View style={{ width: '100%' }}><CustomButton title='去创作' /></View>
-      </Flex>
-      <View>
-        <Text style={{ color: '#fff' }}>Content of Third Tab</Text>
-      </View>
+    <Tabs prerenderingSiblingsNumber={1} tabBarUnderlineStyle={{ backgroundColor: 'white'  }} tabBarTextStyle={{ color: 'white'  }} tabs={tabs} tabBarBackgroundColor="transparent">
+      <ScrollViewProject type={0} />
+      <ScrollViewProject type={1} />
+      <ScrollViewProject type={2} />
     </Tabs>
   )
 }

@@ -3,11 +3,11 @@ import { getItem } from "./storage";
 
 const fetchRequire = async (url: string, option: RequestInit) => {
   const token = await getItem('token');
-  console.log(url, option)
   const header = {} as { ['jwt-token']: string };
   if (token) {
     header["jwt-token"] = `${token}`;
   }
+  console.log(url, option, token)
   return fetch(`https://api.bin12.top/api${url}`, {
     ...option,
     headers: {

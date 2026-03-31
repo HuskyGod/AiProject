@@ -1,4 +1,4 @@
-import { Image, ImageBackground, Text, TouchableOpacity, View } from 'react-native'
+import { Image, ImageBackground, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import React, { useContext } from 'react'
 import { Flex, Icon, Toast } from '@ant-design/react-native'
 import style from './style'
@@ -46,7 +46,7 @@ const MyCenter = () => {
   };
 
   return (
-    <View>
+    <ScrollView style={{ height: '100%' }}>
       {/* 头部 */}
       <Flex justify='between' style={style.headerBox}>
         <TouchableOpacity>
@@ -75,7 +75,7 @@ const MyCenter = () => {
         <Flex style={{ flex: 1 }} justify='center' align='center' direction='column'>
           <Flex align='center'>
             <Image source={require('../../assets/myCenter/priceIcon.png')} style={style.iconImage} />
-            <Text style={style.userValue}>483</Text>
+            <Text style={style.userValue}>{userInfo.long_score}</Text>
           </Flex>
           <Text style={style.valueTitle}>长期积分数量</Text>
         </Flex>
@@ -85,7 +85,7 @@ const MyCenter = () => {
         <Flex style={{ flex: 1 }} justify='center' align='center' direction='column'>
           <Flex align='center'>
             <Image source={require('../../assets/myCenter/timeIcon.png')} style={style.iconImage} />
-            <Text style={style.userValue}>483</Text>
+            <Text style={style.userValue}>{userInfo.daily_score}</Text>
           </Flex>
           <Text style={style.valueTitle}>每日积分数量</Text>
         </Flex>
@@ -143,7 +143,7 @@ const MyCenter = () => {
           </View>
         </Flex>
       </LinearGradient>
-    </View>
+    </ScrollView>
   )
 }
 
