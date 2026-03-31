@@ -1,15 +1,15 @@
 import { Image, ScrollView, ScrollViewProps, Text, TouchableOpacity, View } from 'react-native'
 import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Flex, Tabs } from '@ant-design/react-native'
+import { Flex, Tabs, Toast } from '@ant-design/react-native'
 import style from './style'
 import LinearGradient from 'react-native-linear-gradient'
 import { adaptWidth } from '../../utils/responsive_utils'
 import Empty from '../../component/Empty'
 import CustomButton from '../../component/Button'
-import { HuanLianJobList } from '../../service/huanlian'
+import { deleteHuanLianJob, HuanLianJobList } from '../../service/huanlian'
 import { JobList } from '../../model/JobList'
 
-const Project: FC<{ type: 1 | 2 | 3 }> = ({ type }) => {
+const Project: FC<{ item: JobList }> = ({ item }) => {
   const textList = useMemo(() => { 
     if (type === 1) {
       return [
@@ -42,28 +42,33 @@ const Project: FC<{ type: 1 | 2 | 3 }> = ({ type }) => {
     </Flex>
   )
 
+  const deleteProject = async () => {
+    await deleteHuanLianJob(item.order_id)
+    Toast.info('删除成功');
+  }
+
   return (
     <View style={style.container}>
       <Flex style={style.configBox}>
-        {type === 3 && (
+        {item.status === 1 && (
           <TouchableOpacity style={style.configItem}>
             <Image source={require('../../assets/project/play.png')} style={style.configImage} />
           </TouchableOpacity>
         )}
-        <View style={style.configItem}>
+        <TouchableOpacity style={style.configItem} onPress={deleteProject}>
           <Image source={require('../../assets/project/delete.png')} style={style.configImage} />
-        </View>
+        </TouchableOpacity>
       </Flex>
-      {type === 1 && failBox}
-      {type !== 1 && (
+      {item.status === 2 && failBox}
+      {item.status !== 0 && (
         <View style={{ backgroundColor: 'red', width: '100%', height: '100%' }}>
         </View>
       )}
-      {type === 2 && (processingBox)}
+      {item.status === 1 && (processingBox)}
       <LinearGradient
         start={{ x: 0, y: 0 }}
         end={{ x: 0, y: 1 }}
-        style={[style.blackBox, type === 1 ? { height: '100%' } : {}]}
+        style={[style.blackBox, item.status === 0 ? { height: '100%' } : {}]}
         colors={["rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 1)"]}
       />
       <View style={style.projectBox}>
