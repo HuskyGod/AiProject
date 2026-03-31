@@ -1,11 +1,17 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import React, { FC } from 'react'
+import React, { FC, useMemo } from 'react'
 import { Flex } from '@ant-design/react-native'
 import style from './style'
 import LinearGradient from 'react-native-linear-gradient'
 import { adaptWidth } from '../../utils/responsive_utils'
 import CustomButton from '../../component/Button'
 import a from '@ant-design/react-native/lib/modal/alert'
+import { RouteProp, useRoute } from '@react-navigation/native'
+import { getImageChannel, getVideoChannel } from '../../service/huanlian'
+import { Channl } from '../../model/Channl'
+type DetailsRouteProp = RouteProp<{
+  CreateAi: { type: number };
+}, 'CreateAi'>;
 
 const channel = [
   { id: 1, name: '渠道1' },
@@ -24,13 +30,23 @@ const FaceList: FC<{ list: [string, string, string], type: 1 | 2 }> = ({ list, t
 }
 
 const CreateAi = () => {
+  const route = useRoute<DetailsRouteProp>();
   const [selectedChannel, setSelectedChannel] = React.useState<number>(0);
-  const [channelList, setChannelList] = React.useState<typeof channel>([]);
+  const [channelList, setChannelList] = React.useState<Channl[]>([]);
+  // 获取换脸通道
+  const getChannelList = async () => {
+    const result = await (route.params.type === 1 ? getImageChannel() : getVideoChannel())
+    setChannelList(result.data.tongdao);
+  }
 
   React.useEffect(() => {
-    // 获取换脸通道
-    setChannelList(channel)
+    getChannelList()
   }, [])
+
+  // 当前的类型 1 图片 2 视频
+  const currentType = useMemo(() => route.params.type, []);
+
+  const currentChannel = useMemo(() => channelList[selectedChannel] || {}, [selectedChannel]);
 
   return (
     <Flex direction='column' style={{ height: '100%' }}>
@@ -39,7 +55,7 @@ const CreateAi = () => {
         <TouchableOpacity style={style.templateIconBox}>
           <Image source={require('../../assets/ai/add.png')} style={style.templateIcon} />
         </TouchableOpacity>
-        <Text style={style.templateTitle}>上传模板图片</Text>
+        <Text style={style.templateTitle}>上传模板{currentType === 1 ? '图片' : '视频'}</Text>
         <Text style={style.templateText}>支持多脸</Text>
         <LinearGradient
           start={{ x: 0, y: 0 }}
@@ -69,15 +85,15 @@ const CreateAi = () => {
         {/* 设置渠道 */}
         <Flex style={{ marginTop: adaptWidth(20), marginBottom: adaptWidth(16) }}>
           {
-            channelList.map((item) => (
-              <TouchableOpacity key={item.id} style={[style.channelItem, selectedChannel === item.id ? style.channelItemActive : null]} onPressIn={() => setSelectedChannel(item.id)}>
-                <Text style={style.channelItemText}>{item.name}</Text>
+            channelList.map((item, index) => (
+              <TouchableOpacity key={item.tongdao_id} style={[style.channelItem, selectedChannel === index ? style.channelItemActive : null]} onPressIn={() => setSelectedChannel(index)}>
+                <Text style={style.channelItemText}>{item.tongdao_name}</Text>
               </TouchableOpacity>
             ))
           }
         </Flex>
         {/* 提示文案 */}
-        <Text style={style.channelTip}>基础版，本算法效果普通</Text>
+        <Text style={style.channelTip}>{currentChannel.tongdao_desc}</Text>
       </View>
       {/* 按钮 */}
       <View style={{ width: '100%', position: 'relative' }}>

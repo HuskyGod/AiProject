@@ -1,5 +1,7 @@
+import { Channl } from "../model/Channl";
+import { HomeInfo } from "../model/HomeInfo";
 import { JobList } from "../model/JobList";
-import { postData, postFromData } from "../utils/api";
+import { getData, postData, postFromData } from "../utils/api";
 // 每日签到
 export const checkIn = () => {
   return postData('/huanlian/check_in/', {});
@@ -14,4 +16,19 @@ export const deleteHuanLianJob = (order_id: string) => {
   const formData = new FormData()
   formData.append('order_id', order_id)
   return postFromData('/huanlian/delete_job/', formData);
+}
+
+// 获取图片渠道
+export const getImageChannel = () => {
+  return getData<{ tongdao: Channl[] }>('/huanlian/get_ability_image_ronghe_price/', {});
+}
+// 获取视频渠道
+export const getVideoChannel = () => {
+  return getData<{ tongdao: Channl[] }>('/huanlian/get_ability_video_ronghe_price/', {});
+}
+
+// 获取首页信息
+export const getHomeInfo = () => {
+  // https://api.jsxcloud.com/api/huanlian/index/
+  return getData<HomeInfo>('/huanlian/index/', {});
 }

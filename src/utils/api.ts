@@ -3,11 +3,16 @@ import { getItem } from "./storage";
 
 const fetchRequire = async (url: string, option: RequestInit) => {
   const token = await getItem('token');
-  const header = {} as { ['jwt-token']: string };
+  const languageTag = await getItem('languageTag');
+  const header = {} as { ['jwt-token']: string, ['Accept-Language']: string };
   if (token) {
     header["jwt-token"] = `${token}`;
   }
-  console.log(url, option, token)
+  if (languageTag) {
+    // header["Accept-Language"] = `${languageTag}`;
+    header["Accept-Language"] = `zh-CN`;
+  }
+  console.log(url, option, header)
   return fetch(`https://api.bin12.top/api${url}`, {
     ...option,
     headers: {
@@ -44,5 +49,12 @@ export const postData = <T,>(url: string, body: Object) => {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(body),
+  }) as Promise<{ data: T }>
+}
+
+export const getData = <T,>(url: string, body: Object) => {
+  return fetchRequire(url, {
+    method: 'GET',
+    // body: JSON.stringify(body),
   }) as Promise<{ data: T }>
 }

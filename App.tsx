@@ -7,14 +7,14 @@ import { useLoginHook } from './src/hooks/login'
 import UserContext from './src/context/userInfo'
 
 const App = () => {
-  const userInfo = useLoginHook()
+  const [userInfo, loading] = useLoginHook()
 
   return (
     <UserContext.Provider value={userInfo}>
       <SafeAreaView style={[styles.container, { backgroundColor: currentTheme.fill_body }]}>
         <StatusBar translucent backgroundColor={'transparent'} />
         <Provider theme={currentTheme}>
-          <RouteView />
+          {!loading ? <RouteView /> : null}
         </Provider>
       </SafeAreaView>
     </UserContext.Provider>

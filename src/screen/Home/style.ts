@@ -69,11 +69,11 @@ const style = StyleSheetCreate({
   },
   imageItem: {
     flex: 1,
-    backgroundColor: 'red'
+    // backgroundColor: 'red'
   },
   toastBox: {
     position: 'absolute',
-    bottom: 0,
+    bottom: 50,
     left: 0,
     right: 0,
     // paddingVertical: 25,

@@ -1,10 +1,14 @@
-import { Image, ImageBackground, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import React, { useContext, useMemo, useRef } from 'react'
+import { Image, ImageBackground, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import style from './style'
 import { Carousel, Flex, Icon, ViewProps } from '@ant-design/react-native'
 import { adaptHeight, adaptWidth } from '../../utils/responsive_utils'
 import { useNavigation } from '@react-navigation/native'
 import UserContext from '../../context/userInfo'
+import { getHomeInfo } from '../../service/huanlian'
+import { HomeInfo, Video } from '../../model/HomeInfo'
+import { chunkArray } from '../../utils'
+import LinearGradient from 'react-native-linear-gradient'
 
 const Home = () => {
   const navigation = useNavigation();
@@ -12,6 +16,7 @@ const Home = () => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const carouselRef = useRef(null);
   const userInfo = useContext(UserContext)
+  const [homeInfo, setHomeInfo] = useState<HomeInfo>({ fashion_images: [], fashion_videos: [], images_all_cate: [], videos_all_cate: []})
 
   const list = useMemo(() => {
     return [
@@ -61,18 +66,69 @@ const Home = () => {
       ]
     ]
   }, []);
+
   const onLayout: ViewProps['onLayout'] = (e) => {
     console.log('onLayout', e.nativeEvent.layout)
     setHeight(e.nativeEvent.layout.width);
   }
-
+  // 轮播图信息
   const onHorizontalSelectedIndexChange = (index: number) => {
     console.log('horizontal change to', index)
     setSelectedIndex(index);
   }
 
+  // 获取首页信息
+  const getInfo = async () => {
+    // console.log('getInfo')
+    const result = await getHomeInfo()
+    setHomeInfo(result.data)
+  }
+
+  const CarouselList = useMemo(() => {
+    const list = [] as { title: string, images: (Image & Video)[][] }[];
+    // 流行图片
+    const fashionImage = {
+      title: '流行图片',
+      images: chunkArray(homeInfo.fashion_images.splice(0, 4), 2)
+    }
+    // 流行视频
+    const fashionVideo = {
+      title: '流行视频',
+      images: chunkArray(homeInfo.fashion_videos.splice(0, 4), 2)
+    }
+    if (fashionImage.images.length) {
+      list.push(fashionImage)
+    }
+    if (fashionVideo.images.length) {
+      list.push(fashionVideo)
+    }
+    homeInfo.images_all_cate.map((item) => {
+      if (item.images.length) {
+        list.push({
+          title: item.cate_name,
+          images: chunkArray(item.images.splice(0, 4), 2)
+        })
+      }
+    })
+    homeInfo.videos_all_cate.map((item) => {
+      if (item.videos.length) {
+        list.push({
+          title: item.cate_name,
+          images: chunkArray(item.videos.splice(0, 4), 2)
+        })
+      }
+    })
+    return list;
+  }, [homeInfo])
+
+  useEffect(() => {
+    getInfo()
+  }, []);
+
+  console.log('height', height)
+
   return (
-    <View>
+    <ScrollView style={{ height: '100%' }}>
       {/* 顶部 */}
       <Flex justify='center' align='center' style={style.header}>
         {/* 右边的图标 */}
@@ -101,14 +157,14 @@ const Home = () => {
         {/* 上边 */}
         <Flex justify="between">
           {/* 照相机 */}
-          <TouchableOpacity style={style.touchBox} onPress={() => navigation.navigate('CreateAi')}>
+          <TouchableOpacity style={style.touchBox} onPress={() => navigation.navigate('CreateAi', { type: 1 })}>
             <ImageBackground style={style.touchBox} source={require('../../assets/home/background.png')} >
               <Image source={require('../../assets/home/camera.png')} style={style.iconImage} />
               <Text style={style.text}>AI 图片创作</Text>
             </ImageBackground>
           </TouchableOpacity>
           {/* 视频 */}
-          <TouchableOpacity style={style.touchBox} onPress={() => navigation.navigate('BecameVip')}>
+          <TouchableOpacity style={style.touchBox} onPress={() => navigation.navigate('CreateAi', { type: 2 })}>
             <ImageBackground style={style.touchBox} source={require('../../assets/home/background.png')}>
               <Image source={require('../../assets/home/video.png')} style={style.iconImage} />
               <Text style={style.text}>AI 视频创作</Text>
@@ -116,41 +172,54 @@ const Home = () => {
           </TouchableOpacity>
         </Flex>
         {/* 中间的图片 */}
-        <View style={{ position: 'relative', marginTop: adaptWidth(32), marginHorizontal: adaptWidth(16) }}>
+        <View style={{ marginTop: adaptWidth(32), marginHorizontal: adaptWidth(16) }}>
           <Carousel
-            style={[style.imageBox, { height: height * 2 }]}
+            style={[style.imageBox, { height: (height * 2) + adaptWidth(50) }]}
             selectedIndex={selectedIndex}
-            autoplay
+            // autoplay
             infinite
             afterChange={onHorizontalSelectedIndexChange}
             ref={carouselRef}>
-            <View style={{ width: '100%' }}>
-              {/* 上面2幅图 */}
-              <Flex>
-                <View style={[style.imageItem, { height: height }]} onLayout={onLayout}>
-                </View>
-                <View style={[style.imageItem, { height: height }]}>
-                </View>
-              </Flex>
-              {/* 下面2幅图 */}
-              <Flex>
-                <View style={[style.imageItem, { height: height }]}>
-                </View>
-                <View style={[style.imageItem, { height: height }]}>
-                </View>
-              </Flex>
-            </View>
+            {
+              CarouselList.map((item, index) => {
+                return (
+                  <View style={{ width: '100%' }} key={`${index}`}>
+                    {
+                      item.images.map((arr, childIndex) => (
+                        <Flex key={`${childIndex}`}>
+                          {
+                            arr.map((child) => (
+                              <View key={child.i_id} style={[style.imageItem, { height: height }]} onLayout={onLayout}>
+                                {<Image source={{ uri: child.thumbnail }} style={{ width: '100%', height: '100%' }} />}
+                              </View>
+                            ))
+                          }
+                        </Flex>
+                      ))
+                    }
+                    <LinearGradient
+                      start={{ x: 0, y: 0 }}
+                      end={{ x: 0, y: 1 }}
+                      style={[style.toastBox]}
+                      colors={["rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 1)"]}
+                    >
+                      <Flex justify='between'>
+                        <View>
+                          <Text style={style.moreImageText}>{item.title}</Text>
+                        </View>
+                        <Flex align='center'>
+                          <Text style={[style.moreImageText, { color: '#999', marginRight: 5 }]}>更多</Text>
+                          <Icon name={'right'} color='#999' size={adaptWidth(28)} />
+                        </Flex>
+                      </Flex>
+                    </LinearGradient>
+                    <View style={{ width: '100%', height: adaptWidth(50), backgroundColor: '#000' }}></View>
+                  </View>
+                )
+              })
+            }
           </Carousel>
           {/* 图片组合和更多 */}
-          <Flex justify='between' style={style.toastBox}>
-            <View>
-              <Text style={style.moreImageText}>图片组合</Text>
-            </View>
-            <Flex align='center'>
-              <Text style={[style.moreImageText, { color: '#999', marginRight: 5 }]}>更多</Text>
-              <Icon name={'right'} color='#999' size={adaptWidth(28)} />
-            </Flex>
-          </Flex>
         </View>
         {/* 每一项 */}
         <View style={style.tabBox}>
@@ -177,7 +246,7 @@ const Home = () => {
         </View>
         {/* <Text style={{ color: '#fff' }}>Home</Text> */}
       </View>
-    </View>
+    </ScrollView>
   )
 }
 
