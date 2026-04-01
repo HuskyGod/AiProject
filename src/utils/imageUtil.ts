@@ -1,6 +1,7 @@
 import { ActionSheet } from "@ant-design/react-native"
 import { Asset, launchCamera, launchImageLibrary } from "react-native-image-picker";
-import { UpLoadImage, UpLoadMuBanImage } from "../service/huanlian";
+import { UpLoadImage, UpLoadMuBanImage, UpLoadVideo } from "../service/huanlian";
+import RNFetchBlob from "rn-fetch-blob";
 const options = {
   // mediaType: 'photo',        // 媒体类型：'photo' | 'video' | 'mixed'
   includeBase64: false,      // 是否返回 Base64 数据
@@ -46,6 +47,19 @@ export const showImagePicker: () => Promise<Asset> = () => {
   })
 }
 
+// 视频选择
+export const showSelectVideo: () => Promise<Asset> = () => {
+  return new Promise((resolve, reject) => {
+    launchImageLibrary({ mediaType: 'video' }, (res) => {
+      if (res.didCancel) return reject("拒绝了")
+      if (res.assets?.length) {
+        console.log(res)
+        resolve(res.assets[0])
+      }
+    })
+  })
+}
+
 // 上传图片模板 1：模板 2：人脸图
 export const uploadImageWithTemplate = (type: 1 | 2, afterSelect?: (res: Asset) => void) => {
   return showImagePicker().then((res) => {
@@ -55,5 +69,13 @@ export const uploadImageWithTemplate = (type: 1 | 2, afterSelect?: (res: Asset) 
     afterSelect && afterSelect(res);
     formdata.append("image", { ...res, name: res.fileName, size: res.fileSize });
     return UpLoadImage(formdata);
+  })
+}
+
+// 上传图片模板
+export const uploadVideoWithTemplate = (afterSelect?: (res: Asset) => void) => {
+  return showSelectVideo().then((res) => {
+    afterSelect && afterSelect(res);
+    return UpLoadVideo(res);
   })
 }

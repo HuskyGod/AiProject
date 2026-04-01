@@ -1,8 +1,11 @@
+import RNFetchBlob from "rn-fetch-blob";
 import { Channl } from "../model/Channl";
 import { HomeInfo } from "../model/HomeInfo";
 import { JobList } from "../model/JobList";
 import { UploadPictureWIthFace } from "../model/UploadPictureWIthFace";
-import { getData, postData, postFromData } from "../utils/api";
+import { getData, postBlob, postData, postFromData } from "../utils/api";
+import { Asset } from "react-native-image-picker";
+import { ChannelPrice } from "../model/ChannelPrice";
 // 每日签到
 export const checkIn = () => {
   return postData('/huanlian/check_in/', {});
@@ -24,8 +27,8 @@ export const getImageChannel = () => {
   return getData<{ tongdao: Channl[] }>('/huanlian/get_ability_image_ronghe_price/', {});
 }
 // 获取视频渠道
-export const getVideoChannel = () => {
-  return getData<{ tongdao: Channl[] }>('/huanlian/get_ability_video_ronghe_price/', {});
+export const getVideoChannel = (option: { type: 1 | 2, template_id: number | string }) => {
+  return getData<{ tongdao: Channl[] }>('/huanlian/get_ability_video_ronghe_price/', option);
 }
 
 // 获取首页信息
@@ -37,4 +40,34 @@ export const getHomeInfo = () => {
 // 上传图片
 export const UpLoadImage = (formData: FormData) => {
   return postFromData<UploadPictureWIthFace>('/huanlian/UpLoadImage/', formData);
+}
+// 上传视频
+export const UpLoadVideo = (res: Asset) => {
+  return postBlob<UploadPictureWIthFace>('/huanlian/UpLoadVideo/', [
+    {
+      name: 'video',
+      filename: res.fileName,
+      type: res.type,
+      // Change BASE64 encoded data to a file path with prefix `RNFetchBlob-file://`.
+      // Or simply wrap the file path with RNFetchBlob.wrap().
+      data: RNFetchBlob.wrap(res.uri!)
+    }
+  ]);
+}
+
+
+// 视频通道价格
+export const getAbilityVideoRonghePrice = (option: { tongdao: number | string, template_id: number | string }) => {
+  const formData = new FormData()
+  formData.append('tongdao', option.tongdao)
+  formData.append('template_id', option.template_id);
+  return postFromData<ChannelPrice>('/huanlian/get_ability_video_ronghe_price/', formData);
+}
+
+// 图片通道价格
+export const getAbilityImageRonghePrice = (option: { tongdao: number | string, template_id: number | string }) => {
+  const formData = new FormData()
+  formData.append('tongdao', option.tongdao)
+  formData.append('template_id', option.template_id);
+  return postFromData<ChannelPrice>('/huanlian/get_ability_image_ronghe_price/', formData);
 }

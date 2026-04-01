@@ -1,17 +1,20 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import React, { FC, useMemo, useState } from 'react'
-import { ActivityIndicator, Flex, Toast } from '@ant-design/react-native'
+import React, { FC, useEffect, useMemo, useState } from 'react'
+import { ActivityIndicator, Flex, Modal, Toast } from '@ant-design/react-native'
 import style from './style'
 import LinearGradient from 'react-native-linear-gradient'
 import { adaptWidth } from '../../utils/responsive_utils'
 import CustomButton from '../../component/Button'
 import a from '@ant-design/react-native/lib/modal/alert'
 import { RouteProp, useRoute } from '@react-navigation/native'
-import { getImageChannel, getVideoChannel } from '../../service/huanlian'
+import { getAbilityImageRonghePrice, getAbilityVideoRonghePrice, getImageChannel, getVideoChannel } from '../../service/huanlian'
 import { Channl } from '../../model/Channl'
-import { showImagePicker, uploadImageWithTemplate } from '../../utils/imageUtil'
+import { showImagePicker, showSelectVideo, uploadImageWithTemplate, uploadVideoWithTemplate } from '../../utils/imageUtil'
 import { FaceImageList, UploadPictureWIthFace } from '../../model/UploadPictureWIthFace'
 import { getPyramidPosition } from '../../utils'
+import { UploadVideoWIthFace } from '../../model/UploadVideoWIthFace'
+import Video from 'react-native-video'
+import { ChannelPrice } from '../../model/ChannelPrice'
 type DetailsRouteProp = RouteProp<{
   CreateAi: { type: number };
 }, 'CreateAi'>;
@@ -49,28 +52,59 @@ const CreateAi = () => {
   const [selectTemplateFaceUrl, setSelectTemplateFaceUrl] = useState('');
   const [targetInfo, setTargetInfo] = useState<UploadPictureWIthFace>();
   const [selectTargetUrl, setSelectTargetUrl] = useState('');
+  const [videoInfo, setVideoInfo] = useState<UploadVideoWIthFace>();
+  const [videoFaceType, setVideoFaceType] = useState<1 | 2>();
+  const [price, setPrice] = useState<ChannelPrice>()
   // 获取换脸通道
   const getChannelList = async () => {
-    const result = await (route.params.type === 1 ? getImageChannel() : getVideoChannel())
+    const result = await (route.params.type === 1 ? getImageChannel() : getVideoChannel({ 'type': videoFaceType!, 'template_id': videoInfo?.i_id! }))
+    console.log('result', result);
     setChannelList(result.data.tongdao);
   }
 
-  React.useEffect(() => {
-    getChannelList()
-  }, [])
-
   // 当前的类型 1 图片 2 视频
   const currentType = useMemo(() => route.params.type, []);
+
+  React.useEffect(() => {
+    if (currentType === 1) {
+      getChannelList()
+    }
+    if (currentType === 2 && videoInfo?.i_id && videoFaceType) {
+      getChannelList()
+    }
+  }, [currentType, videoInfo, videoFaceType])
 
   // 当前的渠道
   const currentChannel = useMemo(() => channelList[selectedChannel] || {}, [selectedChannel]);
 
   // 上传模板
   const onUploadTemplate = async () => {
-    const result = await uploadImageWithTemplate(1, () => setTemplateLoading(true)).finally(() => setTemplateLoading(false));
-    if (result.data) {
-      setSelectTemplateFaceUrl(result.data.face_image_list[0].face_image_url)
-      setTemplateInfo(result.data);
+    if (currentType === 1) {
+      const result = await uploadImageWithTemplate(1, () => setTemplateLoading(true)).finally(() => setTemplateLoading(false));
+      if (result.data) {
+        setSelectTemplateFaceUrl(result.data.face_image_list[0].face_image_url)
+        setTemplateInfo(result.data);
+      }
+    } else {
+      const result = await uploadVideoWithTemplate(() => setTemplateLoading(true)).finally(() => setTemplateLoading(false));
+      console.log('result', result)
+      if (result.data) {
+        setVideoInfo(result.data)
+        Modal.alert('提示', '您上传视频中有多个人脸吗', [
+          {
+            text: '单人脸',
+            onPress: () => {
+              setVideoFaceType(1);
+            },
+          },
+          {
+            text: '多人脸',
+            onPress: () => {
+              setVideoFaceType(2);
+            },
+          },
+        ])
+      }
     }
   }
 
@@ -81,13 +115,10 @@ const CreateAi = () => {
       Toast.show('上传成功')
     });
     if (result.data) {
-      console.log(result.data);
       if (result.data) {
         setSelectTargetUrl(result.data.face_image_list[0].face_image_url)
         setTargetInfo(result.data);
       }
-      // setSelectTemplateFaceUrl(result.data.face_image_list[0].face_image_url)
-      // setTemplateInfo(result.data);
     }
   }
 
@@ -95,6 +126,7 @@ const CreateAi = () => {
   const onRemoveTemplate = () => {
     setTemplateInfo(undefined);
     setSelectTemplateFaceUrl('');
+    setVideoInfo(undefined)
   }
 
   // 模板拆开选中的人脸返回选中的和没选中的人脸
@@ -123,16 +155,32 @@ const CreateAi = () => {
 
   // 判断是否禁用
   const disbaleButton = useMemo(() => {
-    return !templateInfo || !targetInfo || selectedChannel;
-  }, [templateInfo, targetInfo, selectedChannel])
-  
+    if (currentType === 1) return !templateInfo || !targetInfo || selectedChannel;
+    return !videoInfo && targetInfo && selectedChannel;
+  }, [currentType, templateInfo, targetInfo, selectedChannel])
+
+  // 获取价格
+  const getPrice = async () => {
+    Toast.loading('切换中');
+    const result = await (currentType === 1 ? getAbilityImageRonghePrice({ tongdao: currentChannel.tongdao_id, template_id: templateInfo?.id! }) : getAbilityVideoRonghePrice({ tongdao: currentChannel.tongdao_id, template_id: videoInfo?.i_id! }));
+    console.log('currentChannel price', result);
+    Toast.removeAll();
+    setPrice(result.data)
+  }
+
+  useEffect(() => {
+    console.log('currentChannel', currentChannel)
+    if (currentChannel.tongdao_id && (templateInfo?.id || videoInfo?.i_id)) {
+      getPrice();
+    }
+  }, [currentChannel, templateInfo, videoInfo])
 
   return (
     <Flex direction='column' style={{ height: '100%' }}>
       {/* 添加模板的盒子 */}
       <Flex direction='column' justify='center' align='center' style={style.templateBox}>
         {
-          templateInfo ? (
+          templateInfo || videoInfo ? (
             <TouchableOpacity style={style.deleteBox} onPress={onRemoveTemplate}>
               <Image source={require('../../assets/project/delete.png')} style={style.delete} />
             </TouchableOpacity>
@@ -146,9 +194,10 @@ const CreateAi = () => {
           ) : null
         }
         {templateLoading ? <View style={{ marginBottom: adaptWidth(20) }}><ActivityIndicator color={"#fff"} /></View> : null}
-        {templateLoading ? <Text style={style.templateTitle}>上传模板中...</Text> : !templateInfo ? baseTemplateView : (
+        {templateLoading ? <Text style={style.templateTitle}>上传模板中...</Text> : !templateInfo && !videoInfo ? baseTemplateView : (
           <>
-            <Image source={{ uri: templateInfo.img_url }} style={style.templateImage} resizeMode='cover' />
+            {templateInfo ? <Image source={{ uri: templateInfo.img_url }} style={style.templateImage} resizeMode='cover' /> : null}
+            {videoInfo ?  <Video source={{ uri: videoInfo.video_url }}style={style.templateImage} resizeMode="contain" /> : null}
           </>
         )}
         <LinearGradient
@@ -192,7 +241,7 @@ const CreateAi = () => {
       </View>
       {/* 按钮 */}
       <View style={{ width: '100%', position: 'relative' }}>
-        <Image style={style.free} source={require('../../assets/ai/active-free.png')} />
+        {price?.price === 0 ? (<Image style={style.free} source={require('../../assets/ai/active-free.png')} />) : null}
         <View style={style.btnBox}><CustomButton disable={disbaleButton} title='开始换脸' /></View>
       </View>
     </Flex>
