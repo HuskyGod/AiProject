@@ -1,10 +1,12 @@
 import { Toast } from "@ant-design/react-native";
 import { getItem } from "./storage";
+import DeviceInfo from "react-native-device-info";
 
 const fetchRequire = async (url: string, option: RequestInit) => {
   const token = await getItem('token');
   const languageTag = await getItem('languageTag');
-  const header = {} as { ['jwt-token']: string, ['Accept-Language']: string };
+  const appid = await DeviceInfo.getBundleId()
+  const header = {} as { ['appid']: string, ['jwt-token']: string, ['Accept-Language']: string };
   if (token) {
     header["jwt-token"] = `${token}`;
   }
@@ -12,13 +14,16 @@ const fetchRequire = async (url: string, option: RequestInit) => {
     // header["Accept-Language"] = `${languageTag}`;
     header["Accept-Language"] = `zh-CN`;
   }
+  if (appid) {
+    header["appid"] = `${appid}`;
+  }
   console.log(url, option, header)
   return fetch(`https://api.bin12.top/api${url}`, {
     ...option,
     headers: {
       ...header,
       ...option.headers,
-      appid: 'com.face.wall.ai',
+      // appid: 'com.face.wall.ai',
     }
   }).then((res) => {
     console.log('resInfo', res);

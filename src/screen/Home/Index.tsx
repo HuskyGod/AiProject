@@ -190,7 +190,7 @@ const Home = () => {
                           {
                             arr.map((child) => (
                               <View key={child.i_id} style={[style.imageItem, { height: height }]} onLayout={onLayout}>
-                                {<Image source={{ uri: child.thumbnail }} style={{ width: '100%', height: '100%' }} />}
+                                {<Image resizeMode='contain' source={{ uri: child.thumbnail }} style={{ width: '100%', height: '100%' }} />}
                               </View>
                             ))
                           }
@@ -219,7 +219,6 @@ const Home = () => {
               })
             }
           </Carousel>
-          {/* 图片组合和更多 */}
         </View>
         {/* 每一项 */}
         <View style={style.tabBox}>

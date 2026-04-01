@@ -16,3 +16,28 @@ export function chunkArray<T>(array: T[], chunkSize: number): T[][] {
 
   return result;
 }
+// 金字塔函数
+export function getPyramidPosition(index: number) {
+    if (index < 0) {
+        throw new Error("索引必须为非负整数");
+    }
+    
+    let layer = 0;
+    let elementsInCurrentLayer = 1;
+    let totalElements = 0;
+    
+    // 计算所在的层
+    while (totalElements + elementsInCurrentLayer <= index) {
+        totalElements += elementsInCurrentLayer;
+        layer += 1;
+        elementsInCurrentLayer += 1;
+    }
+    
+    // 计算在该层中的位置
+    const positionInLayer = index - totalElements;
+    
+    return {
+        layer: layer,
+        position: positionInLayer
+    };
+}

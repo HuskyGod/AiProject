@@ -7,9 +7,30 @@ const styles = StyleSheetCreate({
     position: 'relative',
     backgroundColor: 'rgba(61, 61, 79, 1)'
   },
+  templateImage: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    top: 0,
+  },
   templateIcon: {
     width: 105,
     height: 105,
+  },
+  deleteBox: {
+    position: 'absolute',
+    width: 60,
+    height: 60,
+    top: 120,
+    right: 30,
+    zIndex: 5,
+    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    borderRadius: 54,
+  },
+  delete: {
+    width: 60,
+    height: 60,
   },
   templateIconBox: {
     width: 105,
@@ -55,7 +76,8 @@ const styles = StyleSheetCreate({
     borderWidth: 4,
     borderRadius: 60,
     borderColor: '#fff',
-    backgroundColor: "#fff"
+    backgroundColor: "#fff",
+    overflow: 'hidden',
   },
   channelBox: {
     width: '100%',
@@ -114,6 +136,7 @@ const styles = StyleSheetCreate({
     borderWidth: 2,
     borderRadius: 36,
     borderColor: '#fff',
+    overflow: 'hidden',
   }
 })
 

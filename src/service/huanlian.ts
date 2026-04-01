@@ -1,6 +1,7 @@
 import { Channl } from "../model/Channl";
 import { HomeInfo } from "../model/HomeInfo";
 import { JobList } from "../model/JobList";
+import { UploadPictureWIthFace } from "../model/UploadPictureWIthFace";
 import { getData, postData, postFromData } from "../utils/api";
 // 每日签到
 export const checkIn = () => {
@@ -31,4 +32,9 @@ export const getVideoChannel = () => {
 export const getHomeInfo = () => {
   // https://api.jsxcloud.com/api/huanlian/index/
   return getData<HomeInfo>('/huanlian/index/', {});
+}
+
+// 上传图片
+export const UpLoadImage = (formData: FormData) => {
+  return postFromData<UploadPictureWIthFace>('/huanlian/UpLoadImage/', formData);
 }
