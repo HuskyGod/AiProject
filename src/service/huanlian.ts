@@ -2,7 +2,7 @@ import RNFetchBlob from "rn-fetch-blob";
 import { Channl } from "../model/Channl";
 import { HomeInfo } from "../model/HomeInfo";
 import { JobList } from "../model/JobList";
-import { UploadPictureWIthFace } from "../model/UploadPictureWIthFace";
+import { FaceImageList, UploadPictureWIthFace } from "../model/UploadPictureWIthFace";
 import { getData, postBlob, postData, postFromData } from "../utils/api";
 import { Asset } from "react-native-image-picker";
 import { ChannelPrice } from "../model/ChannelPrice";
@@ -70,4 +70,27 @@ export const getAbilityImageRonghePrice = (option: { tongdao: number | string, t
   formData.append('tongdao', option.tongdao)
   formData.append('template_id', option.template_id);
   return postFromData<ChannelPrice>('/huanlian/get_ability_image_ronghe_price/', formData);
+}
+
+// 图片换脸开始
+export const ImageRongHe = (option: { tongdao: number | string, template_id: number | string, target_id: number, face_match_list: { select_target_face_info: FaceImageList['face_rect'], select_muban_face_info: FaceImageList['face_rect'] } }) => {
+  const formData = new FormData()
+  formData.append('tongdao', option.tongdao)
+  formData.append('template_id', option.template_id);
+  formData.append('target_id', option.target_id);
+  formData.append('face_match_list', JSON.stringify([option.face_match_list]));
+  return postFromData('/huanlian/ImageRongHe/', formData);
+}
+
+// 视频换脸开始
+export const VideoRongHe = (option: { ref_id?: number | string, tongdao: number | string, template_id: number | string, target_id: number, select_target_face_info: FaceImageList['face_rect'] }) => {
+  const formData = new FormData()
+  formData.append('tongdao', option.tongdao)
+  formData.append('template_id', option.template_id);
+  formData.append('target_id', option.target_id);
+  if (option.ref_id) {
+    formData.append('ref_id', option.ref_id);
+  }
+  formData.append('select_target_face_info', JSON.stringify(option.select_target_face_info));
+  return postFromData('/huanlian/VideoRongHe/', formData);
 }

@@ -27,11 +27,10 @@ const fetchRequire = async (url: string, option: RequestInit) => {
       // appid: 'com.face.wall.ai',
     }
   }).then((res) => {
-    console.log('resInfo', res);
     return res.json()
   }).then((res) => {
     console.log('require success', url, res)
-    if (res.err_no === 1003) {
+    if (res.err_no > 0) {
       Toast.show(res.err_msg);
       return Promise.reject(res);
     }

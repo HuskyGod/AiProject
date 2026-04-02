@@ -85,15 +85,17 @@ const Home = () => {
   }
 
   const CarouselList = useMemo(() => {
-    const list = [] as { title: string, images: (Image & Video)[][] }[];
+    const list = [] as { type: 1 | 2, title: string, images: (Image & Video)[][] }[];
     // 流行图片
     const fashionImage = {
       title: '流行图片',
+      type: 1,
       images: chunkArray(homeInfo.fashion_images.splice(0, 4), 2)
     }
     // 流行视频
     const fashionVideo = {
       title: '流行视频',
+      type: 2,
       images: chunkArray(homeInfo.fashion_videos.splice(0, 4), 2)
     }
     if (fashionImage.images.length) {
@@ -106,6 +108,7 @@ const Home = () => {
       if (item.images.length) {
         list.push({
           title: item.cate_name,
+          type: 1,
           images: chunkArray(item.images.splice(0, 4), 2)
         })
       }
@@ -114,12 +117,17 @@ const Home = () => {
       if (item.videos.length) {
         list.push({
           title: item.cate_name,
+          type: 2,
           images: chunkArray(item.videos.splice(0, 4), 2)
         })
       }
     })
     return list;
-  }, [homeInfo])
+  }, [homeInfo]);
+
+  const onLink = (child: (Image | Video) & { type: 1 | 2 }) => {
+    navigation.navigate('CreateAi', child)
+  }
 
   useEffect(() => {
     getInfo()
@@ -189,9 +197,9 @@ const Home = () => {
                         <Flex key={`${childIndex}`}>
                           {
                             arr.map((child) => (
-                              <View key={child.i_id} style={[style.imageItem, { height: height }]} onLayout={onLayout}>
+                              <TouchableOpacity key={child.i_id} style={[style.imageItem, { height: height }]} onLayout={onLayout} onPress={() => onLink({ ...child, type: item.type })}>
                                 {<Image resizeMode='contain' source={{ uri: child.thumbnail }} style={{ width: '100%', height: '100%' }} />}
-                              </View>
+                              </TouchableOpacity>
                             ))
                           }
                         </Flex>

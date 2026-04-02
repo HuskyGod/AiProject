@@ -1,7 +1,7 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React, { FC } from 'react'
 import LinearGradient from 'react-native-linear-gradient'
-import { ButtonProps } from '@ant-design/react-native'
+import { ActivityIndicator, ButtonProps, Flex } from '@ant-design/react-native'
 import styles from './style'
 import { adaptWidth } from '../../utils/responsive_utils'
 import currentTheme from '../../../theme'
@@ -42,7 +42,10 @@ const CustomButton: FC<Props> = (props) => {
   return (
     <TouchableOpacity onPressOut={onPress}>
       <WarpBox>
-        <Text style={[styles.title, props.disable ? { color: '#FEFEFE' } : null, { fontSize: adaptWidth(size) }]}>{props.title}</Text>
+        <Flex>
+          {props.loading && <View style={styles.buttonIcon}><ActivityIndicator color={"#fff"} size="small" /></View>}
+          <Text style={[styles.title, { fontSize: adaptWidth(size) }]}>{props.title}</Text>
+        </Flex>
       </WarpBox>
     </TouchableOpacity>
   )

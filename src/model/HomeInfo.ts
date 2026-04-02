@@ -1,3 +1,5 @@
+import { FaceImageList } from "./UploadPictureWIthFace";
+
 export interface HomeInfo {
     fashion_images:  Image[];
     fashion_videos:  Video[];
@@ -11,18 +13,6 @@ export interface Image {
     image:           string;
     thumbnail:       string;
     face_image_list: FaceImageList[];
-}
-
-export interface FaceImageList {
-    face_rect:      FaceRect;
-    face_image_url: string;
-}
-
-export interface FaceRect {
-    X:      number;
-    Y:      number;
-    Width:  number;
-    Height: number;
 }
 
 export interface Video {

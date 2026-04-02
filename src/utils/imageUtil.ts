@@ -35,6 +35,7 @@ export const showImagePicker: () => Promise<Asset> = () => {
       }
       if (buttonIndex === 1) {
         launchImageLibrary({ ...options, mediaType: 'photo' }, (res) => {
+          console.log(res);
           if (res.didCancel) return reject("拒绝了")
           if (res.assets?.length) {
             console.log(res)

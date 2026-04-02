@@ -1,4 +1,5 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Image as ImageType, Video as VideoType } from '../../model/HomeInfo' 
 import React, { FC, useEffect, useMemo, useState } from 'react'
 import { ActivityIndicator, Flex, Modal, Toast } from '@ant-design/react-native'
 import style from './style'
@@ -7,7 +8,7 @@ import { adaptWidth } from '../../utils/responsive_utils'
 import CustomButton from '../../component/Button'
 import a from '@ant-design/react-native/lib/modal/alert'
 import { RouteProp, useRoute } from '@react-navigation/native'
-import { getAbilityImageRonghePrice, getAbilityVideoRonghePrice, getImageChannel, getVideoChannel } from '../../service/huanlian'
+import { getAbilityImageRonghePrice, getAbilityVideoRonghePrice, getImageChannel, getVideoChannel, ImageRongHe, VideoRongHe } from '../../service/huanlian'
 import { Channl } from '../../model/Channl'
 import { showImagePicker, showSelectVideo, uploadImageWithTemplate, uploadVideoWithTemplate } from '../../utils/imageUtil'
 import { FaceImageList, UploadPictureWIthFace } from '../../model/UploadPictureWIthFace'
@@ -16,7 +17,7 @@ import { UploadVideoWIthFace } from '../../model/UploadVideoWIthFace'
 import Video from 'react-native-video'
 import { ChannelPrice } from '../../model/ChannelPrice'
 type DetailsRouteProp = RouteProp<{
-  CreateAi: { type: number };
+  CreateAi: { type: number } & (ImageType | VideoType);
 }, 'CreateAi'>;
 
 // 渲染人脸
@@ -55,6 +56,7 @@ const CreateAi = () => {
   const [videoInfo, setVideoInfo] = useState<UploadVideoWIthFace>();
   const [videoFaceType, setVideoFaceType] = useState<1 | 2>();
   const [price, setPrice] = useState<ChannelPrice>()
+  const [loading, setLoading] = useState<boolean>(false)
   // 获取换脸通道
   const getChannelList = async () => {
     const result = await (route.params.type === 1 ? getImageChannel() : getVideoChannel({ 'type': videoFaceType!, 'template_id': videoInfo?.i_id! }))
@@ -65,6 +67,27 @@ const CreateAi = () => {
   // 当前的类型 1 图片 2 视频
   const currentType = useMemo(() => route.params.type, []);
 
+  // 初始化处理
+  const onInit = () => {
+    console.log('route.params', route.params)
+    if (!route.params.i_id) return false;
+    if (currentType === 1) {
+      setTemplateInfo({
+        id: route.params.i_id as number,
+        img_url: route.params.image,
+        face_image_list: route.params.face_image_list,
+      });
+      setSelectTemplateFaceUrl(route.params.face_image_list[0].face_image_url)
+    } else {
+      setVideoFaceType(1);
+      setVideoInfo({
+        i_id: route.params.i_id as number,
+        video_url: route.params.video,
+        duration:  route.params.duration
+      });
+    }
+  }
+
   React.useEffect(() => {
     if (currentType === 1) {
       getChannelList()
@@ -74,8 +97,12 @@ const CreateAi = () => {
     }
   }, [currentType, videoInfo, videoFaceType])
 
+  useEffect(() => {
+    onInit()
+  }, []);
+
   // 当前的渠道
-  const currentChannel = useMemo(() => channelList[selectedChannel] || {}, [selectedChannel]);
+  const currentChannel = useMemo(() => channelList[selectedChannel] || {}, [channelList, selectedChannel]);
 
   // 上传模板
   const onUploadTemplate = async () => {
@@ -155,21 +182,40 @@ const CreateAi = () => {
 
   // 判断是否禁用
   const disbaleButton = useMemo(() => {
-    if (currentType === 1) return !templateInfo || !targetInfo || selectedChannel;
-    return !videoInfo && targetInfo && selectedChannel;
-  }, [currentType, templateInfo, targetInfo, selectedChannel])
+    if (currentType === 1) return !templateInfo || !targetInfo || !currentChannel;
+    return !videoInfo || !targetInfo || !currentChannel;
+  }, [currentType, templateInfo, targetInfo, currentChannel])
 
   // 获取价格
   const getPrice = async () => {
-    Toast.loading('切换中');
+    Toast.loading('获取渠道信息中');
     const result = await (currentType === 1 ? getAbilityImageRonghePrice({ tongdao: currentChannel.tongdao_id, template_id: templateInfo?.id! }) : getAbilityVideoRonghePrice({ tongdao: currentChannel.tongdao_id, template_id: videoInfo?.i_id! }));
     console.log('currentChannel price', result);
     Toast.removeAll();
     setPrice(result.data)
   }
 
+  // 视频/图片融合
+  const onPress = async () => {
+    setLoading(true);
+    if (currentType === 1) {
+      ImageRongHe({
+        tongdao: currentChannel.tongdao_id,
+        template_id: templateInfo?.id!,
+        target_id: targetInfo?.id!,
+        face_match_list: { select_target_face_info: currentSelectTarget.face_rect, select_muban_face_info: currentSelect.face_rect }
+      }).finally(() => setLoading(false));
+    } else {
+      VideoRongHe({
+        tongdao: currentChannel.tongdao_id,
+        template_id: videoInfo?.i_id!,
+        target_id: targetInfo?.id!,
+        select_target_face_info: currentSelectTarget.face_rect,
+      }).finally(() => setLoading(false));
+    }
+  }
+
   useEffect(() => {
-    console.log('currentChannel', currentChannel)
     if (currentChannel.tongdao_id && (templateInfo?.id || videoInfo?.i_id)) {
       getPrice();
     }
@@ -242,7 +288,7 @@ const CreateAi = () => {
       {/* 按钮 */}
       <View style={{ width: '100%', position: 'relative' }}>
         {price?.price === 0 ? (<Image style={style.free} source={require('../../assets/ai/active-free.png')} />) : null}
-        <View style={style.btnBox}><CustomButton disable={disbaleButton} title='开始换脸' /></View>
+        <View style={style.btnBox}><CustomButton loading={loading} disable={!!disbaleButton} title='开始换脸' onPressOut={onPress} /></View>
       </View>
     </Flex>
   )

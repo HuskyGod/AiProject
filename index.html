@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频上传应用</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+
+        .upload-area {
+            border: 3px dashed #ccc;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            background-color: #fafafa;
+        }
+
+        .upload-area:hover {
+            border-color: #667eea;
+            background-color: #f0f4ff;
+        }
+
+        .upload-area.dragover {
+            border-color: #667eea;
+            background-color: #e8f5e9;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 64px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .upload-hint {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .preview-container {
+            margin: 20px 0;
+            display: none;
+        }
+
+        .preview-video {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .upload-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .status.success {
+            background-color: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        .status.loading {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            display: block;
+        }
+
+        .file-info {
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            text-align: left;
+        }
+
+        .file-info p {
+            margin: 5px 0;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>视频上传应用</h1>
+        
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📁</div>
+            <div class="upload-text">点击选择视频或拖拽到此处</div>
+            <div class="upload-hint">支持 MP4, MOV, AVI 等格式</div>
+            <input type="file" class="file-input" id="fileInput" accept="video/*">
+        </div>
+
+        <div class="file-info" id="fileInfo" style="display: none;">
+            <p><strong>文件名:</strong> <span id="fileName"></span></p>
+            <p><strong>文件大小:</strong> <span id="fileSize"></span></p>
+            <p><strong>文件类型:</strong> <span id="fileType"></span></p>
+        </div>
+
+        <div class="preview-container" id="previewContainer">
+            <video class="preview-video" id="videoPreview" controls></video>
+        </div>
+
+        <button class="upload-btn" id="uploadBtn" disabled>上传视频</button>
+
+        <div class="status" id="status"></div>
+    </div>
+
+    <script>
+        class VideoUploader {
+            constructor() {
+                this.uploadArea = document.getElementById('uploadArea');
+                this.fileInput = document.getElementById('fileInput');
+                this.uploadBtn = document.getElementById('uploadBtn');
+                this.videoPreview = document.getElementById('videoPreview');
+                this.previewContainer = document.getElementById('previewContainer');
+                this.status = document.getElementById('status');
+                this.fileInfo = document.getElementById('fileInfo');
+                this.fileName = document.getElementById('fileName');
+                this.fileSize = document.getElementById('fileSize');
+                this.fileType = document.getElementById('fileType');
+                
+                this.currentFile = null;
+                
+                this.initEventListeners();
+            }
+
+            initEventListeners() {
+                // 点击上传区域
+                this.uploadArea.addEventListener('click', () => {
+                    this.fileInput.click();
+                });
+
+                // 文件选择
+                this.fileInput.addEventListener('change', (e) => {
+                    this.handleFileSelect(e.target.files[0]);
+                });
+
+                // 拖拽事件
+                this.uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    this.uploadArea.classList.add('dragover');
+                });
+
+                this.uploadArea.addEventListener('dragleave', () => {
+                    this.uploadArea.classList.remove('dragover');
+                });
+
+                this.uploadArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    this.uploadArea.classList.remove('dragover');
+                    this.handleFileSelect(e.dataTransfer.files[0]);
+                });
+
+                // 上传按钮
+                this.uploadBtn.addEventListener('click', () => {
+                    this.uploadVideo();
+                });
+            }
+
+            handleFileSelect(file) {
+                if (!file) return;
+
+                // 验证文件类型
+                if (!file.type.startsWith('video/')) {
+                    this.showStatus('请选择视频文件', 'error');
+                    return;
+                }
+
+                this.currentFile = file;
+                this.uploadBtn.disabled = false;
+                
+                // 显示文件信息
+                this.showFileInfo(file);
+                
+                // 显示预览
+                this.showPreview(file);
+                
+                // 清除之前的状态
+                this.status.style.display = 'none';
+            }
+
+            showFileInfo(file) {
+                this.fileName.textContent = file.name;
+                this.fileSize.textContent = this.formatFileSize(file.size);
+                this.fileType.textContent = file.type;
+                this.fileInfo.style.display = 'block';
+            }
+
+            formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            showPreview(file) {
+                const fileURL = URL.createObjectURL(file);
+                this.videoPreview.src = fileURL;
+                this.previewContainer.style.display = 'block';
+            }
+
+            showStatus(message, type) {
+                this.status.textContent = message;
+                this.status.className = 'status ' + type;
+                this.status.style.display = 'block';
+            }
+
+            async uploadVideo() {
+                if (!this.currentFile) {
+                    this.showStatus('请先选择视频文件', 'error');
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append('video', this.currentFile);
+                console.log(this.currentFile)
+
+                this.uploadBtn.disabled = true;
+                this.showStatus('正在上传...', 'loading');
+
+                try {
+                    // 这里替换为你的实际上传URL
+                    const response = await fetch('https://api.bin12.top/api/huanlian/UpLoadVideo/', {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            "jwt-token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiJMQjJKY0dkNVhhM3RqSnhHbm1Od21KIiwiaWF0IjoxNzc1MDM2NzAxLCJleHAiOjE3NzUxMjMxMDF9.-RQIP07yAl8WHhKnvXNZEUvaToN2ROo15vwhpgqb6xM",
+                            "Accept-Language": "zh-CN",
+                            "appid": "com.face.wall.ai"
+                        }
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        this.showStatus('上传成功！', 'success');
+                    } else {
+                        throw new Error('上传失败');
+                    }
+                } catch (error) {
+                    this.showStatus('上传失败：' + error.message, 'error');
+                } finally {
+                    this.uploadBtn.disabled = false;
+                }
+            }
+        }
+
+        // 初始化应用
+        document.addEventListener('DOMContentLoaded', () => {
+            new VideoUploader();
+        });
+    </script>
+</body>
+</html>

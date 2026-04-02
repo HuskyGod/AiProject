@@ -9,6 +9,9 @@ const styles = StyleSheetCreate({
   },
   title: {
     color: '#FFF'
+  },
+  buttonIcon: {
+    marginRight: 20
   }
 })
 
