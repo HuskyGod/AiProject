@@ -5,7 +5,7 @@ import { Flex } from '@ant-design/react-native'
 
 const Warp = (Component: () => React.ReactNode, needPaddingTop = true) => {
   return () => (
-    <Flex direction='column' style={{ height: '100%' }}>
+    <Flex direction='column' style={{ flex: 1 }}>
       {/* 弄个高度占空间 */}
       <View style={{ width: '100%', backgroundColor: currentTheme.fill_body, height: needPaddingTop ? StatusBar.currentHeight : 0 }} />
       <View style={{ width: '100%', flex: 1, backgroundColor: currentTheme.fill_body }}>

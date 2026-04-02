@@ -1,33 +1,37 @@
 import { Image, ScrollView, ScrollViewProps, Text, TouchableOpacity, View } from 'react-native'
 import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Flex, Tabs, Toast } from '@ant-design/react-native'
+import { Flex, Modal, Tabs, Toast } from '@ant-design/react-native'
 import style from './style'
 import LinearGradient from 'react-native-linear-gradient'
 import { adaptWidth } from '../../utils/responsive_utils'
 import Empty from '../../component/Empty'
-import CustomButton from '../../component/Button'
 import { deleteHuanLianJob, HuanLianJobList } from '../../service/huanlian'
 import { JobList } from '../../model/JobList'
+import { chunkArray } from '../../utils'
 
-const Project: FC<{ item: JobList }> = ({ item }) => {
+const Project: FC<{ item: JobList, reload: (value: boolean) => void }> = ({ item, reload }) => {
   const textList = useMemo(() => { 
-    if (type === 1) {
-      return [
-        { text: '状态: 失败' },
-        { text: '类型：视频换脸' },
-        { text: '消耗积分：0' },
-        { text: '任务时间：03.23 19:20' },
-        { text: '视频包含敏感内容(恐怖-Burka)' },
+    if (item.status_code === 2) {
+      const result = [
+        { text: `状态: ${item.status}` },
+        { text: `类型：${item.type}` },
+        { text: `消耗积分：${item.score}` },
+        { text: `任务时间：${item.create_time}` },
+        // { text: `${item.result_msg}` },
       ]
+      if (item.result_msg) {
+        result.push({ text: `${item.result_msg}` })
+      }
+      return result;
     }
-    if (type === 3) {
+    if (item.status_code === 1) {
       return [
-        { text: '消耗积分：xx' },
-        { text: '任务时间：03.23 19:20' },
+        { text: `消耗积分：${item.score}` },
+        { text: `任务时间：${item.create_time}` },
       ]
     }
     return []
-  }, [type]);
+  }, [item.status_code]);
 
   const failBox = (
     <Flex justify='center' align='center' style={style.failBox}>
@@ -43,28 +47,42 @@ const Project: FC<{ item: JobList }> = ({ item }) => {
   )
 
   const deleteProject = async () => {
-    await deleteHuanLianJob(item.order_id)
-    Toast.info('删除成功');
+    // await deleteHuanLianJob(item.order_id)
+    // Toast.info('删除成功');
+    // reload(true);
+    Modal.alert('提示', '是否删除此项目', [
+      { text: '否', style: 'cancel' },
+      { text: '是', onPress: async () => {
+        await deleteHuanLianJob(item.order_id);
+        Toast.info('删除成功');
+        reload(true);
+      } },
+    ])
   }
 
   return (
     <View style={style.container}>
       <Flex style={style.configBox}>
-        {item.status === 1 && (
+        {/* {item.status_code === 1 && item.result_type === 2 && (
           <TouchableOpacity style={style.configItem}>
             <Image source={require('../../assets/project/play.png')} style={style.configImage} />
           </TouchableOpacity>
-        )}
-        <TouchableOpacity style={style.configItem} onPress={deleteProject}>
-          <Image source={require('../../assets/project/delete.png')} style={style.configImage} />
-        </TouchableOpacity>
+        )} */}
+        {
+          [1, 2].includes(item.status_code) ? (
+            <TouchableOpacity style={style.configItem} onPress={deleteProject}>
+              <Image source={require('../../assets/project/delete.png')} style={style.configImage} />
+            </TouchableOpacity>
+          ) : null
+        }
       </Flex>
-      {item.status === 2 && failBox}
-      {item.status !== 0 && (
-        <View style={{ backgroundColor: 'red', width: '100%', height: '100%' }}>
+      {item.status_code === 2 && failBox}
+      {item.status_code !== 2 && (
+        <View style={{ width: '100%', height: '100%' }}>
+          <Image source={{ uri: item.thumbnail }} style={{ width: '100%', height: '100%' }} resizeMode='cover' />
         </View>
       )}
-      {item.status === 1 && (processingBox)}
+      {![1, 2].includes(item.status_code) && (processingBox)}
       <LinearGradient
         start={{ x: 0, y: 0 }}
         end={{ x: 0, y: 1 }}
@@ -86,53 +104,77 @@ const Project: FC<{ item: JobList }> = ({ item }) => {
 
 const ScrollViewProject: FC<{ type: 0 | 1 | 2 }> = ({ type }) => {
   const [end, setEnd] = useState(false);
-  const [list, setList] = useState<JobList[]>([])
-  const page = useRef(1);
-  const hasLoad = useRef(false);
+  const [list, setList] = useState<JobList[][]>([])
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const loadingRef = useRef(false);
   // 获取数据
-  const getList = async (pageSize: number) => {
-    const data = await HuanLianJobList({ page_number: page.current, page_size: 20, type })
-    setList((state) => [...state, ...data.data.list]);
-    setEnd(data.data.has_next === true);
+  const getList = async () => {
+    setLoading(true);
+    const data = await HuanLianJobList({ page_number: page, page_size: 20, type })
+    setList((state) => [...state, ...chunkArray(data.data.list, 2)]);
+    setEnd(data.data.has_next === false);
+    setLoading(false);
+    loadingRef.current = false;
   }
 
+  // 滚动到底部
   const handleScroll: ScrollViewProps['onScroll'] = useCallback((event: any) => {
     const offsetY = event.nativeEvent.contentOffset.y;
     const contentSizeHeight = event.nativeEvent.contentSize.height;
     const oriageScrollHeight = event.nativeEvent.layoutMeasurement.height;
-    console.log(contentSizeHeight)
     // 判断是否滚动到底部
-    if (offsetY + oriageScrollHeight >= contentSizeHeight && !end) {
+    if ((offsetY + oriageScrollHeight >= contentSizeHeight - 50) && !end && !loadingRef.current) {
+      loadingRef.current = true;
       console.log('滚动到底部了');
-      page.current += 1;
-      setTimeout(() => {
-        getList(page.current)
-      }, 500);
+      setPage((state) => state + 1);
+      // page.current += 1;
+      // setTimeout(() => {
+      //   getList(page.current)
+      // }, 500);
       // 在这里添加滚动到底部后要执行的逻辑
     }
   }, [end]);
 
-  useEffect(() => {
-    if (hasLoad.current) return
-    hasLoad.current = true
-    console.log('useEffect2', type);
-    setEnd(false)
+  const reload = useCallback((require = false) => {
     setList([])
-    getList(page.current)
-  }, []);
+    setEnd(false);
+    setLoading(false);
+    loadingRef.current = false;
+    setPage(1)
+    require && getList()
+  }, [])
+
+  useEffect(() => {
+    reload()
+  }, [reload]);
+
+  useEffect(() => {
+    getList()
+  }, [page]);
 
   if (list.length === 0 && end) {
     return (
       <Flex direction='column' style={{ height: '100%', paddingHorizontal: adaptWidth(48), overflow: 'hidden' }}>
         <View style={{ height: '80%' }}><Empty /></View>
-        <View style={{ width: '100%' }}><CustomButton title='去创作' /></View>
+        {/* <View style={{ width: '100%' }}><CustomButton title='去创作' /></View> */}
       </Flex>
     )
   }
+
   return (
-    <ScrollView nestedScrollEnabled={true} style={{ flex: 1 }} onScroll={handleScroll}>
-      <Flex direction='column' justify='around' wrap='wrap'>
-      </Flex>
+    <ScrollView nestedScrollEnabled={true} style={{ height: '100%', width: '100%' }} onScroll={handleScroll}>
+      {
+        list.map((arr, index) => (
+          <Flex key={`${index}`} justify={arr.length === 1 ? 'start' : 'around'}>
+            {
+              arr.map((item) => (
+                <Project reload={reload} item={item} key={item.order_id} />
+              ))
+            }
+          </Flex>
+        ))
+      }
     </ScrollView>
   )
 }
@@ -145,11 +187,14 @@ const MyProject = () => {
   ]
 
   return (
-    <Tabs prerenderingSiblingsNumber={1} tabBarUnderlineStyle={{ backgroundColor: 'white'  }} tabBarTextStyle={{ color: 'white'  }} tabs={tabs} tabBarBackgroundColor="transparent">
+    <View style={{ height: '100%' }}>
+      {/* <Tabs initialPage={0} tabBarUnderlineStyle={{ backgroundColor: 'white' }} tabBarTextStyle={{ color: 'white'  }} tabs={tabs} tabBarBackgroundColor="transparent">
+        <ScrollViewProject type={0} />
+      </Tabs> */}
       <ScrollViewProject type={0} />
-      <ScrollViewProject type={1} />
-      <ScrollViewProject type={2} />
-    </Tabs>
+      {/* <ScrollViewProject type={1} /> */}
+      {/* <ScrollViewProject type={2} /> */}
+    </View>
   )
 }
 

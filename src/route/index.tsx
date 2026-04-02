@@ -42,7 +42,11 @@ const RootStack = createNativeStackNavigator({
 const Navigation = createStaticNavigation(RootStack);
 
 const RouteView = () => {
-  return (<Navigation />)
+  return (
+    <View style={{ height: '100%' }}>
+      <Navigation />
+    </View>
+  )
 }
 
 export default RouteView

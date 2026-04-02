@@ -14,7 +14,9 @@ const App = () => {
       <SafeAreaView style={[styles.container, { backgroundColor: currentTheme.fill_body }]}>
         <StatusBar translucent backgroundColor={'transparent'} />
         <Provider theme={currentTheme}>
-          {!loading ? <RouteView /> : null}
+          <View style={{ height: '100%' }}>
+            {!loading ? <RouteView /> : null}
+          </View>
         </Provider>
       </SafeAreaView>
     </UserContext.Provider>
@@ -25,6 +27,7 @@ export default App
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    // flex: 1,
+    height: '100%'
   }
 })

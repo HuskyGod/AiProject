@@ -18,7 +18,7 @@ const MyCenter = () => {
     {
       title: '我的作品',
       icon: require('../../assets/myCenter/project.png'),
-      value: '12',
+      value: '',
       onClick: () => {
         navigation.navigate('MyProject', {});
       }
@@ -95,22 +95,24 @@ const MyCenter = () => {
         </Flex>
       </Flex>
       {/* 成为Vip */}
-      <LinearGradient
-        colors={currentTheme.colorLine}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={style.vipBox}
-      >
-        <Flex justify='between' align='center' style={style.vipBoxContent}>
-          <View>
-            <Text style={style.vipText}>成为会员</Text>
-            <Text style={style.vipSubText}>获取您的专属服务 特权福利</Text>
-          </View>
-          <View style={style.vipButton}>
-            <CustomButton onPressOut={onLinkBecameVip} size='small' title="开通会员" />
-          </View>
-        </Flex>
-      </LinearGradient>
+      {!userInfo.vip_time ? (
+        <LinearGradient
+          colors={currentTheme.colorLine}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={style.vipBox}
+        >
+          <Flex justify='between' align='center' style={style.vipBoxContent}>
+            <View>
+              <Text style={style.vipText}>成为会员</Text>
+              <Text style={style.vipSubText}>获取您的专属服务 特权福利</Text>
+            </View>
+            <View style={style.vipButton}>
+              <CustomButton onPressOut={onLinkBecameVip} size='small' title="开通会员" />
+            </View>
+          </Flex>
+        </LinearGradient>
+      ) : null}
       {/* 选项 */}
       <View style={style.listBox}>
         {
@@ -131,22 +133,24 @@ const MyCenter = () => {
         }
       </View>
       {/* 获取积分 */}
-      <LinearGradient
-        colors={currentTheme.colorLine}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={[style.vipBox, { marginBottom: adaptWidth(20) }]}
-      >
-        <Flex justify='between' align='center' style={style.vipBoxContent}>
-          <View>
-            <Text style={style.vipText}>会员专属服务 特权福利</Text>
-            <Text style={style.vipSubText}>到期时间： 2026年02月04日</Text>
-          </View>
-          <View style={style.vipButton}>
-            <CustomButton onPressOut={onLinkBecameVip} size='small' title="获取积分" />
-          </View>
-        </Flex>
-      </LinearGradient>
+      {userInfo.vip_time ? (
+        <LinearGradient
+          colors={currentTheme.colorLine}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[style.vipBox, { marginBottom: adaptWidth(20) }]}
+        >
+          <Flex justify='between' align='center' style={style.vipBoxContent}>
+            <View>
+              <Text style={style.vipText}>会员专属服务 特权福利</Text>
+              <Text style={style.vipSubText}>到期时间： 2026年02月04日</Text>
+            </View>
+            {/* <View style={style.vipButton}>
+              <CustomButton onPressOut={onLinkBecameVip} size='small' title="获取积分" />
+            </View> */}
+          </Flex>
+        </LinearGradient>
+      ) : null}
     </ScrollView>
   )
 }

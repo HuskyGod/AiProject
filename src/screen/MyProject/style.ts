@@ -4,6 +4,7 @@ const style = StyleSheetCreate({
   container: {
     marginVertical: 7,
     width: 380,
+    // flex: 1,
     height: 506,
     position: 'relative',
     borderRadius: 8,
@@ -44,6 +45,7 @@ const style = StyleSheetCreate({
     height: 48,
     backgroundColor: 'rgba(0, 0, 0, 0.34)',
     borderRadius: 48,
+    zIndex: 10
   },
   configImage: {
     width: 48,
