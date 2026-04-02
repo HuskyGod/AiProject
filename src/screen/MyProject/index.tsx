@@ -1,6 +1,6 @@
 import { Image, ScrollView, ScrollViewProps, Text, TouchableOpacity, View } from 'react-native'
 import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Flex, Modal, Tabs, Toast } from '@ant-design/react-native'
+import { Flex, Modal, Toast } from '@ant-design/react-native'
 import style from './style'
 import LinearGradient from 'react-native-linear-gradient'
 import { adaptWidth } from '../../utils/responsive_utils'
@@ -8,6 +8,7 @@ import Empty from '../../component/Empty'
 import { deleteHuanLianJob, HuanLianJobList } from '../../service/huanlian'
 import { JobList } from '../../model/JobList'
 import { chunkArray } from '../../utils'
+import TabView from '../../component/Tab'
 
 const Project: FC<{ item: JobList, reload: (value: boolean) => void }> = ({ item, reload }) => {
   const textList = useMemo(() => { 
@@ -111,7 +112,7 @@ const ScrollViewProject: FC<{ type: 0 | 1 | 2 }> = ({ type }) => {
   // 获取数据
   const getList = async () => {
     setLoading(true);
-    const data = await HuanLianJobList({ page_number: page, page_size: 20, type })
+    const data = await HuanLianJobList({ page_number: page, page_size: 20, result: type })
     setList((state) => [...state, ...chunkArray(data.data.list, 2)]);
     setEnd(data.data.has_next === false);
     setLoading(false);
@@ -180,6 +181,7 @@ const ScrollViewProject: FC<{ type: 0 | 1 | 2 }> = ({ type }) => {
 }
 
 const MyProject = () => {
+  const [tabIndex, setTabIndex] = useState(0);
   const tabs = [
     { title: '全部' },
     { title: '成功' },
@@ -191,7 +193,10 @@ const MyProject = () => {
       {/* <Tabs initialPage={0} tabBarUnderlineStyle={{ backgroundColor: 'white' }} tabBarTextStyle={{ color: 'white'  }} tabs={tabs} tabBarBackgroundColor="transparent">
         <ScrollViewProject type={0} />
       </Tabs> */}
-      <ScrollViewProject type={0} />
+      <TabView tabIndex={tabIndex} tabs={tabs} viewStyle={{ marginBottom: adaptWidth(20) }} onChange={(index) => setTabIndex(index)} />
+      {tabIndex === 0 ? <ScrollViewProject type={0} /> : null}
+      {tabIndex === 1 ? <ScrollViewProject type={1} /> : null}
+      {tabIndex === 2 ? <ScrollViewProject type={2} /> : null}
       {/* <ScrollViewProject type={1} /> */}
       {/* <ScrollViewProject type={2} /> */}
     </View>
