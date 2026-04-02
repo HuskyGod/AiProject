@@ -7,7 +7,7 @@ import LinearGradient from 'react-native-linear-gradient'
 import { adaptWidth } from '../../utils/responsive_utils'
 import CustomButton from '../../component/Button'
 import a from '@ant-design/react-native/lib/modal/alert'
-import { RouteProp, useRoute } from '@react-navigation/native'
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native'
 import { getAbilityImageRonghePrice, getAbilityVideoRonghePrice, getImageChannel, getVideoChannel, ImageRongHe, VideoRongHe } from '../../service/huanlian'
 import { Channl } from '../../model/Channl'
 import { showImagePicker, showSelectVideo, uploadImageWithTemplate, uploadVideoWithTemplate } from '../../utils/imageUtil'
@@ -46,6 +46,7 @@ const FaceList: FC<{ value?: string, list: FaceImageList[], type: 1 | 2, onClick
 
 const CreateAi = () => {
   const route = useRoute<DetailsRouteProp>();
+  const navigation = useNavigation()
   const [selectedChannel, setSelectedChannel] = React.useState<number>(0);
   const [channelList, setChannelList] = React.useState<Channl[]>([]);
   const [templateInfo, setTemplateInfo] = useState<UploadPictureWIthFace>();
@@ -126,13 +127,41 @@ const CreateAi = () => {
           },
           {
             text: '多人脸',
-            onPress: () => {
+            onPress: async () => {
               setVideoFaceType(2);
+              const result = await uploadImageWithTemplate(2, () => Toast.loading("上传中")).finally(() => Toast.removeAll());
+              console.log('result', result);
+              if (result.data && result.data.face_image_list.length === 1) {
+                setSelectTemplateFaceUrl(result.data.face_image_list[0].face_image_url)
+                setTemplateInfo(result.data);
+              } else {
+                reUploadInfo();
+              }
             },
           },
         ])
       }
     }
+  }
+
+  const onUploadViewTemplateFace = async () => {
+    const result = await uploadImageWithTemplate(2, () => Toast.loading("上传中")).finally(() => Toast.removeAll());
+    if (result.data && result.data.face_image_list.length === 1) {
+      setSelectTemplateFaceUrl(result.data.face_image_list[0].face_image_url)
+      setTemplateInfo(result.data);
+    } else {
+      reUploadInfo()
+    }
+  }
+
+  // 重新上传张人脸 (视频上传后多人脸处理 )
+  const reUploadInfo = () => {
+    Modal.alert('提示', '请上传单人脸的图片 ', [
+      { text: '关闭', style: 'cancel' },
+      { text: '重新上传', onPress: async () => {
+        onUploadViewTemplateFace();
+      } },
+    ])
   }
 
   // 上传目标人脸
@@ -183,8 +212,8 @@ const CreateAi = () => {
   // 判断是否禁用
   const disbaleButton = useMemo(() => {
     if (currentType === 1) return !templateInfo || !targetInfo || !currentChannel;
-    return !videoInfo || !targetInfo || !currentChannel;
-  }, [currentType, templateInfo, targetInfo, currentChannel])
+    return (videoFaceType === 2 ? !templateInfo?.id : false) || !videoInfo || !targetInfo || !currentChannel;
+  }, [currentType, templateInfo, targetInfo, currentChannel, videoFaceType])
 
   // 获取价格
   const getPrice = async () => {
@@ -199,20 +228,22 @@ const CreateAi = () => {
   const onPress = async () => {
     setLoading(true);
     if (currentType === 1) {
-      ImageRongHe({
+      await ImageRongHe({
         tongdao: currentChannel.tongdao_id,
         template_id: templateInfo?.id!,
         target_id: targetInfo?.id!,
         face_match_list: { select_target_face_info: currentSelectTarget.face_rect, select_muban_face_info: currentSelect.face_rect }
       }).finally(() => setLoading(false));
     } else {
-      VideoRongHe({
+      await VideoRongHe({
         tongdao: currentChannel.tongdao_id,
         template_id: videoInfo?.i_id!,
         target_id: targetInfo?.id!,
         select_target_face_info: currentSelectTarget.face_rect,
+        ref_id: videoFaceType === 2 ? templateInfo?.id : undefined
       }).finally(() => setLoading(false));
     }
+    navigation.goBack();
   }
 
   useEffect(() => {
@@ -265,9 +296,15 @@ const CreateAi = () => {
         <View>
           <Image source={require('../../assets/ai/transform.png')} style={style.transformIcon} />
         </View>
-        <View style={style.transformFace}>
-          <Image source={{ uri: currentSelect.face_image_url }} style={{ width: '100%', height: '100%' }} />
-        </View>
+        {
+          videoFaceType === 2 && !(currentSelect.face_image_url) ? (
+            <TouchableOpacity style={style.transformFace} onPress={onUploadViewTemplateFace} />
+          ) : (
+            <View style={style.transformFace}>
+              <Image source={{ uri: currentSelect.face_image_url }} style={{ width: '100%', height: '100%' }} />
+            </View>
+          )
+        }
       </Flex>
       {/* 换脸通道 */}
       <View style={style.channelBox}>
