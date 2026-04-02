@@ -143,7 +143,7 @@ const MyCenter = () => {
           <Flex justify='between' align='center' style={style.vipBoxContent}>
             <View>
               <Text style={style.vipText}>会员专属服务 特权福利</Text>
-              <Text style={style.vipSubText}>到期时间： 2026年02月04日</Text>
+              <Text style={style.vipSubText}>到期时间： {userInfo.vip_time}</Text>
             </View>
             {/* <View style={style.vipButton}>
               <CustomButton onPressOut={onLinkBecameVip} size='small' title="获取积分" />

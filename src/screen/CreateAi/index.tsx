@@ -1,6 +1,6 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { Image as ImageType, Video as VideoType } from '../../model/HomeInfo' 
-import React, { FC, useEffect, useMemo, useState } from 'react'
+import React, { FC, useContext, useEffect, useMemo, useState } from 'react'
 import { ActivityIndicator, Flex, Modal, Toast } from '@ant-design/react-native'
 import style from './style'
 import LinearGradient from 'react-native-linear-gradient'
@@ -16,6 +16,7 @@ import { getPyramidPosition } from '../../utils'
 import { UploadVideoWIthFace } from '../../model/UploadVideoWIthFace'
 import Video from 'react-native-video'
 import { ChannelPrice } from '../../model/ChannelPrice'
+import UserContext from '../../context/userInfo'
 type DetailsRouteProp = RouteProp<{
   CreateAi: { type: number } & (ImageType | VideoType);
 }, 'CreateAi'>;
@@ -58,6 +59,7 @@ const CreateAi = () => {
   const [videoFaceType, setVideoFaceType] = useState<1 | 2>();
   const [price, setPrice] = useState<ChannelPrice>()
   const [loading, setLoading] = useState<boolean>(false)
+  const userInfo = useContext(UserContext)
   // 获取换脸通道
   const getChannelList = async () => {
     const result = await (route.params.type === 1 ? getImageChannel() : getVideoChannel({ 'type': videoFaceType!, 'template_id': videoInfo?.i_id! }))
@@ -226,6 +228,10 @@ const CreateAi = () => {
 
   // 视频/图片融合
   const onPress = async () => {
+    if (!userInfo.vip_time && (price || { price: 0 })!.price === -1) {
+      navigation.navigate('BecameVip');
+      return false
+    }
     setLoading(true);
     if (currentType === 1) {
       await ImageRongHe({
