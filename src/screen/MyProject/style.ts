@@ -72,6 +72,11 @@ const style = StyleSheetCreate({
     fontSize: 28,
     color: '#FFFFFF',
     lineHeight: 40
+  },
+  loadingText: {
+    marginRight: 20,
+    fontSize: 28,
+    color: "#cccccc"
   }
 })
 

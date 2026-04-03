@@ -1,6 +1,6 @@
 import { Image, ScrollView, ScrollViewProps, Text, TouchableOpacity, View } from 'react-native'
 import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Flex, Modal, Toast } from '@ant-design/react-native'
+import { ActivityIndicator, Flex, Modal, Toast } from '@ant-design/react-native'
 import style from './style'
 import LinearGradient from 'react-native-linear-gradient'
 import { adaptWidth } from '../../utils/responsive_utils'
@@ -112,7 +112,7 @@ const ScrollViewProject: FC<{ type: 0 | 1 | 2 }> = ({ type }) => {
   // 获取数据
   const getList = async () => {
     setLoading(true);
-    const data = await HuanLianJobList({ page_number: page, page_size: 20, result: type })
+    const data = await HuanLianJobList({ page_number: `${page}`, page_size: '10', type: '0', result: `${type}` })
     setList((state) => [...state, ...chunkArray(data.data.list, 2)]);
     setEnd(data.data.has_next === false);
     setLoading(false);
@@ -176,6 +176,12 @@ const ScrollViewProject: FC<{ type: 0 | 1 | 2 }> = ({ type }) => {
           </Flex>
         ))
       }
+      {loading && (
+        <Flex justify='center' align='center' style={{ marginVertical: adaptWidth(30) }}>
+          <View><Text style={style.loadingText}>加载中</Text></View>
+          <ActivityIndicator color="#ccc" />
+        </Flex>
+      )}
     </ScrollView>
   )
 }

@@ -19,7 +19,8 @@ const fetchRequire = async (url: string, option: RequestInit) => {
     header["appid"] = `${appid}`;
   }
   console.log(url, option, header)
-  return fetch(`https://api.bin12.top/api${url}`, {
+  // https://api.bin12.top/api
+  return fetch(`https://aab.dadada.top/api${url}`, {
     ...option,
     headers: {
       ...header,
@@ -53,9 +54,6 @@ export const postFromData = <T,>(url: string, formData: FormData) => {
 export const postData = <T,>(url: string, body: Object) => {
   return fetchRequire(url, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
     body: JSON.stringify(body),
   }) as Promise<{ data: T }>
 }

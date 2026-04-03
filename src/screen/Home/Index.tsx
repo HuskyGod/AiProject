@@ -68,7 +68,6 @@ const Home = () => {
   }, []);
 
   const onLayout: ViewProps['onLayout'] = (e) => {
-    console.log('onLayout', e.nativeEvent.layout)
     setHeight(e.nativeEvent.layout.width);
   }
   // 轮播图信息

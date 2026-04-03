@@ -1164,6 +1164,13 @@
   resolved "https://registry.npmmirror.com/@floating-ui/utils/-/utils-0.2.11.tgz#a269e055e40e2f45873bae9d1a2fdccbd314ea3f"
   integrity sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==
 
+"@google/react-native-make-payment@^0.2.2":
+  version "0.2.2"
+  resolved "https://registry.npmmirror.com/@google/react-native-make-payment/-/react-native-make-payment-0.2.2.tgz#ad1f17e7a498cab29a8e8b54b5e7cae63ee7a693"
+  integrity sha512-w9mmNHjDZw4Aa9FfShd4+3MfrCh736m+5ZobcTAM6QQwJnxTPicd4iyDnkXEBQj3NZKkIO3yMqAaf7PFRAsZDg==
+  dependencies:
+    "@types/googlepay" "^0.7.6"
+
 "@hapi/hoek@^9.0.0", "@hapi/hoek@^9.3.0":
   version "9.3.0"
   resolved "https://registry.npmmirror.com/@hapi/hoek/-/hoek-9.3.0.tgz#8368869dcb735be2e7f5cb7647de78e167a251fb"
@@ -1984,6 +1991,11 @@
   integrity sha512-8PvcXf70gTDZBgt9ptxJ8elBeBjcLOAcOtoO/mPJjtji1+CdGbHgm77om1GrsPxsiE+uXIpNSK64UYaIwQXd4Q==
   dependencies:
     "@babel/types" "^7.28.2"
+
+"@types/googlepay@^0.7.6":
+  version "0.7.10"
+  resolved "https://registry.npmmirror.com/@types/googlepay/-/googlepay-0.7.10.tgz#551af4110013f337331edd3611b07818bacb795d"
+  integrity sha512-ByXjDfxEp87zsjw5cVsNKEeA+AIJYcWwJvRqPu85jO0Lp/FeG67csnf4mqbPaIxmdI6+Khp3v5I0yyjq9MrGhw==
 
 "@types/graceful-fs@^4.1.3":
   version "4.1.9"

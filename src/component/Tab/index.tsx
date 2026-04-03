@@ -21,6 +21,7 @@ const TabView: FC<Tabs> = ({ tabs, viewStyle, tabIndex, onChange }) => {
         return (
           <TouchableOpacity key={`${index}`} style={styles.tab} onPress={() => onChange && onChange(index)}>
             <Text style={[styles.tabText, i === index ? { color: '#FFF'  } : {} ]}>{item.title}</Text>
+            <View style={[i === index ? styles.tabLine : { display: 'none' }]} /> 
           </TouchableOpacity>
         )
       })}

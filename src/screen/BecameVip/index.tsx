@@ -1,16 +1,21 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import React, { FC, useEffect, useMemo, useState } from 'react'
+import React, { FC, useContext, useEffect, useMemo, useState } from 'react'
 import styles from './style'
-import { Flex } from '@ant-design/react-native';
+import { Flex, Toast } from '@ant-design/react-native';
 import CustomButton from '../../component/Button';
 import { adaptWidth } from '../../utils/responsive_utils';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
-import { getPayProduct } from '../../service/payments';
+import { getPayProduct, GooglePay } from '../../service/payments';
 import { Pay } from '../../model/PayProduct';
+import getPaymentRequest from '../../utils/GooglePlay';
+import UserContext from '../../context/userInfo';
+import { PaymentRequest } from '@google/react-native-make-payment';
 
 const BecameVip = () => {
   const navigation = useNavigation()
+  const userInfo = useContext(UserContext)
+  const [loading, setLoading] = useState(false);
   const [selectedPrice, setSelectedPrice] = useState(0);
   // const priceStepList = [
   //   { price: 4.88, title: '1天会员' },
@@ -37,11 +42,66 @@ const BecameVip = () => {
     return priceStepList[selectedPrice] || {}
   }, [selectedPrice, priceStepList])
 
+  const showPaymentForm = (paymentRequest: PaymentRequest) => {
+    return paymentRequest
+      .show()
+      .then((response) => {
+        if (response === null) {
+          console.log('调用支付失败')
+          return Promise.reject()
+        } else {
+          console.log('调用支付成功')
+          // console.log(JSON.stringify(response, null, 2));
+          return Promise.resolve(JSON.parse(JSON.stringify(response, null, 2)))
+        }
+      })
+      .catch((error) => {
+        console.log(`paymentRequest.show() error: ${error}`);
+      });
+  }
+
+  // 调用谷歌支付
+  const onPressOut = async (repay: boolean) => {
+    if (loading) return false;
+    const [paymentRequest, priceOption] = await getPaymentRequest(userInfo, +currentPrice.price || 0)
+    paymentRequest
+      .canMakePayment()
+      .then((canMakePayment) => {
+        if (canMakePayment) {
+          showPaymentForm(paymentRequest).then(async (res) => {
+            setLoading(true)
+            console.log(res);
+            if (repay) Toast.loading('恢复购买中')
+            return false;
+            await GooglePay({
+              // product_id: priceOption.product_id,
+              // purchase_token: response.purchaseToken,
+              // zi_id: response.orderId,
+              price: `${currentPrice.price}`,
+              currency: priceOption.total.amount.currency,
+              restore: repay
+            }).finally(() => {
+              setLoading(false);
+              Toast.removeAll();
+            });
+            setTimeout(() => {
+              Toast.show('购买成功');
+            });
+          });
+        } else {
+          Toast.show('Google Pay 不支持');
+        }
+      })
+      .catch((error) => {
+        console.log(`paymentRequest.canMakePayment() error: ${error}`);
+      });
+  }
+
   useEffect(() => {
     getPriceStepList()
     navigation.setOptions({
       rightIcon: (
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => onPressOut(true)}>
           <Flex align='center'>
             <View><Image source={require('../../assets/common/reload.png')} style={styles.reloadIcon} /></View>
             <Text style={styles.reloadText}>恢复购买</Text>
@@ -108,8 +168,8 @@ const BecameVip = () => {
               </TouchableOpacity>
             ))}
           </View>
-          {priceStepList.length ? (<CustomButton title={`立即购买 ${currentPrice.price || 0}元`} />) : null}
-          <Flex justify='center' align='center' style={{ marginTop: adaptWidth(20) }}>
+          {priceStepList.length ? (<CustomButton loading={loading} title={`立即购买 ${currentPrice.price || 0}元`} onPressOut={() => onPressOut(false)} />) : null}
+          <Flex justify='center' align='center' style={{ marginVertical: adaptWidth(30) }}>
             <Text style={styles.agreementText}>我已同意</Text>
             <TouchableOpacity><Text style={styles.underlineText}>用户协议</Text></TouchableOpacity>
             <Text style={styles.agreementText}>与</Text>

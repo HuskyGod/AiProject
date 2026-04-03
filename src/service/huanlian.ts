@@ -11,8 +11,13 @@ export const checkIn = () => {
   return postData('/huanlian/check_in/', {});
 }
 // 获取我的项目列表
-export const HuanLianJobList = (option: { page_number: number, page_size: number, result: 1 | 2 | 0 }) => {
-  return postData<{ list: JobList[], has_next: boolean }>('/huanlian/JobList/', option);
+export const HuanLianJobList = (option: { page_number: string, page_size: string, type: string, result: '1' | '2' | '0' }) => {
+  const urlencoded = new FormData();
+  urlencoded.append("page_number", `${option.page_number}`);
+  urlencoded.append("page_size", `${option.page_size}`);
+  urlencoded.append("type", `${option.type}`);
+  urlencoded.append("result", `${option.result}`);
+  return postFromData<{ list: JobList[], has_next: boolean }>('/huanlian/JobList/', urlencoded);
 }
 
 // 删除项目
