@@ -15,6 +15,7 @@ import BecameVip from '../screen/BecameVip'
 import Login from '../screen/Login';
 import PictureProcessing from '../screen/PictureProcessing';
 import ProjectDetails from '../screen/ProjectDetails';
+import TemplateList from '../screen/TemplateList';
 
 // tab路由
 const tabNavigator = createBottomTabNavigator({
@@ -40,6 +41,7 @@ const RootStack = createNativeStackNavigator({
     Login: { screen: Warp(Login, false), options: { headerShown: false } },
     PictureProcessing: { screen: Warp(PictureProcessing, false), options: { title: '图片变清晰' }},
     ProjectDetails: { screen: Warp(ProjectDetails, false), options: { title: '项目详情' }},
+    TemplateList: { screen: Warp(TemplateList, false), options: { title: '模板列表' }},
   }
 })
 

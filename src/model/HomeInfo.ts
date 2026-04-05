@@ -2,9 +2,9 @@ import { FaceImageList } from "./UploadPictureWIthFace";
 
 export interface HomeInfo {
     fashion_images:  Image[];
-    fashion_videos:  Video[];
+    fashion_videos:  Image[];
     images_all_cate: ImagesAllCate[];
-    videos_all_cate: VideosAllCate[];
+    videos_all_cate: ImagesAllCate[];
 }
 
 export interface Image {
@@ -13,25 +13,15 @@ export interface Image {
     image:           string;
     thumbnail:       string;
     face_image_list: FaceImageList[];
+    video_name?: string;
+    face_image?: string;
+    video?:      string;
 }
 
-export interface Video {
-    i_id:       string;
-    video_name: null;
-    duration:   number;
-    video:      string;
-    thumbnail:  string;
-    face_image: null;
-}
 
 export interface ImagesAllCate {
     cate_id:   number;
     cate_name: string;
     images:    Image[];
-}
-
-export interface VideosAllCate {
-    cate_id:   number;
-    cate_name: string;
-    videos:    Video[];
+    videos:    Image[];
 }

@@ -3,7 +3,7 @@ import React, { FC, useEffect, useState } from 'react'
 import { Flex, FlexProps } from '@ant-design/react-native'
 import styles from './style'
 export interface Tabs {
-  tabs: { title: string }[],
+  tabs: { title: string, [key: string]: any }[],
   viewStyle?: FlexProps['style'],
   tabIndex?: number,
   onChange?: (index: number) => void

@@ -6,7 +6,7 @@ import { adaptHeight, adaptWidth } from '../../utils/responsive_utils'
 import { useNavigation } from '@react-navigation/native'
 import UserContext from '../../context/userInfo'
 import { getHomeInfo } from '../../service/huanlian'
-import { HomeInfo, Video } from '../../model/HomeInfo'
+import { HomeInfo } from '../../model/HomeInfo'
 import { chunkArray } from '../../utils'
 import LinearGradient from 'react-native-linear-gradient'
 
@@ -69,6 +69,7 @@ const Home = () => {
     ]
   }, []);
 
+  // 获取高度
   const onLayout: ViewProps['onLayout'] = (e) => {
     setHeight(e.nativeEvent.layout.width);
   }
@@ -85,8 +86,9 @@ const Home = () => {
     setHomeInfo(result.data)
   }
 
+  // 轮播滚动项目
   const CarouselList = useMemo(() => {
-    const list = [] as { type: 1 | 2, title: string, images: (Image & Video)[][] }[];
+    const list = [] as { type: number, title: string, images: (HomeInfo['fashion_images'])[] }[];
     // 流行图片
     const fashionImage = {
       title: '流行图片',
@@ -126,15 +128,19 @@ const Home = () => {
     return list;
   }, [homeInfo]);
 
+  // 跳转AI生成页面
   const onLink = (child: (Image | Video) & { type: 1 | 2 }) => {
     navigation.navigate('CreateAi', child)
+  }
+
+  // 查看更多
+  const onMore = (type: 1 | 2) => {
+    navigation.navigate('TemplateList', { type: type })
   }
 
   useEffect(() => {
     getInfo()
   }, []);
-
-  console.log('height', height)
 
   return (
     <ScrollView style={{ height: '100%' }}>
@@ -216,10 +222,12 @@ const Home = () => {
                         <View>
                           <Text style={style.moreImageText}>{item.title}</Text>
                         </View>
-                        <Flex align='center'>
-                          <Text style={[style.moreImageText, { color: '#999', marginRight: 5 }]}>更多</Text>
-                          <Icon name={'right'} color='#999' size={adaptWidth(28)} />
-                        </Flex>
+                        <TouchableOpacity onPress={() => onMore(item.type)}>
+                          <Flex align='center'>
+                            <Text style={[style.moreImageText, { color: '#999', marginRight: 5 }]}>更多</Text>
+                            <Icon name={'right'} color='#999' size={adaptWidth(28)} />
+                          </Flex>
+                        </TouchableOpacity>
                       </Flex>
                     </LinearGradient>
                     <View style={{ width: '100%', height: adaptWidth(50), backgroundColor: '#000' }}></View>

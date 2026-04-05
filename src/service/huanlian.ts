@@ -1,6 +1,6 @@
 import RNFetchBlob from "rn-fetch-blob";
 import { Channl } from "../model/Channl";
-import { HomeInfo } from "../model/HomeInfo";
+import { HomeInfo, Image } from "../model/HomeInfo";
 import { JobList } from "../model/JobList";
 import { FaceImageList, UploadPictureWIthFace } from "../model/UploadPictureWIthFace";
 import { getData, postBlob, postData, postFromData } from "../utils/api";
@@ -150,4 +150,32 @@ export const RenLianMeiYan = (option: { tongdao: number, templateId: number | st
   formData.append("tongdao", option.tongdao);
   formData.append("template_id", option.templateId);
   return postFromData<{ order_id: string }>('/huanlian/RenLianMeiYan/', formData);
+}
+
+// 获取图片模板分类
+export const getImageMubanCate = () => {
+  return getData<{ cates: [number, string][] }>('/huanlian/get_image_muban_cate/', {});
+}
+
+// 获取图片模板列表 get_image_muban_list
+export const getImageMubanList = (option: { page_number: number, page_size: number, cate: number | string}) => {
+  const urlencoded = new FormData();
+  urlencoded.append("page_number", `${option.page_number}`);
+  urlencoded.append("page_size", `${option.page_size}`);
+  urlencoded.append("cate", `${option.cate}`);
+  return postFromData<{ list: Image[], has_next: boolean }>('/huanlian/get_image_muban_list/', urlencoded);
+}
+
+// 获取视频模板分类
+export const getVideoMubanCate = () => {
+  return getData<{ cates: [number, string][] }>('/huanlian/get_video_muban_cate/', {});
+}
+
+// 获取图片模板列表 get_video_muban_list
+export const getVideoMubanList = (option: { page_number: number, page_size: number, cate: number | string}) => {
+  const urlencoded = new FormData();
+  urlencoded.append("page_number", `${option.page_number}`);
+  urlencoded.append("page_size", `${option.page_size}`);
+  urlencoded.append("cate", `${option.cate}`);
+  return postFromData<{ list: Image[], has_next: boolean }>('/huanlian/get_video_muban_list/', urlencoded);
 }
