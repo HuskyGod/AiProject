@@ -21,49 +21,50 @@ const Home = () => {
   const list = useMemo(() => {
     return [
       [
-        {
-          id: 1,
-          title: '去水印',
-          icon: require('../../assets/home/tab/removeWatermark.png'),
-        },
+        // {
+        //   id: 1,
+        //   title: '去水印',
+        //   icon: require('../../assets/home/tab/removeWatermark.png'),
+        // },
         {
           id: 2,
           title: '变清晰',
           icon: require('../../assets/home/tab/clarify.png'),
+          onPress: () => navigation.navigate('BecameClean'),
         },
         {
           id: 3,
           title: '人脸美颜',
           icon: require('../../assets/home/tab/faceBeauty.png'),
         },
-        {
-          id: 4,
-          title: '图片风格化',
-          icon: require('../../assets/home/tab/pictureStylization.png'),
-        },
+        // {
+        //   id: 4,
+        //   title: '图片风格化',
+        //   icon: require('../../assets/home/tab/pictureStylization.png'),
+        // },
       ],
-      [
-        {
-          id: 5,
-          title: '文生图',
-          icon: require('../../assets/home/tab/textToImage.png'),
-        },
-        {
-          id: 6,
-          title: '图生图',
-          icon: require('../../assets/home/tab/imageToImage.png'),
-        },
-        {
-          id: 7,
-          title: '文生视频',
-          icon: require('../../assets/home/tab/textToVedio.png'),
-        },
-        {
-          id: 8,
-          title: '图生视频',
-          icon: require('../../assets/home/tab/imageToVideo.png'),
-        },
-      ]
+      // [
+      //   {
+      //     id: 5,
+      //     title: '文生图',
+      //     icon: require('../../assets/home/tab/textToImage.png'),
+      //   },
+      //   {
+      //     id: 6,
+      //     title: '图生图',
+      //     icon: require('../../assets/home/tab/imageToImage.png'),
+      //   },
+      //   {
+      //     id: 7,
+      //     title: '文生视频',
+      //     icon: require('../../assets/home/tab/textToVedio.png'),
+      //   },
+      //   {
+      //     id: 8,
+      //     title: '图生视频',
+      //     icon: require('../../assets/home/tab/imageToVideo.png'),
+      //   },
+      // ]
     ]
   }, []);
 
@@ -236,7 +237,7 @@ const Home = () => {
                   {
                     item.map((item) => {
                       return (
-                        <TouchableOpacity key={item.id} style={style.tabItem}>
+                        <TouchableOpacity key={item.id} style={style.tabItem} onPress={item.onPress}>
                           <Flex direction='column' style={{ width: '100%'}}>
                             <Image source={item.icon} style={style.tabItemImage} />
                             <View style={{ width: '100%' }}><Text style={style.tabItemText}>{item.title}</Text></View>

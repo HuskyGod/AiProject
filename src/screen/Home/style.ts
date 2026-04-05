@@ -102,7 +102,9 @@ const style = StyleSheetCreate({
     // lineHeight: 40
   },
   tabItem: {
-    flex: 1
+    // flex: 1
+    width: 200,
+    marginRight: 50,
   }
 })
 export default style

@@ -1,7 +1,9 @@
-import { ActionSheet } from "@ant-design/react-native"
+import { ActionSheet, Toast } from "@ant-design/react-native"
+import RNFS from 'react-native-fs';
+import { Alert, PermissionsAndroid, Platform } from 'react-native';
 import { Asset, launchCamera, launchImageLibrary } from "react-native-image-picker";
-import { UpLoadImage, UpLoadMuBanImage, UpLoadVideo } from "../service/huanlian";
-import RNFetchBlob from "rn-fetch-blob";
+import { UpLoadImage, UpLoadVideo } from "../service/huanlian";
+import { CameraRoll } from "@react-native-camera-roll/camera-roll";
 const options = {
   // mediaType: 'photo',        // 媒体类型：'photo' | 'video' | 'mixed'
   includeBase64: false,      // 是否返回 Base64 数据
@@ -79,4 +81,77 @@ export const uploadVideoWithTemplate = (afterSelect?: (res: Asset) => void) => {
     afterSelect && afterSelect(res);
     return UpLoadVideo(res);
   })
+}
+
+// 检查是否
+export const requestStoragePermission = async () => {
+  if (Platform.OS === 'android') {
+    try {
+      const granted = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
+        {
+          title: '存储权限',
+          message: '需要访问您的相册以保存图片',
+          buttonNeutral: '稍后询问',
+          buttonNegative: '取消',
+          buttonPositive: '确定',
+        }
+      );
+      console.log(granted, PermissionsAndroid.RESULTS.GRANTED)
+      return granted === PermissionsAndroid.RESULTS.GRANTED;
+    } catch (err) {
+      console.warn(err);
+      return false;
+    }
+  }
+  return true;
+};
+
+// 保存图片
+export async function saveImageToAlbum(url: string, fileName: string) {
+  console.log(url, fileName)
+  const permission = await requestStoragePermission()
+  // if (!permission) {
+  //   Alert.alert('权限被拒绝', '请在设置中开启存储权限');
+  //   return false;
+  // }
+  try {
+    const timestamp = new Date().getTime();
+    const random = String((Math.random() * 1000000) | 0);
+    const dirs = Platform.OS === 'ios' ? RNFS.LibraryDirectoryPath : RNFS.ExternalDirectoryPath;
+    const downloadDest = `${dirs}/${timestamp + random}.jpg`;
+
+    const options = {
+      fromUrl: url,
+      toFile: downloadDest,
+      background: true,
+    };
+
+    const ret = RNFS.downloadFile(options);
+    const loading = Toast.loading('保存图片中')
+    ret.promise.then((res) => {
+      if (res && res.statusCode === 200) {
+        console.log('res', res, downloadDest);
+        const promise = CameraRoll.save(`file://${downloadDest}`);
+        promise.then((result) => {
+          Toast.remove(loading)
+          console.log(result);
+          Toast.show('保存图片到相册成功');
+          // Alert.alert('成功', '图片已保存至相册');
+        }).catch((error) => {
+          console.log(error)
+          Toast.remove(loading)
+          // Alert.alert('失败', '保存失败');
+          Toast.fail('保存失败');
+        });
+      }
+    }).catch((err) => {
+      console.log(err);
+      Toast.remove(loading)
+      Toast.fail('下载图片失败');
+    });
+  } catch (error) {
+    Toast.fail('保存图片时发生错误')
+    // Alert.alert('错误', '保存图片时发生错误');
+  }
 }

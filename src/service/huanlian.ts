@@ -6,6 +6,7 @@ import { FaceImageList, UploadPictureWIthFace } from "../model/UploadPictureWIth
 import { getData, postBlob, postData, postFromData } from "../utils/api";
 import { Asset } from "react-native-image-picker";
 import { ChannelPrice } from "../model/ChannelPrice";
+import { ProjectDetail } from "../model/ProjectDetail";
 // 每日签到
 export const checkIn = () => {
   return postData('/huanlian/check_in/', {});
@@ -18,6 +19,13 @@ export const HuanLianJobList = (option: { page_number: string, page_size: string
   urlencoded.append("type", `${option.type}`);
   urlencoded.append("result", `${option.result}`);
   return postFromData<{ list: JobList[], has_next: boolean }>('/huanlian/JobList/', urlencoded);
+}
+
+// 获取项目详情 https://api.jsxcloud.com/api/huanlian/JobDetail/
+export const HuanLianJobDetail = (order_id: string) => {
+  const formData = new FormData()
+  formData.append('order_id', order_id)
+  return postFromData<ProjectDetail>('/huanlian/JobDetail/', formData);
 }
 
 // 删除项目
@@ -98,4 +106,26 @@ export const VideoRongHe = (option: { ref_id?: number | string, tongdao: number 
   }
   formData.append('select_target_face_info', JSON.stringify(option.select_target_face_info));
   return postFromData('/huanlian/VideoRongHe/', formData);
+}
+
+// 获取变清晰渠道
+// https://api.jsxcloud.com/api/huanlian/GetAbilityEnhancePrice/
+export const GetAbilityEnhanceChannel = () => {
+  return getData<{ tongdao: Channl[] }>('/huanlian/GetAbilityEnhancePrice/', {});
+}
+
+// 获取变清晰渠道对应的价格
+// https://api.jsxcloud.com/api/huanlian/GetAbilityEnhancePrice/
+export const GetAbilityEnhancePrice = (option: { tongdao: number }) => {
+  const formData = new FormData()
+  formData.append("tongdao", option.tongdao);
+  return postFromData<ChannelPrice>('/huanlian/GetAbilityEnhancePrice/', formData);
+}
+
+// 变清晰
+export const EnhanceImage = (option: { tongdao: number, templateId: number | string }) => {
+  const formData = new FormData()
+  formData.append("tongdao", option.tongdao);
+  formData.append("template_id", option.templateId);
+  return postFromData<{ order_id: string }>('/huanlian/EnhanceImage/', formData);
 }
