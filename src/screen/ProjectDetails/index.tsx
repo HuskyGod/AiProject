@@ -40,18 +40,6 @@ const ProjectDetails = () => {
     const url = projectDetails.images_new[0].img_url;
     const dest = `${(new Date().getTime())}.jpg`
     saveImageToAlbum(url, dest);
-    // const response = await fetch(url);
-    // const file = await RNFS.downloadFile({
-    //   fromUrl: url,
-    //   toFile: RNFS.DocumentDirectoryPath + '/' + dest, // 指定下载路径和文件名
-    // });
-    // console.log(file);
-    // if (file.statusCode === 200) {
-    //   console.log('图片下载成功');
-    //   // 可以在这里做其他操作，比如显示图片等
-    // } else {
-    //   console.log('图片下载失败', file.statusCode);
-    // }
   }
 
   return (

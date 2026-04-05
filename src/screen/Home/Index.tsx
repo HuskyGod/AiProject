@@ -30,12 +30,13 @@ const Home = () => {
           id: 2,
           title: '变清晰',
           icon: require('../../assets/home/tab/clarify.png'),
-          onPress: () => navigation.navigate('BecameClean'),
+          onPress: () => navigation.navigate('PictureProcessing', { type: 1 }),
         },
         {
           id: 3,
           title: '人脸美颜',
           icon: require('../../assets/home/tab/faceBeauty.png'),
+          onPress: () => navigation.navigate('PictureProcessing', { type: 2 }),
         },
         // {
         //   id: 4,

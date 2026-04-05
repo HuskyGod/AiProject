@@ -129,3 +129,25 @@ export const EnhanceImage = (option: { tongdao: number, templateId: number | str
   formData.append("template_id", option.templateId);
   return postFromData<{ order_id: string }>('/huanlian/EnhanceImage/', formData);
 }
+
+// 获取人类美颜渠道
+// https://api.jsxcloud.com/api/huanlian/GetAbilityEnhancePrice/
+export const GetAbilityBeautifulPriceChannel = () => {
+  return getData<{ tongdao: Channl[] }>('/huanlian/GetAbilityBeautifulPrice/', {});
+}
+
+// 获取变人类美颜对应的价格
+// https://api.jsxcloud.com/api/huanlian/GetAbilityEnhancePrice/
+export const GetAbilityBeautifulPrice = (option: { tongdao: number }) => {
+  const formData = new FormData()
+  formData.append("tongdao", option.tongdao);
+  return postFromData<ChannelPrice>('/huanlian/GetAbilityBeautifulPrice/', formData);
+}
+
+// 人类美颜
+export const RenLianMeiYan = (option: { tongdao: number, templateId: number | string }) => {
+  const formData = new FormData()
+  formData.append("tongdao", option.tongdao);
+  formData.append("template_id", option.templateId);
+  return postFromData<{ order_id: string }>('/huanlian/RenLianMeiYan/', formData);
+}

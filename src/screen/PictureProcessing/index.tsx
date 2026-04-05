@@ -1,5 +1,5 @@
 import { Image, Text, TouchableOpacity, View } from 'react-native'
-import React, { useContext, useEffect, useMemo, useState } from 'react'
+import React, { use, useContext, useEffect, useMemo, useState } from 'react'
 import { ActivityIndicator, Flex } from '@ant-design/react-native'
 import styles from './style'
 import { uploadImageWithTemplate } from '../../utils/imageUtil'
@@ -8,13 +8,16 @@ import { adaptWidth } from '../../utils/responsive_utils'
 import { UploadPictureWIthFace } from '../../model/UploadPictureWIthFace'
 import { Channl } from '../../model/Channl'
 import { getData } from '../../utils/api'
-import { EnhanceImage, GetAbilityEnhanceChannel, GetAbilityEnhancePrice } from '../../service/huanlian'
+import { EnhanceImage, GetAbilityBeautifulPrice, GetAbilityBeautifulPriceChannel, GetAbilityEnhanceChannel, GetAbilityEnhancePrice, RenLianMeiYan } from '../../service/huanlian'
 import CustomButton from '../../component/Button'
 import { ChannelPrice } from '../../model/ChannelPrice'
 import UserContext from '../../context/userInfo'
-import { useNavigation } from '@react-navigation/native'
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native'
 
-const BecameClean = () => {
+type PictureRouteProp = RouteProp<{
+  PictureProcessing: { type: number };
+}, 'PictureProcessing'>;
+const PictureProcessing = () => {
   const userInfo = useContext(UserContext);
   const navigation = useNavigation()
   const [templateLoading, setTemplateLoading] = useState(false);
@@ -22,7 +25,8 @@ const BecameClean = () => {
   const [channelList, setChannelList] = React.useState<Channl[]>([]);
   const [selectedChannel, setSelectedChannel] = React.useState<number>(0);
   const [loading, setLoading] = useState(false);
-  const [price, setPrice] = useState<ChannelPrice>()
+  const [price, setPrice] = useState<ChannelPrice>();
+  const route = useRoute<PictureRouteProp>();
   // 当前的渠道
   const currentChannel = useMemo(() => channelList[selectedChannel] || {}, [channelList, selectedChannel]);
   const onUploadTemplate = async () => {
@@ -34,7 +38,12 @@ const BecameClean = () => {
 
   // 获取渠道
   const getChannelList = async () => {
-    const result = await GetAbilityEnhanceChannel()
+    const channelRequire = {
+      1: GetAbilityEnhanceChannel,
+      2: GetAbilityBeautifulPriceChannel,
+    }
+    const getChannel = channelRequire[route.params.type as keyof typeof channelRequire];
+    const result = await getChannel()
     if (result.data) {
       setChannelList(result.data.tongdao)
     }
@@ -42,7 +51,12 @@ const BecameClean = () => {
 
   // 获取价格
   const getPrice = async () => {
-    const result = await GetAbilityEnhancePrice({ tongdao: currentChannel.tongdao_id })
+    const channelRequire = {
+      1: GetAbilityEnhancePrice,
+      2: GetAbilityBeautifulPrice,
+    }
+    const getChannelPrice = channelRequire[route.params.type as keyof typeof channelRequire];
+    const result = await getChannelPrice({ tongdao: currentChannel.tongdao_id })
     console.log('currentChannel price', result);
     setPrice(result.data);
   }
@@ -76,7 +90,12 @@ const BecameClean = () => {
       navigation.navigate('BecameVip');
       return false
     }
-    const { data } = await EnhanceImage({
+    const requireFn = {
+      1: EnhanceImage,
+      2: RenLianMeiYan,
+    }
+    const fn = requireFn[route.params.type as keyof typeof requireFn];
+    const { data } = await fn({
       tongdao: currentChannel.tongdao_id,
       templateId: templateInfo!.id
     }).finally(() => setLoading(false));
@@ -139,4 +158,4 @@ const BecameClean = () => {
   )
 }
 
-export default BecameClean
+export default PictureProcessing

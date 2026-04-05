@@ -13,7 +13,7 @@ import MyHeader from './MyHeader';
 import CreateAi from '../screen/CreateAi'
 import BecameVip from '../screen/BecameVip'
 import Login from '../screen/Login';
-import BecameClean from '../screen/BecameClean';
+import PictureProcessing from '../screen/PictureProcessing';
 import ProjectDetails from '../screen/ProjectDetails';
 
 // tab路由
@@ -38,7 +38,7 @@ const RootStack = createNativeStackNavigator({
     CreateAi: { screen: Warp(CreateAi, false), options: { title: '' } },
     BecameVip: { screen: Warp(BecameVip, false), options: { title: '' } },
     Login: { screen: Warp(Login, false), options: { headerShown: false } },
-    BecameClean: { screen: Warp(BecameClean, false), options: { title: '图片变清晰' }},
+    PictureProcessing: { screen: Warp(PictureProcessing, false), options: { title: '图片变清晰' }},
     ProjectDetails: { screen: Warp(ProjectDetails, false), options: { title: '项目详情' }},
   }
 })

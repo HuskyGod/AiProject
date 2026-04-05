@@ -134,21 +134,21 @@ export async function saveImageToAlbum(url: string, fileName: string) {
         console.log('res', res, downloadDest);
         const promise = CameraRoll.save(`file://${downloadDest}`);
         promise.then((result) => {
-          Toast.remove(loading)
+          Toast.removeAll()
           console.log(result);
-          Toast.show('保存图片到相册成功');
+          setTimeout(() => Toast.show('保存图片到相册成功'), 500);
           // Alert.alert('成功', '图片已保存至相册');
         }).catch((error) => {
           console.log(error)
-          Toast.remove(loading)
+          Toast.removeAll()
           // Alert.alert('失败', '保存失败');
-          Toast.fail('保存失败');
+          setTimeout(() => Toast.fail('保存失败'), 500);
         });
       }
     }).catch((err) => {
       console.log(err);
-      Toast.remove(loading)
-      Toast.fail('下载图片失败');
+      Toast.removeAll()
+      setTimeout(() => Toast.fail('下载图片失败'), 500);
     });
   } catch (error) {
     Toast.fail('保存图片时发生错误')
