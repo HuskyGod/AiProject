@@ -1,0 +1,105 @@
+{
+  "swapify": "Swapify",
+  "login": {
+    "login": "লগ ইন করুন",
+    "deiviceNo": "বর্তমান ডিভাইস আইডি"
+  },
+  "home": {
+    "createAiPictrue": "AI ছবি তৈরি",
+    "createAiVideo": "AI ভিডিও তৈরি",
+    "more": "আরও",
+    "fashionImage": "জনপ্রিয় ছবি",
+    "fashionVideo": "জনপ্রিয় ভিডিও",
+    "clearer": "স্পষ্টতা বাড়ান",
+    "FaceBeautification": "মুখের সৌন্দর্য বর্ধন"
+  },
+  "myCenter": {
+    "useName": "AI ব্যবহারকারী",
+    "longScore": "দীর্ঘমেয়াদী পয়েন্ট",
+    "dailyScore": "দৈনিক পয়েন্ট",
+    "beCameVip": "VIP হন",
+    "beCameVipDose": "এক্সক্লুসিভ পরিষেবা এবং সুবিধা পান",
+    "openAccount": "সদস্যতা সক্রিয় করুন",
+    "contact": "সupport যোগাযোগ করুন",
+    "signIn": "পয়েন্টের জন্য চেক-ইন করুন",
+    "vipTitle": "VIP এক্সক্লুসিভ পরিষেবা এবং সুবিধা",
+    "vipLastTime": "মেয়াদ শেষের তারিখ"
+  },
+  "createAI": {
+    "singleFace": "একক মুখ",
+    "multipleFaces": "একাধিক মুখ",
+    "uploadTemplateImage": "টেমপ্লেট ছবি আপলোড করুন",
+    "uploadTemplateVideo": "টেমপ্লেট ভিডিও আপলোড করুন",
+    "suppotMultiple": "একাধিক মুখ সমর্থন করে",
+    "channelInformationing": "চ্যানেল তথ্য আনা হচ্ছে",
+    "uploadTemplate": "টেমপ্লেট আপলোড হচ্ছে",
+    "channelTitle": "ফেস স্ব্যাপ চ্যানেল",
+    "startToCreate": "ফেস স্ব্যাপ শুরু করুন"
+  },
+  "common": {
+    "myProject": "আমার প্রকল্পগুলি",
+    "home": "হোম",
+    "myCenter": "প্রোফাইল",
+    "copySuccess": "কপি সফল",
+    "pictureBecomesClearer": "ছবি উন্নত হয়েছে",
+    "projectDetail": "প্রকল্পের বিবরণ",
+    "templateList": "টেমপ্লেট তালিকা",
+    "hint": "ইঙ্গিত",
+    "loading": "লোড হচ্ছে",
+    "all": "সব",
+    "success": "সফল",
+    "fail": "ব্যর্থ",
+    "uploadImage": "ছবি আপলোড করুন",
+    "empty": "কোনো ডেটা নেই",
+    "camera": "ক্যামেরা",
+    "fromTheAlbum": "অ্যালবাম থেকে নির্বাচন করুন",
+    "close": "বাতিল"
+  },
+  "toast": {
+    "hasUploadWithMultipleFaces": "আপলোড করা ভিডিওতে কি একাধিক মুখ আছে?",
+    "uploadSingleFace": "দয়া করে একক মুখের ছবি আপলোড করুন",
+    "close": "বন্ধ করুন",
+    "cancel": "বাতিল",
+    "confirm": "নিশ্চিত করুন",
+    "reupload": "পুনরায় আপলোড করুন",
+    "yes": "হ্যাঁ",
+    "no": "না",
+    "uploadSuccess": "আপলোড সফল",
+    "uploading": "আপলোড হচ্ছে",
+    "deleteProject": "এই প্রকল্পটি মুছবেন?",
+    "deleteSuccess": "মুছে ফেলা সফল",
+    "storagePermission": "স্টোরেজ অনুমতি",
+    "storagePermissionDesc": "ছবি সংরক্ষণ করার জন্য অ্যালবাম অ্যাক্সেস প্রয়োজন",
+    "buttonNeutral": "পরে জিজ্ঞাসা করুন",
+    "saveImageing": "ছবি সংরক্ষণ হচ্ছে",
+    "saveImageSuccess": "ছবি অ্যালবামে সফলভাবে সংরক্ষিত হয়েছে",
+    "saveFail": "সংরক্ষণ ব্যর্থ",
+    "downloadImageError": "ছবি ডাউনলোড ব্যর্থ",
+    "saveImageError": "ছবি সংরক্ষণ করার সময় একটি ত্রুটি ঘটেছে"
+  },
+  "becameVip": {
+    "desc_1": "অসীম ব্যবহারের জন্য VIP সদস্যতা প্রয়োজন",
+    "desc_2": "দৈনিক পয়েন্ট মধ্যরাতে পুনরুদ্ধার হয়। পুনরুদ্ধারের পরিমাণ: 45",
+    "desc_3": "এবার সদস্যতা কিনলে এলোমেলো বোনাস পয়েন্ট পাওয়া যাবে",
+    "desc_4": "এক্সক্লুসিভ ডাউনলোড গতি এবং ফেস স্ব্যাপ টাস্কের অগ্রাধিকার পান",
+    "desc_5": "ভিডিও অসীম ব্যবহারের জন্য, মাসিক প্যাকেজ সক্রিয় করতে সাপোর্টে যোগাযোগ করুন",
+    "restorePurchase": "ক্রয় পুনরুদ্ধার করুন",
+    "immediately": "এখনই কিনুন",
+    "iHaveAgreed": "আমি সম্মত হয়েছি",
+    "and": "এবং",
+    "userAgreement": "ব্যবহারকারীর চুক্তি",
+    "privacyPolicy": "গোপনীয়তা নীতি"
+  },
+  "porject": {
+    "status": "স্থিতি",
+    "type": "প্রকার",
+    "points": "ব্যবহৃত পয়েন্ট",
+    "missionTime": "টাস্কের সময়",
+    "processing": "প্রক্রিয়াধীন",
+    "save": "সংরক্ষণ",
+    "loadingPoject": "প্রকল্পের বিবরণ লোড হচ্ছে"
+  },
+  "teamplate": {
+    "empty": "কোনো টেমপ্লেট ডেটা নেই"
+  }
+}

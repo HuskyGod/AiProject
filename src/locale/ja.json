@@ -1,0 +1,105 @@
+{
+  "swapify": "Swapify",
+  "login": {
+    "login": "ログイン",
+    "deiviceNo": "現在のデバイスID"
+  },
+  "home": {
+    "createAiPictrue": "AI画像作成",
+    "createAiVideo": "AI動画作成",
+    "more": "もっと見る",
+    "fashionImage": "人気の画像",
+    "fashionVideo": "人気の動画",
+    "clearer": "鮮明化",
+    "FaceBeautification": "顔の美顔"
+  },
+  "myCenter": {
+    "useName": "AIユーザー",
+    "longScore": "長期ポイント",
+    "dailyScore": "每日ポイント",
+    "beCameVip": "VIPになる",
+    "beCameVipDose": "専用サービスと特典を取得",
+    "openAccount": "メンバーシップを開始",
+    "contact": "サポートに連絡",
+    "signIn": "チェックインでポイント獲得",
+    "vipTitle": "VIP専用サービスと特典",
+    "vipLastTime": "有効期限"
+  },
+  "createAI": {
+    "singleFace": "単一フェイス",
+    "multipleFaces": "複数フェイス",
+    "uploadTemplateImage": "テンプレート画像をアップロード",
+    "uploadTemplateVideo": "テンプレート動画をアップロード",
+    "suppotMultiple": "複数フェイス対応",
+    "channelInformationing": "チャネル情報取得中",
+    "uploadTemplate": "テンプレートアップロード中",
+    "channelTitle": "フェイススワップチャネル",
+    "startToCreate": "フェイススワップ開始"
+  },
+  "common": {
+    "myProject": "マイプロジェクト",
+    "home": "ホーム",
+    "myCenter": "プロフィール",
+    "copySuccess": "コピーしました",
+    "pictureBecomesClearer": "画像が鮮明になりました",
+    "projectDetail": "プロジェクト詳細",
+    "templateList": "テンプレート一覧",
+    "hint": "ヒント",
+    "loading": "読み込み中",
+    "all": "すべて",
+    "success": "成功",
+    "fail": "失敗",
+    "uploadImage": "画像をアップロード",
+    "empty": "データなし",
+    "camera": "カメラ",
+    "fromTheAlbum": "アルバムから選択",
+    "close": "キャンセル"
+  },
+  "toast": {
+    "hasUploadWithMultipleFaces": "アップロードした動画に複数の顔がありますか？",
+    "uploadSingleFace": "単一フェイスの画像をアップロードしてください",
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "confirm": "確認",
+    "reupload": "再アップロード",
+    "yes": "はい",
+    "no": "いいえ",
+    "uploadSuccess": "アップロード成功",
+    "uploading": "アップロード中",
+    "deleteProject": "このプロジェクトを削除しますか？",
+    "deleteSuccess": "削除成功",
+    "storagePermission": "ストレージ権限",
+    "storagePermissionDesc": "画像を保存するためにアルバムへのアクセスが必要です",
+    "buttonNeutral": "後で尋ねる",
+    "saveImageing": "画像を保存中",
+    "saveImageSuccess": "アルバムに画像を保存しました",
+    "saveFail": "保存失敗",
+    "downloadImageError": "画像のダウンロードに失敗しました",
+    "saveImageError": "画像の保存中にエラーが発生しました"
+  },
+  "becameVip": {
+    "desc_1": "無制限使用にはVIPメンバーシップが必要です",
+    "desc_2": "毎日午前0時にポイントが回復します。回復量：45",
+    "desc_3": "今回のメンバーシップ購入で、ランダムなボーナスポイントが付与されます",
+    "desc_4": "専用ダウンロード加速とフェイススワップタスクの優先処理を取得",
+    "desc_5": "動画の無制限使用については、サポートに連絡して月額プランを有効化してください",
+    "restorePurchase": "購入を復元",
+    "immediately": "今すぐ購入",
+    "iHaveAgreed": "同意しました",
+    "and": "および",
+    "userAgreement": "利用規約",
+    "privacyPolicy": "プライバシーポリシー"
+  },
+  "porject": {
+    "status": "ステータス",
+    "type": "タイプ",
+    "points": "消費ポイント",
+    "missionTime": "タスク時間",
+    "processing": "処理中",
+    "save": "保存",
+    "loadingPoject": "プロジェクト詳細を読み込み中"
+  },
+  "teamplate": {
+    "empty": "テンプレートデータなし"
+  }
+}

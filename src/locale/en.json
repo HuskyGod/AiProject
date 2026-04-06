@@ -1,0 +1,105 @@
+{
+  "swapify": "Swapify",
+  "login": {
+    "login": "Login",
+    "deiviceNo": "Current Device ID"
+  },
+  "home": {
+    "createAiPictrue": "AI Image Creation",
+    "createAiVideo": "AI Video Creation",
+    "more": "More",
+    "fashionImage": "Trending Images",
+    "fashionVideo": "Trending Videos",
+    "clearer": "Enhance Clarity",
+    "FaceBeautification": "Face Beautification"
+  },
+  "myCenter": {
+    "useName": "AI User",
+    "longScore": "Long-term Points",
+    "dailyScore": "Daily Points",
+    "beCameVip": "Become a VIP",
+    "beCameVipDose": "Get exclusive services and privileges",
+    "openAccount": "Activate Membership",
+    "contact": "Contact Support",
+    "signIn": "Check-in for Points",
+    "vipTitle": "VIP Exclusive Services & Privileges",
+    "vipLastTime": "Expiration Date"
+  },
+  "createAI": {
+    "singleFace": "Single Face",
+    "multipleFaces": "Multiple Faces",
+    "uploadTemplateImage": "Upload Template Image",
+    "uploadTemplateVideo": "Upload Template Video",
+    "suppotMultiple": "Supports Multiple Faces",
+    "channelInformationing": "Fetching Channel Info",
+    "uploadTemplate": "Uploading Template",
+    "channelTitle": "Face Swap Channel",
+    "startToCreate": "Start Face Swap"
+  },
+  "common": {
+    "myProject": "My Projects",
+    "home": "Home",
+    "myCenter": "Profile",
+    "copySuccess": "Copied Successfully",
+    "pictureBecomesClearer": "Image Enhanced",
+    "projectDetail": "Project Details",
+    "templateList": "Template List",
+    "hint": "Hint",
+    "loading": "Loading",
+    "all": "All",
+    "success": "Success",
+    "fail": "Failed",
+    "uploadImage": "Upload Image",
+    "empty": "No Data",
+    "camera": "Camera",
+    "fromTheAlbum": "From Album",
+    "close": "Cancel"
+  },
+  "toast": {
+    "hasUploadWithMultipleFaces": "Does the uploaded video contain multiple faces?",
+    "uploadSingleFace": "Please upload an image with a single face",
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "reupload": "Re-upload",
+    "yes": "Yes",
+    "no": "No",
+    "uploadSuccess": "Upload Successful",
+    "uploading": "Uploading",
+    "deleteProject": "Delete this project?",
+    "deleteSuccess": "Deleted Successfully",
+    "storagePermission": "Storage Permission",
+    "storagePermissionDesc": "Access to your album is required to save images",
+    "buttonNeutral": "Ask Later",
+    "saveImageing": "Saving Image",
+    "saveImageSuccess": "Image saved to album successfully",
+    "saveFail": "Save Failed",
+    "downloadImageError": "Failed to download image",
+    "saveImageError": "An error occurred while saving the image"
+  },
+  "becameVip": {
+    "desc_1": "Unlimited usage requires VIP membership",
+    "desc_2": "Daily points reset at midnight. Points can be used for features requiring points. Reset amount: 45",
+    "desc_3": "Purchasing membership this time will randomly grant extra points",
+    "desc_4": "Get exclusive download acceleration and priority processing for face swap tasks",
+    "desc_5": "For unlimited video usage, please contact support to activate the monthly video package",
+    "restorePurchase": "Restore Purchase",
+    "immediately": "Buy Now",
+    "iHaveAgreed": "I have agreed to",
+    "and": "and",
+    "userAgreement": "User Agreement",
+    "privacyPolicy": "Privacy Policy"
+  },
+  "porject": {
+    "status": "Status",
+    "type": "Type",
+    "points": "Points Consumed",
+    "missionTime": "Task Time",
+    "processing": "Processing",
+    "save": "Save",
+    "loadingPoject": "Loading Project Details"
+  },
+  "teamplate": {
+    "empty": "No Template Data"
+  }
+}

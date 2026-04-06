@@ -1,0 +1,105 @@
+{
+  "swapify": "Swapify",
+  "login": {
+    "login": "تسجيل الدخول",
+    "deiviceNo": "معرف الجهاز الحالي"
+  },
+  "home": {
+    "createAiPictrue": "إنشاء صور بالذكاء الاصطناعي",
+    "createAiVideo": "إنشاء فيديو بالذكاء الاصطناعي",
+    "more": "المزيد",
+    "fashionImage": "صور شائعة",
+    "fashionVideo": "فيديو شائع",
+    "clearer": "تحسين الوضوح",
+    "FaceBeautification": "تجميل الوجه"
+  },
+  "myCenter": {
+    "useName": "مستخدم الذكاء الاصطناعي",
+    "longScore": "نقاط طويلة الأجل",
+    "dailyScore": "نقاط يومية",
+    "beCameVip": "كن عضواً مميزاً",
+    "beCameVipDose": "احصل على خدمات حصرية ومزايا",
+    "openAccount": "تفعيل العضوية",
+    "contact": "اتصل بالدعم",
+    "signIn": "تسجيل الدخول اليومي للنقاط",
+    "vipTitle": "خدمات ومزايا حصرية للأعضاء المميزين",
+    "vipLastTime": "تاريخ الانتهاء"
+  },
+  "createAI": {
+    "singleFace": "وجه واحد",
+    "multipleFaces": "وجوه متعددة",
+    "uploadTemplateImage": "تحميل صورة القالب",
+    "uploadTemplateVideo": "تحميل فيديو القالب",
+    "suppotMultiple": "يدعم وجوهاً متعددة",
+    "channelInformationing": "جاري جلب معلومات القناة",
+    "uploadTemplate": "جاري تحميل القالب",
+    "channelTitle": "قناة تبديل الوجوه",
+    "startToCreate": "ابدأ تبديل الوجوه"
+  },
+  "common": {
+    "myProject": "مشاريعي",
+    "home": "الرئيسية",
+    "myCenter": "الملف الشخصي",
+    "copySuccess": "تم النسخ بنجاح",
+    "pictureBecomesClearer": "تم تحسين الصورة",
+    "projectDetail": "تفاصيل المشروع",
+    "templateList": "قائمة القوالب",
+    "hint": "تلميح",
+    "loading": "جاري التحميل",
+    "all": "الكل",
+    "success": "نجاح",
+    "fail": "فشل",
+    "uploadImage": "تحميل صورة",
+    "empty": "لا توجد بيانات",
+    "camera": "كاميرا",
+    "fromTheAlbum": "من الألبوم",
+    "close": "إلغاء"
+  },
+  "toast": {
+    "hasUploadWithMultipleFaces": "هل يحتوي الفيديو الذي تم تحميله على وجوه متعددة؟",
+    "uploadSingleFace": "يرجى تحميل صورة بوجه واحد",
+    "close": "إغلاق",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "reupload": "إعادة التحميل",
+    "yes": "نعم",
+    "no": "لا",
+    "uploadSuccess": "تم التحميل بنجاح",
+    "uploading": "جاري التحميل",
+    "deleteProject": "هل تريد حذف هذا المشروع؟",
+    "deleteSuccess": "تم الحذف بنجاح",
+    "storagePermission": "إذن التخزين",
+    "storagePermissionDesc": "يلزم الوصول إلى الألبوم لحفظ الصور",
+    "buttonNeutral": "اسأل لاحقاً",
+    "saveImageing": "جاري حفظ الصورة",
+    "saveImageSuccess": "تم حفظ الصورة في الألبوم بنجاح",
+    "saveFail": "فشل الحفظ",
+    "downloadImageError": "فشل تنزيل الصورة",
+    "saveImageError": "حدث خطأ أثناء حفظ الصورة"
+  },
+  "becameVip": {
+    "desc_1": "الاستخدام غير المحدود يتطلب عضوية مميزة",
+    "desc_2": "تتم استعادة النقاط اليومية عند منتصف الليل. الكمية المستعادة: 45",
+    "desc_3": "شراء العضوية هذه المرة سيمنح نقاطاً إضافية عشوائية",
+    "desc_4": "احصل على تسريع تنزيل حصري وأولوية في معالجة مهام تبديل الوجوه",
+    "desc_5": "للاستخدام غير المحدود للفيديو، يرجى الاتصال بالدعم لتفعيل الباقة الشهرية",
+    "restorePurchase": "استعادة الشراء",
+    "immediately": "اشترِ الآن",
+    "iHaveAgreed": "وافقت",
+    "and": "و",
+    "userAgreement": "اتفاقية المستخدم",
+    "privacyPolicy": "سياسة الخصوصية"
+  },
+  "porject": {
+    "status": "الحالة",
+    "type": "النوع",
+    "points": "النقاط المستهلكة",
+    "missionTime": "وقت المهمة",
+    "processing": "جاري المعالجة",
+    "save": "حفظ",
+    "loadingPoject": "جاري تحميل تفاصيل المشروع"
+  },
+  "teamplate": {
+    "empty": "لا توجد بيانات قوالب"
+  }
+}

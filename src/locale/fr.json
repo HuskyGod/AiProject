@@ -1,0 +1,105 @@
+{
+  "swapify": "Swapify",
+  "login": {
+    "login": "Connexion",
+    "deiviceNo": "ID de l'appareil actuel"
+  },
+  "home": {
+    "createAiPictrue": "Création d'image IA",
+    "createAiVideo": "Création de vidéo IA",
+    "more": "Plus",
+    "fashionImage": "Images tendances",
+    "fashionVideo": "Vidéos tendances",
+    "clearer": "Améliorer la clarté",
+    "FaceBeautification": "Embellissement du visage"
+  },
+  "myCenter": {
+    "useName": "Utilisateur IA",
+    "longScore": "Points à long terme",
+    "dailyScore": "Points quotidiens",
+    "beCameVip": "Devenir VIP",
+    "beCameVipDose": "Obtenez des services exclusifs et des privilèges",
+    "openAccount": "Activer l'adhésion",
+    "contact": "Contacter le support",
+    "signIn": "Check-in pour des points",
+    "vipTitle": "Services et privilèges exclusifs VIP",
+    "vipLastTime": "Date d'expiration"
+  },
+  "createAI": {
+    "singleFace": "Visage unique",
+    "multipleFaces": "Visages multiples",
+    "uploadTemplateImage": "Télécharger l'image du modèle",
+    "uploadTemplateVideo": "Télécharger la vidéo du modèle",
+    "suppotMultiple": "Prend en charge les visages multiples",
+    "channelInformationing": "Récupération des infos du canal",
+    "uploadTemplate": "Téléchargement du modèle",
+    "channelTitle": "Canal de échange de visage",
+    "startToCreate": "Commencer l'échange de visage"
+  },
+  "common": {
+    "myProject": "Mes projets",
+    "home": "Accueil",
+    "myCenter": "Profil",
+    "copySuccess": "Copié avec succès",
+    "pictureBecomesClearer": "Image améliorée",
+    "projectDetail": "Détails du projet",
+    "templateList": "Liste des modèles",
+    "hint": "Indice",
+    "loading": "Chargement",
+    "all": "Tout",
+    "success": "Succès",
+    "fail": "Échec",
+    "uploadImage": "Télécharger une image",
+    "empty": "Aucune donnée",
+    "camera": "Caméra",
+    "fromTheAlbum": "Depuis l'album",
+    "close": "Annuler"
+  },
+  "toast": {
+    "hasUploadWithMultipleFaces": "La vidéo téléchargée contient-elle plusieurs visages ?",
+    "uploadSingleFace": "Veuillez télécharger une image avec un seul visage",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "reupload": "Re-télécharger",
+    "yes": "Oui",
+    "no": "Non",
+    "uploadSuccess": "Téléchargement réussi",
+    "uploading": "Téléchargement en cours",
+    "deleteProject": "Supprimer ce projet ?",
+    "deleteSuccess": "Supprimé avec succès",
+    "storagePermission": "Permission de stockage",
+    "storagePermissionDesc": "L'accès à l'album est nécessaire pour sauvegarder les images",
+    "buttonNeutral": "Demander plus tard",
+    "saveImageing": "Sauvegarde de l'image",
+    "saveImageSuccess": "Image sauvegardée dans l'album avec succès",
+    "saveFail": "Échec de la sauvegarde",
+    "downloadImageError": "Échec du téléchargement de l'image",
+    "saveImageError": "Une erreur s'est produite lors de la sauvegarde de l'image"
+  },
+  "becameVip": {
+    "desc_1": "L'utilisation illimitée nécessite l'adhésion VIP",
+    "desc_2": "Les points quotidiens sont réinitialisés à minuit. Quantité réinitialisée : 45",
+    "desc_3": "L'achat d'adhésion cette fois-ci accordera des points bonus aléatoires",
+    "desc_4": "Obtenez une accélération de téléchargement exclusive et un traitement prioritaire",
+    "desc_5": "Pour une utilisation vidéo illimitée, contactez le support pour activer le forfait mensuel",
+    "restorePurchase": "Restaurer l'achat",
+    "immediately": "Acheter maintenant",
+    "iHaveAgreed": "J'ai accepté",
+    "and": "et",
+    "userAgreement": "Conditions d'utilisation",
+    "privacyPolicy": "Politique de confidentialité"
+  },
+  "porject": {
+    "status": "Statut",
+    "type": "Type",
+    "points": "Points consommés",
+    "missionTime": "Heure de la tâche",
+    "processing": "En traitement",
+    "save": "Enregistrer",
+    "loadingPoject": "Chargement des détails du projet"
+  },
+  "teamplate": {
+    "empty": "Aucune donnée de modèle"
+  }
+}

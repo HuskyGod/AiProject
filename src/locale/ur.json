@@ -1,0 +1,105 @@
+{
+  "swapify": "Swapify",
+  "login": {
+    "login": "لاگ ان کریں",
+    "deiviceNo": "موجودہ ڈیوائس آئی ڈی"
+  },
+  "home": {
+    "createAiPictrue": "AI تصویر کی تخلیق",
+    "createAiVideo": "AI ویڈیو کی تخلیق",
+    "more": "مزید",
+    "fashionImage": "مقبول تصاویر",
+    "fashionVideo": "مقبول ویڈیوز",
+    "clearer": "وضاحت بہتر بنائیں",
+    "FaceBeautification": "چہرے کی خوبصورتی"
+  },
+  "myCenter": {
+    "useName": "AI صارف",
+    "longScore": "طویل مدتی پوائنٹس",
+    "dailyScore": "روزانہ پوائنٹس",
+    "beCameVip": "VIP بنیں",
+    "beCameVipDose": "خصوصی خدمات اور مراعات حاصل کریں",
+    "openAccount": "رکنیت فعال کریں",
+    "contact": "سپورٹ سے رابطہ کریں",
+    "signIn": "پوائنٹس کے لیے چیک ان کریں",
+    "vipTitle": "VIP خصوصی خدمات اور مراعات",
+    "vipLastTime": "میعاد ختم ہونے کی تاریخ"
+  },
+  "createAI": {
+    "singleFace": "ایک چہرہ",
+    "multipleFaces": "متعدد چہرے",
+    "uploadTemplateImage": "سانچے کی تصویر اپ لوڈ کریں",
+    "uploadTemplateVideo": "سانچے کی ویڈیو اپ لوڈ کریں",
+    "suppotMultiple": "متعدد چہروں کی حمایت کرتا ہے",
+    "channelInformationing": "چینل کی معلومات حاصل کی جا رہی ہیں",
+    "uploadTemplate": "سانچہ اپ لوڈ ہو رہا ہے",
+    "channelTitle": "چہرہ تبدیل کرنے کا چینل",
+    "startToCreate": "چہرہ تبدیل کرنا شروع کریں"
+  },
+  "common": {
+    "myProject": "میرے پروجیکٹس",
+    "home": "ہوم",
+    "myCenter": "پروفائل",
+    "copySuccess": "کاپی کامیاب",
+    "pictureBecomesClearer": "تصویر بہتر ہو گئی",
+    "projectDetail": "پروجیکٹ کی تفصیلات",
+    "templateList": "سانچوں کی فہرست",
+    "hint": "اشارہ",
+    "loading": "لوڈ ہو رہا ہے",
+    "all": "تمام",
+    "success": "کامیاب",
+    "fail": "ناکام",
+    "uploadImage": "تصویر اپ لوڈ کریں",
+    "empty": "کوئی ڈیٹا نہیں",
+    "camera": "کیمرہ",
+    "fromTheAlbum": "البم سے منتخب کریں",
+    "close": "منسوخ کریں"
+  },
+  "toast": {
+    "hasUploadWithMultipleFaces": "کیا اپ لوڈ کی گئی ویڈیو میں متعدد چہرے ہیں؟",
+    "uploadSingleFace": "براہ کرم ایک چہرے والی تصویر اپ لوڈ کریں",
+    "close": "بند کریں",
+    "cancel": "منسوخ کریں",
+    "confirm": "تصدیق کریں",
+    "reupload": "دوبارہ اپ لوڈ کریں",
+    "yes": "ہاں",
+    "no": "نہیں",
+    "uploadSuccess": "اپ لوڈ کامیاب",
+    "uploading": "اپ لوڈ ہو رہا ہے",
+    "deleteProject": "کیا اس پروجیکٹ کو حذف کریں؟",
+    "deleteSuccess": "حذف کامیاب",
+    "storagePermission": "اسٹوریج کی اجازت",
+    "storagePermissionDesc": "تصاویر محفوظ کرنے کے لیے البم تک رسائی ضروری ہے",
+    "buttonNeutral": "بعد میں پوچھیں",
+    "saveImageing": "تصویر محفوظ کی جا رہی ہے",
+    "saveImageSuccess": "تصویر البم میں کامیابی سے محفوظ ہو گئی",
+    "saveFail": "محفوظ کرنے میں ناکامی",
+    "downloadImageError": "تصویر ڈاؤن لوڈ کرنے میں ناکامی",
+    "saveImageError": "تصویر محفوظ کرتے وقت ایک خرابی پیش آئی"
+  },
+  "becameVip": {
+    "desc_1": "لامحدود استعمال کے لیے VIP رکنیت ضروری ہے",
+    "desc_2": "روزانہ پوائنٹس آدھی رات کو بحال ہوتے ہیں۔ بحالی کی مقدار: 45",
+    "desc_3": "اس بار رکنیت خریدنے پر اضافی بونس پوائنٹس ملیں گے",
+    "desc_4": "خصوصی ڈاؤن لوڈ اسپیڈ اور چہرہ تبدیل کرنے کے کاموں کی ترجیحی پروسیسنگ حاصل کریں",
+    "desc_5": "ویڈیو کے لامحدود استعمال کے لیے، ماہانہ پیکج فعال کرنے کے لیے سپورٹ سے رابطہ کریں",
+    "restorePurchase": "خریداری بحال کریں",
+    "immediately": "ابھی خریدیں",
+    "iHaveAgreed": "میں متفق ہوں",
+    "and": "اور",
+    "userAgreement": "صارف کا معاہدہ",
+    "privacyPolicy": "رازداری کی پالیسی"
+  },
+  "porject": {
+    "status": "حیثیت",
+    "type": "قسم",
+    "points": "استعمال شدہ پوائنٹس",
+    "missionTime": "کام کا وقت",
+    "processing": "پروسیسنگ",
+    "save": "محفوظ کریں",
+    "loadingPoject": "پروجیکٹ کی تفصیلات لوڈ ہو رہی ہیں"
+  },
+  "teamplate": {
+    "empty": "کوئی سانچہ ڈیٹا نہیں"
+  }
+}

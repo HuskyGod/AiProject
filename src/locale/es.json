@@ -1,0 +1,105 @@
+{
+  "swapify": "Swapify",
+  "login": {
+    "login": "Iniciar sesión",
+    "deiviceNo": "ID del dispositivo actual"
+  },
+  "home": {
+    "createAiPictrue": "Creación de imágenes IA",
+    "createAiVideo": "Creación de videos IA",
+    "more": "Más",
+    "fashionImage": "Imágenes populares",
+    "fashionVideo": "Videos populares",
+    "clearer": "Mejorar claridad",
+    "FaceBeautification": "Embellecimiento facial"
+  },
+  "myCenter": {
+    "useName": "Usuario IA",
+    "longScore": "Puntos a largo plazo",
+    "dailyScore": "Puntos diarios",
+    "beCameVip": "Hazte VIP",
+    "beCameVipDose": "Obtén servicios exclusivos y privilegios",
+    "openAccount": "Activar membresía",
+    "contact": "Contactar soporte",
+    "signIn": "Registrarse para puntos",
+    "vipTitle": "Servicios y privilegios exclusivos VIP",
+    "vipLastTime": "Fecha de vencimiento"
+  },
+  "createAI": {
+    "singleFace": "Cara única",
+    "multipleFaces": "Múltiples caras",
+    "uploadTemplateImage": "Subir imagen de plantilla",
+    "uploadTemplateVideo": "Subir video de plantilla",
+    "suppotMultiple": "Soporta múltiples caras",
+    "channelInformationing": "Obteniendo info del canal",
+    "uploadTemplate": "Subiendo plantilla",
+    "channelTitle": "Canal de cambio de cara",
+    "startToCreate": "Comenzar cambio de cara"
+  },
+  "common": {
+    "myProject": "Mis proyectos",
+    "home": "Inicio",
+    "myCenter": "Perfil",
+    "copySuccess": "Copiado con éxito",
+    "pictureBecomesClearer": "Imagen mejorada",
+    "projectDetail": "Detalles del proyecto",
+    "templateList": "Lista de plantillas",
+    "hint": "Sugerencia",
+    "loading": "Cargando",
+    "all": "Todo",
+    "success": "Éxito",
+    "fail": "Fallido",
+    "uploadImage": "Subir imagen",
+    "empty": "Sin datos",
+    "camera": "Cámara",
+    "fromTheAlbum": "Desde el álbum",
+    "close": "Cancelar"
+  },
+  "toast": {
+    "hasUploadWithMultipleFaces": "¿El video subido tiene múltiples caras?",
+    "uploadSingleFace": "Por favor sube una imagen con una sola cara",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "reupload": "Volver a subir",
+    "yes": "Sí",
+    "no": "No",
+    "uploadSuccess": "Subida exitosa",
+    "uploading": "Subiendo",
+    "deleteProject": "¿Eliminar este proyecto?",
+    "deleteSuccess": "Eliminado con éxito",
+    "storagePermission": "Permiso de almacenamiento",
+    "storagePermissionDesc": "Se necesita acceso al álbum para guardar imágenes",
+    "buttonNeutral": "Preguntar más tarde",
+    "saveImageing": "Guardando imagen",
+    "saveImageSuccess": "Imagen guardada en el álbum con éxito",
+    "saveFail": "Error al guardar",
+    "downloadImageError": "Error al descargar la imagen",
+    "saveImageError": "Ocurrió un error al guardar la imagen"
+  },
+  "becameVip": {
+    "desc_1": "El uso ilimitado requiere membresía VIP",
+    "desc_2": "Los puntos diarios se restablecen a medianoche. Cantidad restablecida: 45",
+    "desc_3": "La compra de membresía esta vez otorgará puntos extra aleatorios",
+    "desc_4": "Obtén aceleración de descarga exclusiva y prioridad en tareas de cambio de cara",
+    "desc_5": "Para uso ilimitado de video, contacta a soporte para activar el paquete mensual",
+    "restorePurchase": "Restaurar compra",
+    "immediately": "Comprar ahora",
+    "iHaveAgreed": "He aceptado",
+    "and": "y",
+    "userAgreement": "Acuerdo de usuario",
+    "privacyPolicy": "Política de privacidad"
+  },
+  "porject": {
+    "status": "Estado",
+    "type": "Tipo",
+    "points": "Puntos consumidos",
+    "missionTime": "Hora de la tarea",
+    "processing": "Procesando",
+    "save": "Guardar",
+    "loadingPoject": "Cargando detalles del proyecto"
+  },
+  "teamplate": {
+    "empty": "Sin datos de plantillas"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "swapify": "Swapify",
+  "login": {
+    "login": "Entrar",
+    "deiviceNo": "ID do dispositivo atual"
+  },
+  "home": {
+    "createAiPictrue": "Criação de Imagem IA",
+    "createAiVideo": "Criação de Vídeo IA",
+    "more": "Mais",
+    "fashionImage": "Imagens em alta",
+    "fashionVideo": "Vídeos em alta",
+    "clearer": "Melhorar nitidez",
+    "FaceBeautification": "Embelezamento facial"
+  },
+  "myCenter": {
+    "useName": "Usuário IA",
+    "longScore": "Pontos de longo prazo",
+    "dailyScore": "Pontos diários",
+    "beCameVip": "Torne-se VIP",
+    "beCameVipDose": "Obtenha serviços exclusivos e privilégios",
+    "openAccount": "Ativar assinatura",
+    "contact": "Contatar suporte",
+    "signIn": "Check-in para pontos",
+    "vipTitle": "Serviços e privilégios exclusivos VIP",
+    "vipLastTime": "Data de expiração"
+  },
+  "createAI": {
+    "singleFace": "Rosto único",
+    "multipleFaces": "Múltiplos rostos",
+    "uploadTemplateImage": "Carregar imagem de modelo",
+    "uploadTemplateVideo": "Carregar vídeo de modelo",
+    "suppotMultiple": "Suporta múltiplos rostos",
+    "channelInformationing": "Obtendo informações do canal",
+    "uploadTemplate": "Carregando modelo",
+    "channelTitle": "Canal de troca de rosto",
+    "startToCreate": "Iniciar troca de rosto"
+  },
+  "common": {
+    "myProject": "Meus projetos",
+    "home": "Início",
+    "myCenter": "Perfil",
+    "copySuccess": "Copiado com sucesso",
+    "pictureBecomesClearer": "Imagem melhorada",
+    "projectDetail": "Detalhes do projeto",
+    "templateList": "Lista de modelos",
+    "hint": "Dica",
+    "loading": "Carregando",
+    "all": "Todos",
+    "success": "Sucesso",
+    "fail": "Falha",
+    "uploadImage": "Carregar imagem",
+    "empty": "Sem dados",
+    "camera": "Câmera",
+    "fromTheAlbum": "Do álbum",
+    "close": "Cancelar"
+  },
+  "toast": {
+    "hasUploadWithMultipleFaces": "O vídeo carregado tem múltiplos rostos?",
+    "uploadSingleFace": "Por favor, carregue uma imagem com um único rosto",
+    "close": "Fechar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "reupload": "Recarregar",
+    "yes": "Sim",
+    "no": "Não",
+    "uploadSuccess": "Carregamento bem-sucedido",
+    "uploading": "Carregando",
+    "deleteProject": "Excluir este projeto?",
+    "deleteSuccess": "Excluído com sucesso",
+    "storagePermission": "Permissão de armazenamento",
+    "storagePermissionDesc": "É necessário acesso ao álbum para salvar imagens",
+    "buttonNeutral": "Perguntar depois",
+    "saveImageing": "Salvando imagem",
+    "saveImageSuccess": "Imagem salva no álbum com sucesso",
+    "saveFail": "Falha ao salvar",
+    "downloadImageError": "Falha ao baixar imagem",
+    "saveImageError": "Ocorreu um erro ao salvar a imagem"
+  },
+  "becameVip": {
+    "desc_1": "Uso ilimitado requer assinatura VIP",
+    "desc_2": "Os pontos diários são restaurados à meia-noite. Quantidade restaurada: 45",
+    "desc_3": "A compra da assinatura desta vez concederá pontos bônus aleatórios",
+    "desc_4": "Obtenha aceleração de download exclusiva e processamento prioritário de tarefas",
+    "desc_5": "Para uso ilimitado de vídeo, entre em contato com o suporte para ativar o pacote mensal",
+    "restorePurchase": "Restaurar compra",
+    "immediately": "Comprar agora",
+    "iHaveAgreed": "Concordo",
+    "and": "e",
+    "userAgreement": "Termos de Uso",
+    "privacyPolicy": "Política de Privacidade"
+  },
+  "porject": {
+    "status": "Status",
+    "type": "Tipo",
+    "points": "Pontos consumidos",
+    "missionTime": "Hora da tarefa",
+    "processing": "Processando",
+    "save": "Salvar",
+    "loadingPoject": "Carregando detalhes do projeto"
+  },
+  "teamplate": {
+    "empty": "Sem dados de modelos"
+  }
+}
