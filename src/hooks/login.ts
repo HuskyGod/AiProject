@@ -4,6 +4,7 @@ import { getCurrencies, getLocales } from "react-native-localize";
 import { login } from "../service/user";
 import { setItem } from "../utils/storage";
 import { User } from "../model/userInfo";
+import initI18 from "../utils/i18";
 
 export const useLoginHook = () => {
   const [deviceId, setDeviceId] = useState('');
@@ -19,6 +20,7 @@ export const useLoginHook = () => {
       setDeviceId(id);
       setDeviceName(name)
       const languageTag = getLocales()[0].languageTag
+      initI18(languageTag)
       login({ openid: id, deviceName: name }).then((data) => {
         // console.log('登录成功')
         // data.data.jwt_token

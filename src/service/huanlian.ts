@@ -86,7 +86,7 @@ export const getAbilityImageRonghePrice = (option: { tongdao: number | string, t
 }
 
 // 图片换脸开始
-export const ImageRongHe = (option: { tongdao: number | string, template_id: number | string, target_id: number, face_match_list: { select_target_face_info: FaceImageList['face_rect'], select_muban_face_info: FaceImageList['face_rect'] } }) => {
+export const ImageRongHe = (option: { tongdao: number | string, template_id: number | string, target_id: number | string, face_match_list: { select_target_face_info: FaceImageList['face_rect'], select_muban_face_info: FaceImageList['face_rect'] } }) => {
   const formData = new FormData()
   formData.append('tongdao', option.tongdao)
   formData.append('template_id', option.template_id);
@@ -96,7 +96,7 @@ export const ImageRongHe = (option: { tongdao: number | string, template_id: num
 }
 
 // 视频换脸开始
-export const VideoRongHe = (option: { ref_id?: number | string, tongdao: number | string, template_id: number | string, target_id: number, select_target_face_info: FaceImageList['face_rect'] }) => {
+export const VideoRongHe = (option: { ref_id?: number | string, tongdao: number | string, template_id: number | string, target_id: number | string, select_target_face_info: FaceImageList['face_rect'] }) => {
   const formData = new FormData()
   formData.append('tongdao', option.tongdao)
   formData.append('template_id', option.template_id);

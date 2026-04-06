@@ -9,15 +9,16 @@ import { deleteHuanLianJob, HuanLianJobList } from '../../service/huanlian'
 import { JobList } from '../../model/JobList'
 import { chunkArray } from '../../utils'
 import TabView from '../../component/Tab'
+import { i18n } from '../../utils/i18'
 
 const Project: FC<{ item: JobList, reload: (value: boolean) => void }> = ({ item, reload }) => {
   const textList = useMemo(() => { 
     if (item.status_code === 2) {
       const result = [
-        { text: `状态: ${item.status}` },
-        { text: `类型：${item.type}` },
-        { text: `消耗积分：${item.score}` },
-        { text: `任务时间：${item.create_time}` },
+        { text: `${i18n.t("porject.status")}: ${item.status}` },
+        { text: `${i18n.t("porject.type")}：${item.type}` },
+        { text: `${i18n.t("porject.points")}：${item.score}` },
+        { text: `${i18n.t("porject.missionTime")}：${item.create_time}` },
         // { text: `${item.result_msg}` },
       ]
       if (item.result_msg) {
@@ -27,8 +28,8 @@ const Project: FC<{ item: JobList, reload: (value: boolean) => void }> = ({ item
     }
     if (item.status_code === 1) {
       return [
-        { text: `消耗积分：${item.score}` },
-        { text: `任务时间：${item.create_time}` },
+        { text: `${i18n.t("porject.points")}：${item.score}` },
+        { text: `${i18n.t("porject.missionTime")}：${item.create_time}` },
       ]
     }
     return []
@@ -43,7 +44,7 @@ const Project: FC<{ item: JobList, reload: (value: boolean) => void }> = ({ item
   const processingBox = (
     <Flex direction='column' justify='center' align='center' style={style.processingBox}>
       <Image source={require('../../assets/project/processing.png')} style={style.processingImage} />
-      <Text style={style.processingText}>处理中...</Text>
+      <Text style={style.processingText}>{i18n.t("porject.processing")}...</Text>
     </Flex>
   )
 
@@ -51,11 +52,11 @@ const Project: FC<{ item: JobList, reload: (value: boolean) => void }> = ({ item
     // await deleteHuanLianJob(item.order_id)
     // Toast.info('删除成功');
     // reload(true);
-    Modal.alert('提示', '是否删除此项目', [
-      { text: '否', style: 'cancel' },
-      { text: '是', onPress: async () => {
+    Modal.alert(i18n.t("common.hint"), i18n.t("toast.deleteProject"), [
+      { text: i18n.t("toast.no"), style: 'cancel' },
+      { text: i18n.t("toast.yes"), onPress: async () => {
         await deleteHuanLianJob(item.order_id);
-        Toast.info('删除成功');
+        Toast.info(i18n.t("toast.deleteSuccess"));
         reload(true);
       } },
     ])
@@ -178,7 +179,7 @@ const ScrollViewProject: FC<{ type: 0 | 1 | 2 }> = ({ type }) => {
       }
       {loading && (
         <Flex justify='center' align='center' style={{ marginVertical: adaptWidth(30) }}>
-          <View><Text style={style.loadingText}>加载中</Text></View>
+          <View><Text style={style.loadingText}>{i18n.t("common.loading")}</Text></View>
           <ActivityIndicator color="#ccc" />
         </Flex>
       )}
@@ -189,9 +190,9 @@ const ScrollViewProject: FC<{ type: 0 | 1 | 2 }> = ({ type }) => {
 const MyProject = () => {
   const [tabIndex, setTabIndex] = useState(0);
   const tabs = [
-    { title: '全部' },
-    { title: '成功' },
-    { title: '失败' },
+    { title: i18n.t("common.all") },
+    { title: i18n.t("common.success") },
+    { title: i18n.t("common.fail") },
   ]
 
   return (

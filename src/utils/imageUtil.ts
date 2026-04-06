@@ -4,6 +4,7 @@ import { Alert, PermissionsAndroid, Platform } from 'react-native';
 import { Asset, launchCamera, launchImageLibrary } from "react-native-image-picker";
 import { UpLoadImage, UpLoadVideo } from "../service/huanlian";
 import { CameraRoll } from "@react-native-camera-roll/camera-roll";
+import { i18n } from "./i18";
 const options = {
   // mediaType: 'photo',        // 媒体类型：'photo' | 'video' | 'mixed'
   includeBase64: false,      // 是否返回 Base64 数据
@@ -14,9 +15,9 @@ const options = {
 // 图片选择
 export const showImagePicker: () => Promise<Asset> = () => {
   const BUTTONS = [
-    '拍摄',
-    '从相册选择',
-    '取消',
+    i18n.t("common.camera"),
+    i18n.t("common.fromTheAlbum"),
+    i18n.t("common.close"),
   ]
   return new Promise((resolve, reject) => {
     ActionSheet.showActionSheetWithOptions(
@@ -90,11 +91,11 @@ export const requestStoragePermission = async () => {
       const granted = await PermissionsAndroid.request(
         PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
         {
-          title: '存储权限',
-          message: '需要访问您的相册以保存图片',
-          buttonNeutral: '稍后询问',
-          buttonNegative: '取消',
-          buttonPositive: '确定',
+          title: i18n.t("toast.storagePermission"),
+          message: i18n.t("toast.storagePermissionDesc"),
+          buttonNeutral: i18n.t("toast.buttonNeutral"),
+          buttonNegative: i18n.t("toast.cancel"),
+          buttonPositive: i18n.t("toast.confirm"),
         }
       );
       console.log(granted, PermissionsAndroid.RESULTS.GRANTED)
@@ -128,7 +129,7 @@ export async function saveImageToAlbum(url: string, fileName: string) {
     };
 
     const ret = RNFS.downloadFile(options);
-    const loading = Toast.loading('保存图片中')
+    const loading = Toast.loading(i18n.t("toast.saveImageing"))
     ret.promise.then((res) => {
       if (res && res.statusCode === 200) {
         console.log('res', res, downloadDest);
@@ -136,22 +137,22 @@ export async function saveImageToAlbum(url: string, fileName: string) {
         promise.then((result) => {
           Toast.removeAll()
           console.log(result);
-          setTimeout(() => Toast.show('保存图片到相册成功'), 500);
+          setTimeout(() => Toast.show(i18n.t("toast.saveImageSuccess")), 500);
           // Alert.alert('成功', '图片已保存至相册');
         }).catch((error) => {
           console.log(error)
           Toast.removeAll()
           // Alert.alert('失败', '保存失败');
-          setTimeout(() => Toast.fail('保存失败'), 500);
+          setTimeout(() => Toast.fail(i18n.t("toast.saveFail")), 500);
         });
       }
     }).catch((err) => {
       console.log(err);
       Toast.removeAll()
-      setTimeout(() => Toast.fail('下载图片失败'), 500);
+      setTimeout(() => Toast.fail(i18n.t("toast.downloadImageError")), 500);
     });
   } catch (error) {
-    Toast.fail('保存图片时发生错误')
+    Toast.fail(i18n.t("toast.saveImageError"))
     // Alert.alert('错误', '保存图片时发生错误');
   }
 }

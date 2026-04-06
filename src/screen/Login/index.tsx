@@ -5,6 +5,7 @@ import styles from './style'
 import CustomButton from '../../component/Button'
 import DeviceInfo from 'react-native-device-info'
 import { login } from '../../service/user'
+import { i18n } from '../../utils/i18'
 
 const Login = () => {
   const [deviceId, setDeviceId] = useState('');
@@ -36,8 +37,8 @@ const Login = () => {
 
   return (
     <Flex direction='column' justify='center' align='center' style={styles.container}>
-      <View style={{ width: '100%' }}><CustomButton title='登录' onPressOut={onPress} /></View>
-      <Text style={styles.text}>当前设备号：{deviceId}</Text>
+      <View style={{ width: '100%' }}><CustomButton title={i18n.t("login.login")} onPressOut={onPress} /></View>
+      <Text style={styles.text}>{i18n.t("login.deiviceNo")}：{deviceId}</Text>
     </Flex>
   )
 }

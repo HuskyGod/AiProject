@@ -1,0 +1,105 @@
+{
+  "swapify": "Swapify",
+  "login":{
+    "login": "登录",
+    "deiviceNo": "当前设备号"
+  },
+  "home": {
+    "createAiPictrue": "AI 图片创作",
+    "createAiVideo": "AI 视频创作",
+    "more": "更多",
+    "fashionImage": "流行图片",
+    "fashionVideo": "流行视频",
+    "clearer": "变清晰",
+    "FaceBeautification": "人脸美颜"
+  },
+  "myCenter": {
+    "useName": "AI用户",
+    "longScore": "长期积分数量",
+    "dailyScore": "每日积分数量",
+    "beCameVip": "成为会员",
+    "beCameVipDose": "获取您的专属服务 特权福利",
+    "openAccount": "开通会员",
+    "contact": "联系客服",
+    "signIn": "签到领积分",
+    "vipTitle": "会员专属服务 特权福利",
+    "vipLastTime": "到期时间"
+  },
+  "createAI": {
+    "singleFace": "单人脸",
+    "multipleFaces": "多人脸",
+    "uploadTemplateImage": "上传模板图片",
+    "uploadTemplateVideo": "上传模板视频",
+    "suppotMultiple": "支持多脸",
+    "channelInformationing": "获取渠道信息中",
+    "uploadTemplate": "上传模板中",
+    "channelTitle": "换脸通道",
+    "startToCreate": "开始换脸"
+  },
+  "common": {
+    "myProject": "我的作品",
+    "home": "首页",
+    "myCenter": "个人",
+    "copySuccess": "复制成功",
+    "pictureBecomesClearer": "图片变清晰",
+    "projectDetail": "作品详情",
+    "templateList": "模板列表",
+    "hint": "提示",
+    "loading": "加载中",
+    "all": "全部",
+    "success": "成功",
+    "fail": "失败",
+    "uploadImage": "上传图片",
+    "empty": "暂无数据",
+    "camera": "拍摄",
+    "fromTheAlbum": "从相册选择",
+    "close": "取消"
+  },
+  "toast": {
+    "hasUploadWithMultipleFaces": "您上传视频中有多个人脸吗",
+    "uploadSingleFace": "请上传单人脸的图片",
+    "close": "关闭",
+    "cancel": "取消",
+    "confirm": "确定",
+    "reupload": "重新上传",
+    "yes": "是",
+    "no": "否",
+    "uploadSuccess": "上传成功",
+    "uploading": "上传中",
+    "deleteProject": "是否删除此项目",
+    "deleteSuccess": "删除成功",
+    "storagePermission": "存储权限",
+    "storagePermissionDesc": "需要访问您的相册以保存图片",
+    "buttonNeutral": "稍后询问",
+    "saveImageing": "保存图片中",
+    "saveImageSuccess": "保存图片到相册成功",
+    "saveFail": "保存失败",
+    "downloadImageError": "下载图片失败",
+    "saveImageError": "保存图片时发生错误"
+  },
+  "becameVip": {
+    "desc_1": "需要会员功能不限量使用",
+    "desc_2": "每日零点恢复每日积分，积分可以使用需要积分的功能，恢复数量：45",
+    "desc_3": "本次购买会员，将会额外随机赠送积分",
+    "desc_4": "获得专属的下载加速，以及换脸任务排队优先处理",
+    "desc_5": "如果想不限量使用视频功能，请联系客服开通视频包月套餐",
+    "restorePurchase": "恢复购买",
+    "immediately": "立即购买",
+    "iHaveAgreed": "我已同意",
+    "and": "与",
+    "userAgreement": "用户协议",
+    "privacyPolicy": "隐私政策"
+  },
+  "porject": {
+    "status": "状态",
+    "type": "类型",
+    "points": "消耗积分",
+    "missionTime": "任务时间",
+    "processing": "处理中",
+    "save": "保持",
+    "loadingPoject": "加载项目详情中"
+  },
+  "teamplate": {
+    "empty": "暂无模板数据"
+  }
+}

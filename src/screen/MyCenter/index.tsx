@@ -10,13 +10,14 @@ import { useNavigation } from '@react-navigation/native'
 import UserContext from '../../context/userInfo'
 import Clipboard from '@react-native-clipboard/clipboard'
 import { checkIn } from '../../service/huanlian'
+import { i18n } from '../../utils/i18'
 
 const MyCenter = () => {
   const navigation = useNavigation();
   const userInfo = useContext(UserContext)
   const list = [
     {
-      title: '我的作品',
+      title: i18n.t("common.myProject"),
       icon: require('../../assets/myCenter/project.png'),
       value: '',
       onClick: () => {
@@ -24,7 +25,7 @@ const MyCenter = () => {
       }
     },
     {
-      title: '联系客服',
+      title: i18n.t("myCenter.contact"),
       icon: require('../../assets/myCenter/customerService.png'),
     },
     // {
@@ -32,7 +33,7 @@ const MyCenter = () => {
     //   icon: require('../../assets/myCenter/advertising.png'),
     // },
     {
-      title: '签到领积分',
+      title: i18n.t("myCenter.signIn"),
       icon: require('../../assets/myCenter/signIn.png'),
       onClick: () => {
         checkIn()
@@ -42,7 +43,7 @@ const MyCenter = () => {
 
   const copyToClipboard = () => {
     Clipboard.setString(userInfo.uid!);
-    Toast.info('复制成功');
+    Toast.info(i18n.t("common.copySuccess"));
   };
 
   const onLinkBecameVip = () => {
@@ -67,7 +68,7 @@ const MyCenter = () => {
       </Flex>
       {/* 用户信息 */}
       <Flex style={style.userInfo} direction='column' justify='center' align='center'>
-        <View><Text style={style.userTitle}>LOOPY YA</Text></View>
+        <View><Text style={style.userTitle}>{i18n.t("myCenter.useName")}</Text></View>
         <Flex align='center'>
           <Text style={style.id}>ID：{userInfo.uid || '--'}</Text>
           <TouchableOpacity onPress={copyToClipboard}><Image source={require('../../assets/myCenter/copy.png')} style={style.copy} /></TouchableOpacity>
@@ -81,7 +82,7 @@ const MyCenter = () => {
             <Image source={require('../../assets/myCenter/priceIcon.png')} style={style.iconImage} />
             <Text style={style.userValue}>{userInfo.long_score}</Text>
           </Flex>
-          <Text style={style.valueTitle}>长期积分数量</Text>
+          <Text style={style.valueTitle}>{i18n.t("myCenter.longScore")}</Text>
         </Flex>
         {/* 分割线 */}
         <View style={style.line} />
@@ -91,7 +92,7 @@ const MyCenter = () => {
             <Image source={require('../../assets/myCenter/timeIcon.png')} style={style.iconImage} />
             <Text style={style.userValue}>{userInfo.daily_score}</Text>
           </Flex>
-          <Text style={style.valueTitle}>每日积分数量</Text>
+          <Text style={style.valueTitle}>{i18n.t("myCenter.dailyScore")}</Text>
         </Flex>
       </Flex>
       {/* 成为Vip */}
@@ -104,11 +105,11 @@ const MyCenter = () => {
         >
           <Flex justify='between' align='center' style={style.vipBoxContent}>
             <View>
-              <Text style={style.vipText}>成为会员</Text>
-              <Text style={style.vipSubText}>获取您的专属服务 特权福利</Text>
+              <Text style={style.vipText}>{i18n.t("myCenter.beCameVip")}</Text>
+              <Text style={style.vipSubText}>{i18n.t("myCenter.beCameVipDose")}</Text>
             </View>
             <View style={style.vipButton}>
-              <CustomButton onPressOut={onLinkBecameVip} size='small' title="开通会员" />
+              <CustomButton onPressOut={onLinkBecameVip} size='small' title={i18n.t("myCenter.openAccount")} />
             </View>
           </Flex>
         </LinearGradient>
@@ -142,8 +143,8 @@ const MyCenter = () => {
         >
           <Flex justify='between' align='center' style={style.vipBoxContent}>
             <View>
-              <Text style={style.vipText}>会员专属服务 特权福利</Text>
-              <Text style={style.vipSubText}>到期时间： {userInfo.vip_time}</Text>
+              <Text style={style.vipText}>{i18n.t("myCenter.vipTitle")}</Text>
+              <Text style={style.vipSubText}>{i18n.t("myCenter.vipLastTime")}： {userInfo.vip_time}</Text>
             </View>
             {/* <View style={style.vipButton}>
               <CustomButton onPressOut={onLinkBecameVip} size='small' title="获取积分" />

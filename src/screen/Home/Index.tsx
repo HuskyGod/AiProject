@@ -9,6 +9,7 @@ import { getHomeInfo } from '../../service/huanlian'
 import { HomeInfo } from '../../model/HomeInfo'
 import { chunkArray } from '../../utils'
 import LinearGradient from 'react-native-linear-gradient'
+import { i18n } from '../../utils/i18'
 
 const Home = () => {
   const navigation = useNavigation();
@@ -28,13 +29,13 @@ const Home = () => {
         // },
         {
           id: 2,
-          title: '变清晰',
+          title: i18n.t("home.clearer"),
           icon: require('../../assets/home/tab/clarify.png'),
           onPress: () => navigation.navigate('PictureProcessing', { type: 1 }),
         },
         {
           id: 3,
-          title: '人脸美颜',
+          title: i18n.t("home.FaceBeautification"),
           icon: require('../../assets/home/tab/faceBeauty.png'),
           onPress: () => navigation.navigate('PictureProcessing', { type: 2 }),
         },
@@ -91,13 +92,13 @@ const Home = () => {
     const list = [] as { type: number, title: string, images: (HomeInfo['fashion_images'])[] }[];
     // 流行图片
     const fashionImage = {
-      title: '流行图片',
+      title: i18n.t("home.fashionImage"),
       type: 1,
       images: chunkArray(homeInfo.fashion_images.splice(0, 4), 2)
     }
     // 流行视频
     const fashionVideo = {
-      title: '流行视频',
+      title: i18n.t("home.fashionVideo"),
       type: 2,
       images: chunkArray(homeInfo.fashion_videos.splice(0, 4), 2)
     }
@@ -152,7 +153,8 @@ const Home = () => {
           <Image source={require('../../assets/home/vip.png')} style={style.vipBox} />
         </Flex>
         {/* 中间的文本 */}
-        <View><Text style={style.headerText}>Swapify</Text></View>
+        {/* Swapify */}
+        <View><Text style={style.headerText}>{i18n.t('swapify')}</Text></View>
         {/* 右边的内容 */}
         <Flex align='center' style={[style.integrationWarp]}>
           {/* 临时的 */}
@@ -175,14 +177,14 @@ const Home = () => {
           <TouchableOpacity style={style.touchBox} onPress={() => navigation.navigate('CreateAi', { type: 1 })}>
             <ImageBackground style={style.touchBox} source={require('../../assets/home/background.png')} >
               <Image source={require('../../assets/home/camera.png')} style={style.iconImage} />
-              <Text style={style.text}>AI 图片创作</Text>
+              <Text style={style.text}>{i18n.t("home.createAiPictrue")}</Text>
             </ImageBackground>
           </TouchableOpacity>
           {/* 视频 */}
           <TouchableOpacity style={style.touchBox} onPress={() => navigation.navigate('CreateAi', { type: 2 })}>
             <ImageBackground style={style.touchBox} source={require('../../assets/home/background.png')}>
               <Image source={require('../../assets/home/video.png')} style={style.iconImage} />
-              <Text style={style.text}>AI 视频创作</Text>
+              <Text style={style.text}>{i18n.t("home.createAiVideo")}</Text>
             </ImageBackground>
           </TouchableOpacity>
         </Flex>
@@ -224,7 +226,9 @@ const Home = () => {
                         </View>
                         <TouchableOpacity onPress={() => onMore(item.type)}>
                           <Flex align='center'>
-                            <Text style={[style.moreImageText, { color: '#999', marginRight: 5 }]}>更多</Text>
+                            <Text style={[style.moreImageText, { color: '#999', marginRight: 5 }]}>
+                              {i18n.t('home.more')}
+                            </Text>
                             <Icon name={'right'} color='#999' size={adaptWidth(28)} />
                           </Flex>
                         </TouchableOpacity>

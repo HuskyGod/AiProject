@@ -16,13 +16,14 @@ import Login from '../screen/Login';
 import PictureProcessing from '../screen/PictureProcessing';
 import ProjectDetails from '../screen/ProjectDetails';
 import TemplateList from '../screen/TemplateList';
+import { i18n } from '../utils/i18';
 
 // tab路由
 const tabNavigator = createBottomTabNavigator({
   tabBar: (props) => <TabView {...props} />,
   screens: {
-    Home: { screen: Warp(Home), options: { headerShown: false, title: 'Home' } },
-    MyCenter: { screen: Warp(MyCenter), options: { headerShown: false, title: 'Profile' } },
+    Home: { screen: Warp(Home), options: { headerShown: false, title: i18n.t("common.home") } },
+    MyCenter: { screen: Warp(MyCenter), options: { headerShown: false, title: i18n.t("common.myCenter") } },
   },
 });
 
@@ -35,13 +36,13 @@ const RootStack = createNativeStackNavigator({
   },
   screens: {
     tab: { screen: tabNavigator, options: { headerShown: false } },
-    MyProject: { screen: Warp(MyProject, false), options: { title: '我的作品' } },
+    MyProject: { screen: Warp(MyProject, false), options: { title: i18n.t("common.myProject") } },
     CreateAi: { screen: Warp(CreateAi, false), options: { title: '' } },
     BecameVip: { screen: Warp(BecameVip, false), options: { title: '' } },
     Login: { screen: Warp(Login, false), options: { headerShown: false } },
-    PictureProcessing: { screen: Warp(PictureProcessing, false), options: { title: '图片变清晰' }},
-    ProjectDetails: { screen: Warp(ProjectDetails, false), options: { title: '项目详情' }},
-    TemplateList: { screen: Warp(TemplateList, false), options: { title: '模板列表' }},
+    PictureProcessing: { screen: Warp(PictureProcessing, false), options: { title: i18n.t("common.myProject") }},
+    ProjectDetails: { screen: Warp(ProjectDetails, false), options: { title: i18n.t("common.projectDetail") }},
+    TemplateList: { screen: Warp(TemplateList, false), options: { title: i18n.t("common.templateList") }},
   }
 })
 

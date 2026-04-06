@@ -9,6 +9,7 @@ import { ActivityIndicator, Flex } from '@ant-design/react-native';
 import CustomButton from '../../component/Button';
 import { adaptWidth } from '../../utils/responsive_utils';
 import { saveImageToAlbum } from '../../utils/imageUtil';
+import { i18n } from '../../utils/i18';
 type DetailsRouteProp = RouteProp<{
   ProjectDetails: { orderId: string };
 }, 'ProjectDetails'>;
@@ -31,7 +32,7 @@ const ProjectDetails = () => {
 
   if (!projectDetails) {
     return <Flex direction='column' justify='center' align='center' style={styles.container}>
-      <Text>加载项目详情中...</Text>
+      <Text>{i18n.t("project.loadingPoject")}...</Text>
       <ActivityIndicator color={"#fff"} />
     </Flex>
   }
@@ -47,7 +48,7 @@ const ProjectDetails = () => {
       <View style={styles.contentBox}>
         {!projectDetails?.images_new?.length ? <Image source={{ uri: projectDetails.images_new[0].img_url }} style={styles.templateImage} /> : null }
       </View>
-      <View style={{ width: '100%', marginBottom: adaptWidth(20) }}><CustomButton title='保持图片' onPressOut={onSaveImage} /></View>
+      <View style={{ width: '100%', marginBottom: adaptWidth(20) }}><CustomButton title={i18n.t("porject.save")} onPressOut={onSaveImage} /></View>
     </Flex>
   )
 }

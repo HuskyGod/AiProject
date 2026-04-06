@@ -13,6 +13,7 @@ import CustomButton from '../../component/Button'
 import { ChannelPrice } from '../../model/ChannelPrice'
 import UserContext from '../../context/userInfo'
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native'
+import { i18n } from '../../utils/i18'
 
 type PictureRouteProp = RouteProp<{
   PictureProcessing: { type: number };
@@ -79,7 +80,7 @@ const PictureProcessing = () => {
   // 没上传时候的图片
   const baseTemplateView = (
     <>
-      <Text style={styles.templateTitle}>上传图片</Text>
+      <Text style={styles.templateTitle}>{i18n.t("common.uploadImage")}</Text>
     </>
   );
 
@@ -138,7 +139,7 @@ const PictureProcessing = () => {
       </Flex>
       <View style={styles.configBox}>
         <View style={styles.channelBox}>
-          <View><Text style={styles.channelText}>换脸通道</Text></View>
+          <View><Text style={styles.channelText}>{i18n.t("createAI.channelTitle")}</Text></View>
           {/* 设置渠道 */}
           <Flex style={{ marginTop: adaptWidth(20), marginBottom: adaptWidth(16) }}>
             {
@@ -152,7 +153,9 @@ const PictureProcessing = () => {
           {/* 提示文案 */}
           <Text style={styles.channelTip}>{currentChannel.tongdao_desc}</Text>
         </View>
-        <CustomButton loading={loading} disable={disable} title='变清晰' onPressOut={onClick} />
+        <CustomButton loading={loading} disable={disable} title={
+          route.params.type === 1 ? i18n.t("home.clearer") : i18n.t("home.FaceBeautification")
+        } onPressOut={onClick} />
       </View>
     </Flex>
   )

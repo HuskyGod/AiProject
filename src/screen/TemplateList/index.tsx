@@ -9,6 +9,7 @@ import { Flex } from '@ant-design/react-native';
 import { chunkArray } from '../../utils';
 import styles from './style';
 import Empty from '../../component/Empty';
+import { i18n } from '../../utils/i18';
 type TemplateListRouteProp = RouteProp<{
   TemplateList: { type: number };
 }, 'TemplateList'>;
@@ -104,7 +105,7 @@ const TemplateList = () => {
       {
         !currentTab && !loadingTab && (
           <Flex direction='column' style={{ height: '100%', paddingHorizontal: adaptWidth(48), overflow: 'hidden' }}>
-            <View style={{ height: '80%' }}><Empty title='暂无模板数据' /></View>
+            <View style={{ height: '80%' }}><Empty title={i18n.t("teamplate.empty")} /></View>
             {/* <View style={{ width: '100%' }}><CustomButton title='去创作' /></View> */}
           </Flex>
         )
@@ -132,7 +133,7 @@ const TemplateList = () => {
             }
           }}
           onEndReachedThreshold={0.5}
-          ListFooterComponent={loading ? <Flex justify='center'><Text style={{ color: '#fff', fontSize: adaptWidth(28), marginRight: adaptWidth(20) }}>加载中</Text><ActivityIndicator size='small' color="#fff" /></Flex> : null}
+          ListFooterComponent={loading ? <Flex justify='center'><Text style={{ color: '#fff', fontSize: adaptWidth(28), marginRight: adaptWidth(20) }}>{i18n.t("common.loading")}</Text><ActivityIndicator size='small' color="#fff" /></Flex> : null}
         />
       )}
     </Flex>

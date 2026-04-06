@@ -1,5 +1,5 @@
 export interface UploadPictureWIthFace {
-    id:              number;
+    id:              number | string;
     img_url:         string;
     face_image_list: FaceImageList[];
 }

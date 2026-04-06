@@ -12,6 +12,7 @@ import getPaymentRequest from '../../utils/GooglePlay';
 import UserContext from '../../context/userInfo';
 import { PaymentRequest } from '@google/react-native-make-payment';
 import { endConnection, ErrorCode, initConnection, purchaseUpdatedListener, useIAP } from 'react-native-iap';
+import { i18n } from '../../utils/i18';
 
 const BecameVip = () => {
   const navigation = useNavigation()
@@ -39,11 +40,11 @@ const BecameVip = () => {
   const [payId, setPayId] = useState<string>('');
   const [priceStepList, setPriceStepList] = useState<Pay[]>([])
   const list = [
-    "需要会员功能不限量使用",
-    "每日零点恢复每日积分，积分可以使用需要积分的功能，恢复数量：45",
-    "本次购买会员，将会额外随机赠送积分",
-    "获得专属的下载加速，以及换脸任务排队优先处理",
-    "如果想不限量使用视频功能，请联系客服开通视频包月套餐"
+    i18n.t("becameVip.desc_1"),
+    i18n.t("becameVip.desc_2"),
+    i18n.t("becameVip.desc_3"),
+    i18n.t("becameVip.desc_4"),
+    i18n.t("becameVip.desc_5")
   ];
 
   const getPriceStepList = async () => {
@@ -134,7 +135,7 @@ const BecameVip = () => {
         <TouchableOpacity onPress={() => onPressOut(true)}>
           <Flex align='center'>
             <View><Image source={require('../../assets/common/reload.png')} style={styles.reloadIcon} /></View>
-            <Text style={styles.reloadText}>恢复购买</Text>
+            <Text style={styles.reloadText}>{i18n.t("becameVip.restorePurchase")}</Text>
           </Flex>
         </TouchableOpacity>
       )
@@ -170,7 +171,7 @@ const BecameVip = () => {
         <View style={{ height: adaptWidth(130), width: '100%' }} />
         {/* 上边区域 */}
         <View style={styles.container}>
-          <Text style={styles.title}>成为会员</Text>
+          <Text style={styles.title}>{i18n.t("myCenter.beCameVip")}</Text>
           {/* 每一项 */}
           <View>
             {list.map((text, index) => (
@@ -198,12 +199,12 @@ const BecameVip = () => {
               </TouchableOpacity>
             ))}
           </View>
-          {priceStepList.length ? (<CustomButton loading={loading} title={`立即购买 ${currentPrice.price || 0}元`} onPressOut={() => onPressOut(false)} />) : null}
+          {priceStepList.length ? (<CustomButton loading={loading} title={`${i18n.t("becameVip.immediately")} ${currentPrice.price || 0}元`} onPressOut={() => onPressOut(false)} />) : null}
           <Flex justify='center' align='center' style={{ marginVertical: adaptWidth(30) }}>
-            <Text style={styles.agreementText}>我已同意</Text>
-            <TouchableOpacity><Text style={styles.underlineText}>用户协议</Text></TouchableOpacity>
-            <Text style={styles.agreementText}>与</Text>
-            <TouchableOpacity><Text style={styles.underlineText}>隐私政策</Text></TouchableOpacity>
+            <Text style={styles.agreementText}>{i18n.t("becameVip.iHaveAgreed")}</Text>
+            <TouchableOpacity><Text style={styles.underlineText}>{i18n.t("becameVip.userAgreement")}</Text></TouchableOpacity>
+            <Text style={styles.agreementText}>{i18n.t("becameVip.and")}</Text>
+            <TouchableOpacity><Text style={styles.underlineText}>{i18n.t("becameVip.privacyPolicy")}</Text></TouchableOpacity>
           </Flex>
         </View>
       </Flex>

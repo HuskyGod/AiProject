@@ -8,7 +8,7 @@ export interface HomeInfo {
 }
 
 export interface Image {
-    i_id:            string;
+    i_id:            string | number;
     img_name:        null | string;
     image:           string;
     thumbnail:       string;
@@ -16,6 +16,7 @@ export interface Image {
     video_name?: string;
     face_image?: string;
     video?:      string;
+    duration?:   string | number
 }
 
 

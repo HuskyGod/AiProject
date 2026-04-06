@@ -1,5 +1,5 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import { Image as ImageType, Video as VideoType } from '../../model/HomeInfo' 
+import { Image as ImageType } from '../../model/HomeInfo' 
 import React, { FC, useContext, useEffect, useMemo, useState } from 'react'
 import { ActivityIndicator, Flex, Modal, Toast } from '@ant-design/react-native'
 import style from './style'
@@ -17,8 +17,9 @@ import { UploadVideoWIthFace } from '../../model/UploadVideoWIthFace'
 import Video from 'react-native-video'
 import { ChannelPrice } from '../../model/ChannelPrice'
 import UserContext from '../../context/userInfo'
+import { i18n } from '../../utils/i18'
 type DetailsRouteProp = RouteProp<{
-  CreateAi: { type: number } & (ImageType | VideoType);
+  CreateAi: { type: number } & (ImageType);
 }, 'CreateAi'>;
 
 // 渲染人脸
@@ -85,8 +86,8 @@ const CreateAi = () => {
       setVideoFaceType(1);
       setVideoInfo({
         i_id: route.params.i_id as number,
-        video_url: route.params.video,
-        duration:  route.params.duration
+        video_url: route.params.video!,
+        duration:  route.params.duration!
       });
     }
   }
@@ -120,15 +121,15 @@ const CreateAi = () => {
       console.log('result', result)
       if (result.data) {
         setVideoInfo(result.data)
-        Modal.alert('提示', '您上传视频中有多个人脸吗', [
+        Modal.alert(i18n.t("common.hint"), i18n.t("toast.hasUploadWithMultipleFaces"), [
           {
-            text: '单人脸',
+            text: i18n.t("createAI.singleFace"),
             onPress: () => {
               setVideoFaceType(1);
             },
           },
           {
-            text: '多人脸',
+            text: i18n.t("createAI.multipleFaces"),
             onPress: async () => {
               setVideoFaceType(2);
               const result = await uploadImageWithTemplate(2, () => Toast.loading("上传中")).finally(() => Toast.removeAll());
@@ -158,9 +159,9 @@ const CreateAi = () => {
 
   // 重新上传张人脸 (视频上传后多人脸处理 )
   const reUploadInfo = () => {
-    Modal.alert('提示', '请上传单人脸的图片 ', [
-      { text: '关闭', style: 'cancel' },
-      { text: '重新上传', onPress: async () => {
+    Modal.alert(i18n.t("common.hint"), i18n.t("toast.uploadSingleFace"), [
+      { text: i18n.t("toast.close"), style: 'cancel' },
+      { text: i18n.t("toast.reupload"), onPress: async () => {
         onUploadViewTemplateFace();
       } },
     ])
@@ -168,9 +169,9 @@ const CreateAi = () => {
 
   // 上传目标人脸
   const onUploadTarget = async () => {
-    const result = await uploadImageWithTemplate(2, () => Toast.loading("上传中")).finally(() => {
+    const result = await uploadImageWithTemplate(2, () => Toast.loading(i18n.t("toast.uploading"))).finally(() => {
       Toast.removeAll()
-      Toast.show('上传成功')
+      Toast.show(i18n.t("toast.uploadSuccess"))
     });
     if (result.data) {
       if (result.data) {
@@ -206,8 +207,8 @@ const CreateAi = () => {
   // 没上传时候的图片
   const baseTemplateView = (
     <>
-      <Text style={style.templateTitle}>上传模板{currentType === 1 ? '图片' : '视频'}</Text>
-      <Text style={style.templateText}>支持多脸</Text>
+      <Text style={style.templateTitle}>{currentType === 1 ? i18n.t("createAI.uploadTemplateImage") : i18n.t("createAI.uploadTemplateVideo")}</Text>
+      <Text style={style.templateText}>{i18n.t("createAI.suppotMultiple")}</Text>
     </>
   );
 
@@ -217,9 +218,9 @@ const CreateAi = () => {
     return (videoFaceType === 2 ? !templateInfo?.id : false) || !videoInfo || !targetInfo || !currentChannel;
   }, [currentType, templateInfo, targetInfo, currentChannel, videoFaceType])
 
-  // 获取价格
+  // 获取价格 '获取渠道信息中'
   const getPrice = async () => {
-    Toast.loading('获取渠道信息中');
+    Toast.loading(i18n.t("toast.channelInformationing"));
     const result = await (currentType === 1 ? getAbilityImageRonghePrice({ tongdao: currentChannel.tongdao_id, template_id: templateInfo?.id! }) : getAbilityVideoRonghePrice({ tongdao: currentChannel.tongdao_id, template_id: videoInfo?.i_id! }));
     console.log('currentChannel price', result);
     Toast.removeAll();
@@ -277,7 +278,7 @@ const CreateAi = () => {
           ) : null
         }
         {templateLoading ? <View style={{ marginBottom: adaptWidth(20) }}><ActivityIndicator color={"#fff"} /></View> : null}
-        {templateLoading ? <Text style={style.templateTitle}>上传模板中...</Text> : !templateInfo && !videoInfo ? baseTemplateView : (
+        {templateLoading ? <Text style={style.templateTitle}>{i18n.t("createAI.uploadTemplate")}...</Text> : !templateInfo && !videoInfo ? baseTemplateView : (
           <>
             {templateInfo ? <Image source={{ uri: templateInfo.img_url }} style={style.templateImage} resizeMode='cover' /> : null}
             {videoInfo ?  <Video source={{ uri: videoInfo.video_url }}style={style.templateImage} resizeMode="contain" /> : null}
@@ -314,7 +315,7 @@ const CreateAi = () => {
       </Flex>
       {/* 换脸通道 */}
       <View style={style.channelBox}>
-        <View><Text style={style.channelText}>换脸通道</Text></View>
+        <View><Text style={style.channelText}>{i18n.t("createAI.channelTitle")}</Text></View>
         {/* 设置渠道 */}
         <Flex style={{ marginTop: adaptWidth(20), marginBottom: adaptWidth(16) }}>
           {
@@ -331,7 +332,7 @@ const CreateAi = () => {
       {/* 按钮 */}
       <View style={{ width: '100%', position: 'relative' }}>
         {price?.price === 0 ? (<Image style={style.free} source={require('../../assets/ai/active-free.png')} />) : null}
-        <View style={style.btnBox}><CustomButton loading={loading} disable={!!disbaleButton} title='开始换脸' onPressOut={onPress} /></View>
+        <View style={style.btnBox}><CustomButton loading={loading} disable={!!disbaleButton} title={i18n.t("createAI.startToCreate")} onPressOut={onPress} /></View>
       </View>
     </Flex>
   )
