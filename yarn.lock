@@ -6399,6 +6399,11 @@ react-native-gesture-handler@^2.25.0:
     hoist-non-react-statics "^3.3.0"
     invariant "^2.2.4"
 
+react-native-iap@^14.7.20:
+  version "14.7.20"
+  resolved "https://registry.npmmirror.com/react-native-iap/-/react-native-iap-14.7.20.tgz#c87171b992addf6075aad5ebf017b2aefded6d57"
+  integrity sha512-Qj32bpX3Jl1GsLCbnFCBxbDObgUq4dZtt0Eq++g0G1IZw9519uSSq9VpbscFPGL+2T19Q3BEq7uWIzgR2T7EVA==
+
 react-native-image-picker@^8.2.1:
   version "8.2.1"
   resolved "https://registry.npmmirror.com/react-native-image-picker/-/react-native-image-picker-8.2.1.tgz#1ac7826563cbaa5d5298d9f2acc53c69805e5393"
@@ -6431,6 +6436,11 @@ react-native-modal-popover@^2.0.1:
   dependencies:
     lodash ">4.17.0"
     prop-types "^15.8.1"
+
+react-native-nitro-modules@^0.35.3:
+  version "0.35.3"
+  resolved "https://registry.npmmirror.com/react-native-nitro-modules/-/react-native-nitro-modules-0.35.3.tgz#26c3e287d3fff780f91d7d87a62e6a9b450e3c17"
+  integrity sha512-pfPfFtGeMfFpLo4HidTFs5zsAs1wRh9qaWGSiF5UeI2YQaAgRHPlson0UNxw25pTCLV9NBrKgSDaMVfPEXXbNw==
 
 react-native-reanimated@^3.18.0:
   version "3.19.5"

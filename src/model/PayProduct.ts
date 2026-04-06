@@ -7,6 +7,7 @@ export interface PayProduct {
 export interface Wanliu {
     pay_item: Pay[];
     desc:     null;
+    pay_id?:     string;
 }
 
 export interface Pay {

@@ -1,4 +1,4 @@
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React, { FC, useContext, useEffect, useMemo, useState } from 'react'
 import styles from './style'
 import { Flex, Toast } from '@ant-design/react-native';
@@ -11,18 +11,32 @@ import { Pay } from '../../model/PayProduct';
 import getPaymentRequest from '../../utils/GooglePlay';
 import UserContext from '../../context/userInfo';
 import { PaymentRequest } from '@google/react-native-make-payment';
+import { endConnection, ErrorCode, initConnection, purchaseUpdatedListener, useIAP } from 'react-native-iap';
 
 const BecameVip = () => {
   const navigation = useNavigation()
   const userInfo = useContext(UserContext)
   const [loading, setLoading] = useState(false);
   const [selectedPrice, setSelectedPrice] = useState(0);
+  const {connected, products, fetchProducts, requestPurchase, finishTransaction} =
+  useIAP({
+    onPurchaseSuccess: async (purchase) => {
+      // Validate on your server, then finish
+      await finishTransaction({purchase, isConsumable: true});
+    },
+    onPurchaseError: (error) => {
+      if (error.code !== ErrorCode.UserCancelled) {
+        Alert.alert('Error', error.message);
+      }
+    },
+  });
   // const priceStepList = [
   //   { price: 4.88, title: '1天会员' },
   //   { price: 8.88, title: '3天会员' },
   //   { price: 88.88, title: '30会员' },
   //   { price: 365, title: '365会员' },
   // ]
+  const [payId, setPayId] = useState<string>('');
   const [priceStepList, setPriceStepList] = useState<Pay[]>([])
   const list = [
     "需要会员功能不限量使用",
@@ -33,72 +47,88 @@ const BecameVip = () => {
   ];
 
   const getPriceStepList = async () => {
-    console.log('111')
-    const result = await getPayProduct();
-    setPriceStepList(result.data.pay_product[0].pay_item)
+    // const result = await getPayProduct();
+    // console.log(result.data);
+    // setPayId(result.data.pay_product[0].pay_id!)
+    const payId = 'f1_subscribe_week'
+    // const intiBlb = await initConnection()
+    console.log('intiBlb', connected)
+    // console.log('result.data.pay_product[0].pay_id!', result.data.pay_product[0].pay_id!)
+    try {
+      // const data = await fetchProducts({skus: [payId], type: 'in-app'});
+      const data = await requestPurchase({
+        request: {
+          apple: {sku: 'product_id'},
+          google: {skus: [payId]},
+        },
+        type: 'in-app',
+      });
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
   }
 
   const currentPrice = useMemo(() => {
     return priceStepList[selectedPrice] || {}
   }, [selectedPrice, priceStepList])
 
-  const showPaymentForm = (paymentRequest: PaymentRequest) => {
-    return paymentRequest
-      .show()
-      .then((response) => {
-        if (response === null) {
-          console.log('调用支付失败')
-          return Promise.reject()
-        } else {
-          console.log('调用支付成功')
-          // console.log(JSON.stringify(response, null, 2));
-          return Promise.resolve(JSON.parse(JSON.stringify(response, null, 2)))
-        }
-      })
-      .catch((error) => {
-        console.log(`paymentRequest.show() error: ${error}`);
-      });
-  }
+  useEffect(() => {
+    // const purchaseUpdate = purchaseUpdatedListener((...arge) => {
+    //   console.log('purchaseUpdate', arge);
+    // })
+    // return () => {
+    //   purchaseUpdate.remove();
+    //   endConnection()
+    // };
+    if (connected) {
+      getPriceStepList()
+    }
+  }, [connected])
+
+  useEffect(() => {
+    console.log('products', products)
+  }, [products])
 
   // 调用谷歌支付
   const onPressOut = async (repay: boolean) => {
-    if (loading) return false;
-    const [paymentRequest, priceOption] = await getPaymentRequest(userInfo, +currentPrice.price || 0)
-    paymentRequest
-      .canMakePayment()
-      .then((canMakePayment) => {
-        if (canMakePayment) {
-          showPaymentForm(paymentRequest).then(async (res) => {
-            setLoading(true)
-            console.log(res);
-            if (repay) Toast.loading('恢复购买中')
-            return false;
-            await GooglePay({
-              // product_id: priceOption.product_id,
-              // purchase_token: response.purchaseToken,
-              // zi_id: response.orderId,
-              price: `${currentPrice.price}`,
-              currency: priceOption.total.amount.currency,
-              restore: repay
-            }).finally(() => {
-              setLoading(false);
-              Toast.removeAll();
-            });
-            setTimeout(() => {
-              Toast.show('购买成功');
-            });
-          });
-        } else {
-          Toast.show('Google Pay 不支持');
-        }
-      })
-      .catch((error) => {
-        console.log(`paymentRequest.canMakePayment() error: ${error}`);
-      });
+    // if (loading) return false;
+    // const [paymentRequest, priceOption] = await getPaymentRequest(userInfo, +currentPrice.price || 0)
+    // paymentRequest
+    //   .canMakePayment()
+    //   .then((canMakePayment) => {
+    //     if (canMakePayment) {
+          // showPaymentForm(paymentRequest).then(async (res) => {
+          //   setLoading(true)
+          //   console.log(res);
+          //   if (repay) Toast.loading('恢复购买中')
+          //   return false;
+          //   await GooglePay({
+          //     // product_id: priceOption.product_id,
+          //     // purchase_token: response.purchaseToken,
+          //     // zi_id: response.orderId,
+          //     price: `${currentPrice.price}`,
+          //     currency: priceOption.total.amount.currency,
+          //     restore: repay
+          //   }).finally(() => {
+          //     setLoading(false);
+          //     Toast.removeAll();
+          //   });
+          //   setTimeout(() => {
+          //     Toast.show('购买成功');
+          //   });
+          // });
+      //   } else {
+      //     Toast.show('Google Pay 不支持');
+      //   }
+      // })
+      // .catch((error) => {
+      //   console.log(`paymentRequest.canMakePayment() error: ${error}`);
+      // });
   }
 
   useEffect(() => {
-    getPriceStepList()
+    // getPriceStepList()
     navigation.setOptions({
       rightIcon: (
         <TouchableOpacity onPress={() => onPressOut(true)}>
