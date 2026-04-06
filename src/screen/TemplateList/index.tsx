@@ -74,6 +74,7 @@ const TemplateList = () => {
   }
 
   useEffect(() => {
+    console.log('getTemplateCate')
     getTemplateCate();
   }, [])
 

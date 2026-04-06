@@ -19,6 +19,7 @@ const TabView: FC<BottomTabBarProps> = ({ state, descriptors, navigation }) => {
         state.routes.map((route, index) => {
           const { options } = descriptors[route.key];
           const isFocused = state.index === index;
+          console.log('route.name', route.name, icon[route.name as keyof typeof icon]);
           const onPress = () => {
             const event = navigation.emit({
               type: 'tabPress',
