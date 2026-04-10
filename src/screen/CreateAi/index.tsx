@@ -220,7 +220,7 @@ const CreateAi = () => {
 
   // 获取价格 '获取渠道信息中'
   const getPrice = async () => {
-    Toast.loading(i18n.t("toast.channelInformationing"));
+    Toast.loading(i18n.t("createAI.channelInformationing"));
     const result = await (currentType === 1 ? getAbilityImageRonghePrice({ tongdao: currentChannel.tongdao_id, template_id: templateInfo?.id! }) : getAbilityVideoRonghePrice({ tongdao: currentChannel.tongdao_id, template_id: videoInfo?.i_id! }));
     console.log('currentChannel price', result);
     Toast.removeAll();

@@ -1,5 +1,5 @@
 import { Image, ImageBackground, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import React, { useContext } from 'react'
+import React, { useContext, useState } from 'react'
 import { Flex, Icon, Toast } from '@ant-design/react-native'
 import style from './style'
 import CustomButton from '../../component/Button'
@@ -15,6 +15,7 @@ import { i18n } from '../../utils/i18'
 const MyCenter = () => {
   const navigation = useNavigation();
   const userInfo = useContext(UserContext)
+  const [loading, setLoading] = useState(false)
   const list = [
     {
       title: i18n.t("common.myProject"),
@@ -35,8 +36,11 @@ const MyCenter = () => {
     {
       title: i18n.t("myCenter.signIn"),
       icon: require('../../assets/myCenter/signIn.png'),
-      onClick: () => {
-        checkIn()
+      onClick: async () => {
+        if (loading) return false;
+        setLoading(true);
+        await checkIn()
+        setLoading(false)
       }
     },
   ];

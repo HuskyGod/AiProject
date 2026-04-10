@@ -148,10 +148,14 @@ const Home = () => {
       {/* 顶部 */}
       <Flex justify='center' align='center' style={style.header}>
         {/* 右边的图标 */}
-        <Flex style={{ position: 'absolute', left: adaptWidth(32), top: 0, bottom: 0 }}>
-          <Image source={require('../../assets/home/super-vip.png')} style={style.vipBox} />
-          <Image source={require('../../assets/home/vip.png')} style={style.vipBox} />
-        </Flex>
+        {
+          userInfo.vip_time ? (
+            <Flex style={{ position: 'absolute', left: adaptWidth(32), top: 0, bottom: 0 }}>
+            <Image source={require('../../assets/home/super-vip.png')} style={style.vipBox} />
+            <Image source={require('../../assets/home/vip.png')} style={style.vipBox} />
+          </Flex>
+          ) : null
+        }
         {/* 中间的文本 */}
         {/* Swapify */}
         <View><Text style={style.headerText}>{i18n.t('swapify')}</Text></View>
