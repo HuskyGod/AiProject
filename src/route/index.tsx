@@ -54,8 +54,8 @@ const BottomTabNavigator = () => {
     <Tab.Navigator
       tabBar={(props) => <TabView {...props} />}
     >
-      <Tab.Screen options={{ headerShown: false, title: i18n.t("common.home") }} name="Home" component={Warp(Home)} />
-      <Tab.Screen options={{ headerShown: false, title: i18n.t("common.myCenter") }} name="MyCenter" component={Warp(MyCenter)} />
+      <Tab.Screen options={{ headerShown: false, title: i18n.t("common.home") }} name="Home" component={Warp(Home, true)} />
+      <Tab.Screen options={{ headerShown: false, title: i18n.t("common.myCenter") }} name="MyCenter" component={Warp(MyCenter, true)} />
     </Tab.Navigator>
   );
 };

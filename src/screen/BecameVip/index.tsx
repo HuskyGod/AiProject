@@ -56,14 +56,14 @@ const BecameVip = () => {
     console.log('intiBlb', connected)
     // console.log('result.data.pay_product[0].pay_id!', result.data.pay_product[0].pay_id!)
     try {
-      // const data = await fetchProducts({skus: [payId], type: 'in-app'});
-      const data = await requestPurchase({
-        request: {
-          apple: {sku: 'product_id'},
-          google: {skus: [payId]},
-        },
-        type: 'in-app',
-      });
+      const data = await fetchProducts({skus: [payId], type: 'subs'});
+      // const data = await requestPurchase({
+      //   request: {
+      //     apple: {sku: 'product_id'},
+      //     google: {skus: [payId]},
+      //   },
+      //   type: 'in-app',
+      // });
       console.log(data);
     } catch (error) {
       console.log(error);

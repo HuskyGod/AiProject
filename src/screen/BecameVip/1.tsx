@@ -26,7 +26,7 @@ const TestBeCameVip = () => {
     console.log('intiBlb subs', payId, connected)
     // console.log('result.data.pay_product[0].pay_id!', result.data.pay_product[0].pay_id!)
     try {
-      await fetchProducts({skus: [payId], type: 'subs'});
+      await fetchProducts({skus: ['vip-year-plan', "vip-month-plan", "vip-week-plan"], type: 'subs'});
       const data = await getActiveSubscriptions();
       console.log('data', data)
       // const data = await fetchProducts({skus: [payId], type: 'subs'});
