@@ -23,7 +23,8 @@
     "contact": "Contacter le support",
     "signIn": "Check-in pour des points",
     "vipTitle": "Services et privilèges exclusifs VIP",
-    "vipLastTime": "Date d'expiration"
+    "vipLastTime": "Date d'expiration",
+    "notLogin": "Vous n'êtes pas connecté"
   },
   "createAI": {
     "singleFace": "Visage unique",
@@ -53,7 +54,9 @@
     "empty": "Aucune donnée",
     "camera": "Caméra",
     "fromTheAlbum": "Depuis l'album",
-    "close": "Annuler"
+    "close": "Annuler",
+    "login": "Se connecter",
+    "config": "Configuration"
   },
   "toast": {
     "hasUploadWithMultipleFaces": "La vidéo téléchargée contient-elle plusieurs visages ?",
@@ -75,7 +78,10 @@
     "saveImageSuccess": "Image sauvegardée dans l'album avec succès",
     "saveFail": "Échec de la sauvegarde",
     "downloadImageError": "Échec du téléchargement de l'image",
-    "saveImageError": "Une erreur s'est produite lors de la sauvegarde de l'image"
+    "saveImageError": "Une erreur s'est produite lors de la sauvegarde de l'image",
+    "loadingUserInfo": "Chargement des informations utilisateur",
+    "to": "Aller à",
+    "needLogin": "Vous devez vous connecter pour continuer"
   },
   "becameVip": {
     "desc_1": "L'utilisation illimitée nécessite l'adhésion VIP",
@@ -101,5 +107,8 @@
   },
   "teamplate": {
     "empty": "Aucune donnée de modèle"
+  },
+  "setting": {
+    "loginOut": "Se déconnecter"
   }
 }

@@ -23,7 +23,8 @@
     "contact": "고객센터 문의",
     "signIn": "체크인하여 포인트 받기",
     "vipTitle": "VIP 전용 서비스 및 특전",
-    "vipLastTime": "만료일"
+    "vipLastTime": "만료일",
+    "notLogin": "로그인하지 않았습니다"
   },
   "createAI": {
     "singleFace": "단일 얼굴",
@@ -53,7 +54,9 @@
     "empty": "데이터 없음",
     "camera": "카메라",
     "fromTheAlbum": "앨범에서 선택",
-    "close": "취소"
+    "close": "취소",
+    "login": "로그인",
+    "config": "설정"
   },
   "toast": {
     "hasUploadWithMultipleFaces": "업로드한 비디오에 여러 얼굴이 있습니까?",
@@ -75,7 +78,10 @@
     "saveImageSuccess": "앨범에 이미지 저장 성공",
     "saveFail": "저장 실패",
     "downloadImageError": "이미지 다운로드 실패",
-    "saveImageError": "이미지 저장 중 오류 발생"
+    "saveImageError": "이미지 저장 중 오류 발생",
+    "loadingUserInfo": "사용자 정보를 불러오는 중",
+    "to": "이동",
+    "needLogin": "계속하려면 로그인해야 합니다"
   },
   "becameVip": {
     "desc_1": "무제한 사용에는 VIP 멤버십이 필요합니다",
@@ -101,5 +107,8 @@
   },
   "teamplate": {
     "empty": "템플릿 데이터 없음"
+  },
+  "setting": {
+    "loginOut": "로그아웃"
   }
 }

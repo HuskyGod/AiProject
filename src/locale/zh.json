@@ -23,7 +23,8 @@
     "contact": "联系客服",
     "signIn": "签到领积分",
     "vipTitle": "会员专属服务 特权福利",
-    "vipLastTime": "到期时间"
+    "vipLastTime": "到期时间",
+    "notLogin": "您还未登录"
   },
   "createAI": {
     "singleFace": "单人脸",
@@ -53,7 +54,9 @@
     "empty": "暂无数据",
     "camera": "拍摄",
     "fromTheAlbum": "从相册选择",
-    "close": "取消"
+    "close": "取消",
+    "login": "登录",
+    "config": "配置"
   },
   "toast": {
     "hasUploadWithMultipleFaces": "您上传视频中有多个人脸吗",
@@ -75,7 +78,10 @@
     "saveImageSuccess": "保存图片到相册成功",
     "saveFail": "保存失败",
     "downloadImageError": "下载图片失败",
-    "saveImageError": "保存图片时发生错误"
+    "saveImageError": "保存图片时发生错误",
+    "loadingUserInfo": "获取用户信息中",
+    "to": "跳转",
+    "needLogin": "你需要登录才能继续操作"
   },
   "becameVip": {
     "desc_1": "需要会员功能不限量使用",
@@ -101,5 +107,8 @@
   },
   "teamplate": {
     "empty": "暂无模板数据"
+  },
+  "setting": {
+    "loginOut": "退出登录"
   }
 }

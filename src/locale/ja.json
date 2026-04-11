@@ -23,7 +23,8 @@
     "contact": "サポートに連絡",
     "signIn": "チェックインでポイント獲得",
     "vipTitle": "VIP専用サービスと特典",
-    "vipLastTime": "有効期限"
+    "vipLastTime": "有効期限",
+    "notLogin": "ログインしていません"
   },
   "createAI": {
     "singleFace": "単一フェイス",
@@ -53,7 +54,9 @@
     "empty": "データなし",
     "camera": "カメラ",
     "fromTheAlbum": "アルバムから選択",
-    "close": "キャンセル"
+    "close": "キャンセル",
+    "login": "ログイン",
+    "config": "設定"
   },
   "toast": {
     "hasUploadWithMultipleFaces": "アップロードした動画に複数の顔がありますか？",
@@ -75,7 +78,10 @@
     "saveImageSuccess": "アルバムに画像を保存しました",
     "saveFail": "保存失敗",
     "downloadImageError": "画像のダウンロードに失敗しました",
-    "saveImageError": "画像の保存中にエラーが発生しました"
+    "saveImageError": "画像の保存中にエラーが発生しました",
+    "loadingUserInfo": "ユーザー情報を読み込み中",
+    "to": "移動",
+    "needLogin": "操作を続けるにはログインが必要です"
   },
   "becameVip": {
     "desc_1": "無制限使用にはVIPメンバーシップが必要です",
@@ -101,5 +107,8 @@
   },
   "teamplate": {
     "empty": "テンプレートデータなし"
+  },
+  "setting": {
+    "loginOut": "ログアウト"
   }
 }

@@ -19,11 +19,12 @@
     "dailyScore": "Daily Points",
     "beCameVip": "Become a VIP",
     "beCameVipDose": "Get exclusive services and privileges",
-    "openAccount": "Activate Membership",
+    "openAccount": "Activate",
     "contact": "Contact Support",
     "signIn": "Check-in for Points",
     "vipTitle": "VIP Exclusive Services & Privileges",
-    "vipLastTime": "Expiration Date"
+    "vipLastTime": "Expiration Date",
+    "notLogin": "You are not logged in"
   },
   "createAI": {
     "singleFace": "Single Face",
@@ -53,7 +54,9 @@
     "empty": "No Data",
     "camera": "Camera",
     "fromTheAlbum": "From Album",
-    "close": "Cancel"
+    "close": "Cancel",
+    "login": "Login",
+    "config": "Configuration"
   },
   "toast": {
     "hasUploadWithMultipleFaces": "Does the uploaded video contain multiple faces?",
@@ -75,7 +78,10 @@
     "saveImageSuccess": "Image saved to album successfully",
     "saveFail": "Save Failed",
     "downloadImageError": "Failed to download image",
-    "saveImageError": "An error occurred while saving the image"
+    "saveImageError": "An error occurred while saving the image",
+    "loadingUserInfo": "Loading user information",
+    "to": "Go to",
+    "needLogin": "You need to log in to continue"
   },
   "becameVip": {
     "desc_1": "Unlimited usage requires VIP membership",
@@ -101,5 +107,8 @@
   },
   "teamplate": {
     "empty": "No Template Data"
+  },
+  "setting": {
+    "loginOut": "Logout"
   }
 }

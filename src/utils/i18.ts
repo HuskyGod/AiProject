@@ -13,6 +13,7 @@ import ru from '../locale/ru.json';
 import ur from '../locale/ur.json';
 export const i18n = new I18n();
 const initI18 = (lang: string) => {
+  // const langCode = 'ar';
   const [langCode] = lang.split('-');
   console.log('I18n', lang, langCode)
   i18n.defaultLocale = langCode;
