@@ -38,7 +38,6 @@ export const showImagePicker: () => Promise<Asset> = () => {
       }
       if (buttonIndex === 1) {
         launchImageLibrary({ ...options, mediaType: 'photo' }, (res) => {
-          console.log(res);
           if (res.didCancel) return reject("拒绝了")
           if (res.assets?.length) {
             console.log(res)
@@ -68,7 +67,6 @@ export const showSelectVideo: () => Promise<Asset> = () => {
 export const uploadImageWithTemplate = (type: 1 | 2, afterSelect?: (res: Asset) => void) => {
   return showImagePicker().then((res) => {
     const formdata = new FormData();
-    console.log(res);
     formdata.append("img_type", `${type}`);
     afterSelect && afterSelect(res);
     formdata.append("image", { ...res, name: res.fileName, size: res.fileSize });

@@ -169,16 +169,15 @@ const CreateAi = () => {
 
   // 上传目标人脸
   const onUploadTarget = async () => {
-    const result = await uploadImageWithTemplate(2, () => Toast.loading(i18n.t("toast.uploading"))).finally(() => {
-      Toast.removeAll()
+    uploadImageWithTemplate(2, () => Toast.loading(i18n.t("toast.uploading"))).then((result) => {
       Toast.show(i18n.t("toast.uploadSuccess"))
-    });
-    if (result.data) {
       if (result.data) {
         setSelectTargetUrl(result.data.face_image_list[0].face_image_url)
         setTargetInfo(result.data);
       }
-    }
+    }).finally(() => {
+      Toast.removeAll()
+    });
   }
 
   // 删除模板
