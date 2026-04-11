@@ -15,13 +15,17 @@ const Login = () => {
   const [deviceId, setDeviceId] = useState('');
   const [deviceName, setDeviceName] = useState('');
   const { reload } = useContext(UserContext);
+  const [loading, setLoading] = useState(false);
   const onPress = () => {
+    setLoading(true);
     loginOrGetUseInfo({ openid: deviceId, deviceName }).then((data) => {
       // console.log('登录成功')
       console.log('登录成功', data)
       setItem('token', data.data.jwt_token as string)
       reload()
       navigator.goBack();
+    }).finally(() => {
+      setLoading(false);
     })
   }
 
@@ -46,7 +50,7 @@ const Login = () => {
 
   return (
     <Flex direction='column' justify='center' align='center' style={styles.container}>
-      <View style={{ width: '100%' }}><CustomButton title={i18n.t("login.login")} onPressOut={onPress} /></View>
+      <View style={{ width: '100%' }}><CustomButton loading={loading} title={i18n.t("login.login")} onPressOut={onPress} /></View>
       <Text style={styles.text}>{i18n.t("login.deiviceNo")}：{deviceId}</Text>
     </Flex>
   )

@@ -1,17 +1,20 @@
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React, { useContext } from 'react'
 import styles from './style'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import UserContext from '../../context/userInfo'
+import { i18n } from '../../utils/i18'
 
 const Config = () => {
   const navigator = useNavigation()
   const userInfo = useContext(UserContext)
   const list = [
-    { title: '推出登录', onClick: () => {
+    { title: i18n.t("setting.loginOut"), onClick: () => {
       userInfo.reset()
-      console.log('1111');
-      navigator.navigate('Login');
+      navigator.dispatch(
+        StackActions.replace('Login')
+      );
+      // navigator.replace('Login');
     } }
   ]
   return (

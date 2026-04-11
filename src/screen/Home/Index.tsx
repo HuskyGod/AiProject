@@ -76,9 +76,10 @@ const Home = () => {
     setHeight(e.nativeEvent.layout.width);
   }
   // 轮播图信息
-  const onHorizontalSelectedIndexChange = (index: number) => {
-    console.log('horizontal change to', index)
-    setSelectedIndex(index);
+  const onHorizontalSelectedIndexChange = () => {
+    // console.log('horizontal change to', index)
+    // setSelectedIndex(index);
+    console.log('111')
   }
 
   // 获取首页信息
@@ -150,25 +151,32 @@ const Home = () => {
       <Flex justify='center' align='center' style={style.header}>
         {/* 右边的图标 */}
         <Flex style={{ position: 'absolute', left: adaptWidth(32), top: 0, bottom: 0 }}>
-          <Image source={userInfo.vip_time ? require('../../assets/home/super-vip.png') : require('../../assets/home/vip.png')} style={style.vipBox} />
-          {/* <Image source={require('../../assets/home/vip.png')} style={style.vipBox} /> */}
+          {
+            userInfo.jwt_token && (
+              <Image source={userInfo.vip_time ? require('../../assets/home/super-vip.png') : require('../../assets/home/vip.png')} style={style.vipBox} />
+            )
+          }
         </Flex>
         {/* 中间的文本 */}
         {/* Swapify */}
         <View><Text style={style.headerText}>{i18n.t('swapify')}</Text></View>
         {/* 右边的内容 */}
-        <Flex align='center' style={[style.integrationWarp]}>
-          {/* 临时的 */}
-          <Flex style={[style.integrationBox, style.integrationBoxBorder]}>
-            <Image source={require('../../assets/home/temporary.png')} style={style.integrationIcon} />
-            <Text style={style.integrationText}>{userInfo.daily_score}</Text>
-          </Flex>
-          {/* 永久的 */}
-          <Flex style={[style.integrationBox]}>
-            <Image source={require('../../assets/home/everlasting.png')} style={style.integrationIcon} />
-            <Text style={style.integrationText}>{userInfo.long_score}</Text>
-          </Flex>
-        </Flex>
+        {
+          userInfo.jwt_token ? (
+            <Flex align='center' style={[style.integrationWarp]}>
+              {/* 临时的 */}
+              <Flex style={[style.integrationBox, style.integrationBoxBorder]}>
+                <Image source={require('../../assets/home/temporary.png')} style={style.integrationIcon} />
+                <Text style={style.integrationText}>{userInfo.daily_score}</Text>
+              </Flex>
+              {/* 永久的 */}
+              <Flex style={[style.integrationBox]}>
+                <Image source={require('../../assets/home/everlasting.png')} style={style.integrationIcon} />
+                <Text style={style.integrationText}>{userInfo.long_score}</Text>
+              </Flex>
+            </Flex>
+          ) : <View />
+        }
       </Flex>
       {/* 容器 */}
       <View style={style.container}>
@@ -195,8 +203,9 @@ const Home = () => {
             style={[style.imageBox, { height: (height * 2) + adaptWidth(50) }]}
             selectedIndex={selectedIndex}
             // autoplay
+            dots={false}
             infinite
-            afterChange={onHorizontalSelectedIndexChange}
+            onScrollAnimationEnd={onHorizontalSelectedIndexChange}
             ref={carouselRef}>
             {
               CarouselList.map((item, index) => {

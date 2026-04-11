@@ -66,46 +66,67 @@ const MyCenter = () => {
           <Image source={require('../../assets/common/more.png')} style={style.headerIcon} />
         </TouchableOpacity> */}
         <View />
-        <Flex>
-          <TouchableOpacity style={[{ marginRight: adaptWidth(34) }]} onPress={() => {
-            navigation.navigate('Config')
-          }}>
-            <Image source={require('../../assets/common/setting.png')} style={style.headerIcon} />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => userInfo.reload()}>
-            <Image source={require('../../assets/common/reload.png')} style={style.headerIcon} />
-          </TouchableOpacity>
-        </Flex>
+        {
+          userInfo.jwt_token && (
+            <Flex>
+              <TouchableOpacity style={[{ marginRight: adaptWidth(34) }]} onPress={() => {
+                navigation.navigate('Config')
+              }}>
+                <Image source={require('../../assets/common/setting.png')} style={style.headerIcon} />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => userInfo.reload()}>
+                <Image source={require('../../assets/common/reload.png')} style={style.headerIcon} />
+              </TouchableOpacity>
+            </Flex>
+          )
+        }
       </Flex>
-      {/* 用户信息 */}
-      <Flex style={style.userInfo} direction='column' justify='center' align='center'>
-        <View><Text style={style.userTitle}>{i18n.t("myCenter.useName")}</Text></View>
-        <Flex align='center'>
-          <Text style={style.id}>ID：{userInfo.uid || '--'}</Text>
-          <TouchableOpacity onPress={copyToClipboard}><Image source={require('../../assets/myCenter/copy.png')} style={style.copy} /></TouchableOpacity>
-        </Flex>
-      </Flex>
-      {/* 用户消费信息 */}
-      <Flex>
-        {/* 价格 */}
-        <Flex style={{ flex: 1 }} justify='center' align='center' direction='column'>
-          <Flex align='center'>
-            <Image source={require('../../assets/myCenter/priceIcon.png')} style={style.iconImage} />
-            <Text style={style.userValue}>{userInfo.long_score}</Text>
+      {
+        userInfo.jwt_token ? (
+          <>
+            {/* 用户信息 */}
+            <Flex style={style.userInfo} direction='column' justify='center' align='center'>
+              <View><Text style={style.userTitle}>{i18n.t("myCenter.useName")}</Text></View>
+              <Flex align='center'>
+                <Text style={style.id}>ID：{userInfo.uid || '--'}</Text>
+                <TouchableOpacity onPress={copyToClipboard}><Image source={require('../../assets/myCenter/copy.png')} style={style.copy} /></TouchableOpacity>
+              </Flex>
+            </Flex>
+            {/* 用户消费信息 */}
+            <Flex>
+              {/* 价格 */}
+              <Flex style={{ flex: 1 }} justify='center' align='center' direction='column'>
+                <Flex align='center'>
+                  <Image source={require('../../assets/myCenter/priceIcon.png')} style={style.iconImage} />
+                  <Text style={style.userValue}>{userInfo.long_score}</Text>
+                </Flex>
+                <Text style={style.valueTitle}>{i18n.t("myCenter.longScore")}</Text>
+              </Flex>
+              {/* 分割线 */}
+              <View style={style.line} />
+              {/* 时间 */}
+              <Flex style={{ flex: 1 }} justify='center' align='center' direction='column'>
+                <Flex align='center'>
+                  <Image source={require('../../assets/myCenter/timeIcon.png')} style={style.iconImage} />
+                  <Text style={style.userValue}>{userInfo.daily_score}</Text>
+                </Flex>
+                <Text style={style.valueTitle}>{i18n.t("myCenter.dailyScore")}</Text>
+              </Flex>
+            </Flex>
+          </>
+        ) : (
+          <Flex style={style.userInfo} direction='column' justify='center' align='center'>
+            <View><Text style={style.userTitle}>{i18n.t("myCenter.notLogin")}</Text></View>
+            {/* <Flex align='center'>
+              <Text style={style.id}>ID：{userInfo.uid || '--'}</Text>
+              <TouchableOpacity onPress={copyToClipboard}><Image source={require('../../assets/myCenter/copy.png')} style={style.copy} /></TouchableOpacity>
+            </Flex> */}
+            <View style={{ width: adaptWidth(250)}}>
+              <CustomButton onPressOut={() => navigation.navigate("Login")} size='small' title={i18n.t("common.login")} />
+            </View>
           </Flex>
-          <Text style={style.valueTitle}>{i18n.t("myCenter.longScore")}</Text>
-        </Flex>
-        {/* 分割线 */}
-        <View style={style.line} />
-        {/* 时间 */}
-        <Flex style={{ flex: 1 }} justify='center' align='center' direction='column'>
-          <Flex align='center'>
-            <Image source={require('../../assets/myCenter/timeIcon.png')} style={style.iconImage} />
-            <Text style={style.userValue}>{userInfo.daily_score}</Text>
-          </Flex>
-          <Text style={style.valueTitle}>{i18n.t("myCenter.dailyScore")}</Text>
-        </Flex>
-      </Flex>
+        )
+      }
       {/* 成为Vip */}
       {!userInfo.vip_time && userInfo.jwt_token ? (
         <LinearGradient

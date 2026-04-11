@@ -13,7 +13,7 @@ export const useUserInfoHook = () => {
   const [userInfo, setUserInfo] = useState<User>({});
   const [loading, setLoading] = useState(true);
 
-  const fetchDeviceId = async (load = true) => {
+  const init = async () => {
     try {
       const id = await DeviceInfo.getUniqueId();
       const name = await DeviceInfo.getDeviceName();
@@ -22,13 +22,24 @@ export const useUserInfoHook = () => {
       const languageTag = getLocales()[0].languageTag
       initI18(languageTag)
       setItem('languageTag', languageTag)
+      setLoading(false);
       // const token = await getItem('token')
       // if (!token) {
       //   setLoading(false);
       //   return false;
       // }
-      Toast.loading(i18n.t("toast.loadingUserInfo"))
-      loginOrGetUseInfo({ openid: id, deviceName: name }).then((data) => {
+      getUserInfo(id, name)
+    } catch (error) {
+      console.error('获取设备ID失败:', error);
+      setTimeout(() => {
+        init()
+      }, 1000);
+    }
+  };
+
+  const getUserInfo = async (id?: string, name?: string) => {
+    Toast.loading(i18n.t("toast.loadingUserInfo"))
+      loginOrGetUseInfo({ openid: id || deviceId, deviceName: name || deviceName }).then((data) => {
         Toast.removeAll();
         // console.log('登录成功')
         // data.data.jwt_token
@@ -37,16 +48,10 @@ export const useUserInfoHook = () => {
         console.log('获取数据成功', data)
         setLoading(false);
       })
-    } catch (error) {
-      console.error('获取设备ID失败:', error);
-      setTimeout(() => {
-        fetchDeviceId()
-      }, 1000);
-    }
-  };
+  }
   
   useEffect(() => {
-    fetchDeviceId();
+    init();
   }, []);
 
   const reset = () => {
@@ -55,7 +60,7 @@ export const useUserInfoHook = () => {
   }
 
   const reload = () => {
-    fetchDeviceId();
+    getUserInfo();
   }
 
   return { userInfo, loading, reload, reset }
