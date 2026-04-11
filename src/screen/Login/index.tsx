@@ -1,19 +1,27 @@
 import { StyleSheet, Text, View } from 'react-native'
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { Flex } from '@ant-design/react-native'
 import styles from './style'
 import CustomButton from '../../component/Button'
 import DeviceInfo from 'react-native-device-info'
-import { login } from '../../service/user'
 import { i18n } from '../../utils/i18'
+import { loginOrGetUseInfo } from '../../service/user'
+import { setItem } from '../../utils/storage'
+import UserContext from '../../context/userInfo'
+import { useNavigation } from '@react-navigation/native'
 
 const Login = () => {
+  const navigator = useNavigation();
   const [deviceId, setDeviceId] = useState('');
   const [deviceName, setDeviceName] = useState('');
+  const { reload } = useContext(UserContext);
   const onPress = () => {
-    login({ openid: deviceId, deviceName }).then((data) => {
+    loginOrGetUseInfo({ openid: deviceId, deviceName }).then((data) => {
       // console.log('登录成功')
       console.log('登录成功', data)
+      setItem('token', data.data.jwt_token as string)
+      reload()
+      navigator.goBack();
     })
   }
 
@@ -33,6 +41,7 @@ const Login = () => {
 
   useEffect(() => {
     fetchDeviceId();
+    console.log('login view')
   }, []);
 
   return (

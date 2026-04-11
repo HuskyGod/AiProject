@@ -17,6 +17,8 @@ import PictureProcessing from '../screen/PictureProcessing';
 import ProjectDetails from '../screen/ProjectDetails';
 import TemplateList from '../screen/TemplateList';
 import { i18n } from '../utils/i18';
+import navigation from '../utils/navigation';
+import Config from '../screen/Config';
 
 // // tab路由
 // const tabNavigator = createBottomTabNavigator({
@@ -65,7 +67,7 @@ const RouteView = () => {
   return (
     <View style={{ height: '100%' }}>
       {/* <Navigation /> */}
-      <NavigationContainer>
+      <NavigationContainer ref={navigation}>
         <Stack.Navigator
           initialRouteName='tab'
           screenOptions={{
@@ -76,6 +78,11 @@ const RouteView = () => {
             name="tab"
             component={BottomTabNavigator}
             options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="Login"
+            component={Warp(Login, false)}
+            options={{ title: i18n.t("common.login") }}
           />
           <Stack.Screen
             name="MyProject"
@@ -108,9 +115,9 @@ const RouteView = () => {
             options={{ title: '' }}
           />
           <Stack.Screen
-            name="Login"
-            component={Warp(Login, false)}
-            options={{ title: '' }}
+            name="Config"
+            component={Warp(Config, false)}
+            options={{ title: i18n.t('common.config') }}
           />
         </Stack.Navigator>
       </NavigationContainer>

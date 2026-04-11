@@ -28,8 +28,6 @@ const ProjectDetails = () => {
     getProjectDetails();
   }, [])
 
-  console.log('projectDetails', projectDetails?.images_new)
-
   if (!projectDetails) {
     return <Flex direction='column' justify='center' align='center' style={styles.container}>
       <Text>{i18n.t("project.loadingPoject")}...</Text>

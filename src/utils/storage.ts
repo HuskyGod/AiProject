@@ -22,3 +22,7 @@ export const setItem = async (key: string, value: string | Object) => {
     console.error('保存数据时出错:', error);
   }
 };
+
+export const removeItem = async (key: string) => {
+  AsyncStorage.removeItem(key);
+}

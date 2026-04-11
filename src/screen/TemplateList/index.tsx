@@ -10,6 +10,7 @@ import { chunkArray } from '../../utils';
 import styles from './style';
 import Empty from '../../component/Empty';
 import { i18n } from '../../utils/i18';
+import { needLoading } from '../../utils/navigation';
 type TemplateListRouteProp = RouteProp<{
   TemplateList: { type: number };
 }, 'TemplateList'>;
@@ -21,7 +22,7 @@ const ImageItem = ({ item, type }: { item: ImageType[], type: number }) => {
       {item.map((image, index) => {
         return (
           // <View style={styles.image} />
-          <TouchableOpacity key={image.i_id} style={styles.image} onPress={() => navigation.navigate('CreateAi', ({ ...image, type }))}>
+          <TouchableOpacity key={image.i_id} style={styles.image} onPress={() => needLoading(() => navigation.navigate('CreateAi', ({ ...image, type })))}>
             <Image source={{ uri: image.thumbnail }} style={{ width: '100%', height: '100%'  }}  />
           </TouchableOpacity>
         )

@@ -1,33 +1,40 @@
 import { useEffect, useState } from "react";
 import DeviceInfo from "react-native-device-info";
 import { getCurrencies, getLocales } from "react-native-localize";
-import { login } from "../service/user";
-import { setItem } from "../utils/storage";
+import { loginOrGetUseInfo } from "../service/user";
+import { getItem, removeItem, setItem } from "../utils/storage";
 import { User } from "../model/userInfo";
-import initI18 from "../utils/i18";
+import initI18, { i18n } from "../utils/i18";
+import { Toast } from "@ant-design/react-native";
 
-export const useLoginHook = () => {
+export const useUserInfoHook = () => {
   const [deviceId, setDeviceId] = useState('');
   const [deviceName, setDeviceName] = useState('');
   const [userInfo, setUserInfo] = useState<User>({});
   const [loading, setLoading] = useState(true);
 
-  const fetchDeviceId = async () => {
+  const fetchDeviceId = async (load = true) => {
     try {
-      setLoading(true);
       const id = await DeviceInfo.getUniqueId();
       const name = await DeviceInfo.getDeviceName();
       setDeviceId(id);
       setDeviceName(name)
       const languageTag = getLocales()[0].languageTag
       initI18(languageTag)
-      login({ openid: id, deviceName: name }).then((data) => {
+      setItem('languageTag', languageTag)
+      // const token = await getItem('token')
+      // if (!token) {
+      //   setLoading(false);
+      //   return false;
+      // }
+      Toast.loading(i18n.t("toast.loadingUserInfo"))
+      loginOrGetUseInfo({ openid: id, deviceName: name }).then((data) => {
+        Toast.removeAll();
         // console.log('登录成功')
         // data.data.jwt_token
         setItem('token', data.data.jwt_token as string)
-        setItem('languageTag', languageTag)
         setUserInfo(data.data)
-        console.log('登录成功', data)
+        console.log('获取数据成功', data)
         setLoading(false);
       })
     } catch (error) {
@@ -42,5 +49,14 @@ export const useLoginHook = () => {
     fetchDeviceId();
   }, []);
 
-  return [userInfo, loading] as [User, boolean]
+  const reset = () => {
+    setUserInfo({});
+    removeItem("token");
+  }
+
+  const reload = () => {
+    fetchDeviceId();
+  }
+
+  return { userInfo, loading, reload, reset }
 }

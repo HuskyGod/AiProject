@@ -51,10 +51,9 @@ const Project: FC<{ item: JobList, reload: (value: boolean) => void }> = ({ item
   const deleteProject = async () => {
     // await deleteHuanLianJob(item.order_id)
     // Toast.info('删除成功');
-    // reload(true);
     Modal.alert(i18n.t("common.hint"), i18n.t("toast.deleteProject"), [
-      { text: i18n.t("toast.no"), style: 'cancel' },
-      { text: i18n.t("toast.yes"), onPress: async () => {
+      { text: i18n.t("toast.close"), style: 'cancel' },
+      { text: i18n.t("toast.to"), onPress: async () => {
         await deleteHuanLianJob(item.order_id);
         Toast.info(i18n.t("toast.deleteSuccess"));
         reload(true);

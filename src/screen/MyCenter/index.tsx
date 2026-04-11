@@ -11,6 +11,7 @@ import UserContext from '../../context/userInfo'
 import Clipboard from '@react-native-clipboard/clipboard'
 import { checkIn } from '../../service/huanlian'
 import { i18n } from '../../utils/i18'
+import { needLoading } from '../../utils/navigation'
 
 const MyCenter = () => {
   const navigation = useNavigation();
@@ -22,7 +23,7 @@ const MyCenter = () => {
       icon: require('../../assets/myCenter/project.png'),
       value: '',
       onClick: () => {
-        navigation.navigate('MyProject', {});
+        needLoading(() => navigation.navigate('MyProject', {}));
       }
     },
     {
@@ -36,11 +37,14 @@ const MyCenter = () => {
     {
       title: i18n.t("myCenter.signIn"),
       icon: require('../../assets/myCenter/signIn.png'),
-      onClick: async () => {
+      onClick: () => {
         if (loading) return false;
-        setLoading(true);
-        await checkIn()
-        setLoading(false)
+        needLoading(async () => {
+          setLoading(true);
+          await checkIn()
+          setLoading(false)
+          userInfo.reload()
+        })
       }
     },
   ];
@@ -58,14 +62,17 @@ const MyCenter = () => {
     <ScrollView style={{ height: '100%' }}>
       {/* 头部 */}
       <Flex justify='between' style={style.headerBox}>
-        <TouchableOpacity>
+        {/* <TouchableOpacity>
           <Image source={require('../../assets/common/more.png')} style={style.headerIcon} />
-        </TouchableOpacity>
+        </TouchableOpacity> */}
+        <View />
         <Flex>
-          <TouchableOpacity style={[{ marginRight: adaptWidth(34) }]}>
+          <TouchableOpacity style={[{ marginRight: adaptWidth(34) }]} onPress={() => {
+            navigation.navigate('Config')
+          }}>
             <Image source={require('../../assets/common/setting.png')} style={style.headerIcon} />
           </TouchableOpacity>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={() => userInfo.reload()}>
             <Image source={require('../../assets/common/reload.png')} style={style.headerIcon} />
           </TouchableOpacity>
         </Flex>
@@ -100,7 +107,7 @@ const MyCenter = () => {
         </Flex>
       </Flex>
       {/* 成为Vip */}
-      {!userInfo.vip_time ? (
+      {!userInfo.vip_time && userInfo.jwt_token ? (
         <LinearGradient
           colors={currentTheme.colorLine}
           start={{ x: 0, y: 0 }}
