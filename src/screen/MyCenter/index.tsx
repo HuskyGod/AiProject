@@ -41,9 +41,14 @@ const MyCenter = () => {
         if (loading) return false;
         needLoading(async () => {
           setLoading(true);
-          await checkIn()
+          const data = await checkIn()
+          console.log('data', data);
           setLoading(false)
-          userInfo.reload()
+          if (data) {
+            setTimeout(() => {
+              userInfo.reload()
+            }, 1000);
+          }
         })
       }
     },
