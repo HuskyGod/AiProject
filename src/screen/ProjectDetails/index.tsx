@@ -16,6 +16,7 @@ type DetailsRouteProp = RouteProp<{
 const ProjectDetails = () => {
   const route = useRoute<DetailsRouteProp>();
   const [projectDetails, setProjectDetails] = React.useState<ProjectDetail | null>(null);
+  const [saveLoading, setSaveLoading] = React.useState(false);
 
   const getProjectDetails = async () => {
     const orderId = (route.params.orderId);
@@ -38,15 +39,20 @@ const ProjectDetails = () => {
   const onSaveImage = async () => {
     const url = projectDetails.images_new[0].img_url;
     const dest = `${(new Date().getTime())}.jpg`
-    saveImageToAlbum(url, dest);
+    setSaveLoading(true);
+    await saveImageToAlbum(url, dest, () => {
+      setSaveLoading(false)
+    });
   }
 
   return (
     <Flex direction='column' style={styles.container}>
       <View style={styles.contentBox}>
-        {!projectDetails?.images_new?.length ? <Image source={{ uri: projectDetails.images_new[0].img_url }} style={styles.templateImage} /> : null }
+        {projectDetails?.images_new?.length ? <Image source={{ uri: projectDetails.images_new[0].img_url }} style={styles.templateImage} /> : null }
       </View>
-      <View style={{ width: '100%', marginBottom: adaptWidth(20) }}><CustomButton title={i18n.t("porject.save")} onPressOut={onSaveImage} /></View>
+      <View style={{ width: '100%', marginBottom: adaptWidth(20) }}>
+        <CustomButton loading={saveLoading} title={i18n.t("porject.save")} onPressOut={onSaveImage} />
+      </View>
     </Flex>
   )
 }

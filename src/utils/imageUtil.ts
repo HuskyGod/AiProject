@@ -107,7 +107,7 @@ export const requestStoragePermission = async () => {
 };
 
 // 保存图片
-export async function saveImageToAlbum(url: string, fileName: string) {
+export async function saveImageToAlbum(url: string, fileName: string, cb?: () => void) {
   console.log(url, fileName)
   const permission = await requestStoragePermission()
   // if (!permission) {
@@ -126,7 +126,7 @@ export async function saveImageToAlbum(url: string, fileName: string) {
       background: true,
     };
 
-    const ret = RNFS.downloadFile(options);
+    const ret = await RNFS.downloadFile(options);
     const loading = Toast.loading(i18n.t("toast.saveImageing"))
     ret.promise.then((res) => {
       if (res && res.statusCode === 200) {
@@ -134,14 +134,15 @@ export async function saveImageToAlbum(url: string, fileName: string) {
         const promise = CameraRoll.save(`file://${downloadDest}`);
         promise.then((result) => {
           Toast.removeAll()
-          console.log(result);
-          setTimeout(() => Toast.show(i18n.t("toast.saveImageSuccess")), 500);
+          cb && cb()
+          setTimeout(() => Toast.show(i18n.t("toast.saveImageSuccess")), 50);
           // Alert.alert('成功', '图片已保存至相册');
         }).catch((error) => {
           console.log(error)
           Toast.removeAll()
+          cb && cb()
           // Alert.alert('失败', '保存失败');
-          setTimeout(() => Toast.fail(i18n.t("toast.saveFail")), 500);
+          setTimeout(() => Toast.fail(i18n.t("toast.saveFail")), 50);
         });
       }
     }).catch((err) => {
@@ -149,6 +150,7 @@ export async function saveImageToAlbum(url: string, fileName: string) {
       Toast.removeAll()
       setTimeout(() => Toast.fail(i18n.t("toast.downloadImageError")), 500);
     });
+    return ret;
   } catch (error) {
     Toast.fail(i18n.t("toast.saveImageError"))
     // Alert.alert('错误', '保存图片时发生错误');
