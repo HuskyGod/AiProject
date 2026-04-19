@@ -11,7 +11,7 @@ import { Pay } from '../../model/PayProduct';
 import getPaymentRequest from '../../utils/GooglePlay';
 import UserContext from '../../context/userInfo';
 import { PaymentRequest } from '@google/react-native-make-payment';
-import { endConnection, ErrorCode, initConnection, purchaseUpdatedListener, useIAP } from 'react-native-iap';
+import { ErrorCode,  SubscriptionOffer, useIAP } from 'react-native-iap';
 import { i18n } from '../../utils/i18';
 
 const BecameVip = () => {
@@ -19,11 +19,29 @@ const BecameVip = () => {
   const userInfo = useContext(UserContext)
   const [loading, setLoading] = useState(false);
   const [selectedPrice, setSelectedPrice] = useState(0);
-  const {connected, products, fetchProducts, requestPurchase, finishTransaction} =
+  const [reStore, setReStore] = useState(false);
+  const {connected, subscriptions, fetchProducts, getAvailablePurchases, requestPurchase, finishTransaction} =
   useIAP({
     onPurchaseSuccess: async (purchase) => {
+      console.log('Purchase successful:', purchase);
       // Validate on your server, then finish
-      await finishTransaction({purchase, isConsumable: true});
+      setLoading(true);
+      await GooglePay({
+        productId: payId,
+        purchaseToken: purchase.purchaseToken!,
+        ziId: currentPrice.id,
+        price: `${currentPrice.price}`,
+        currency: currentPrice.currency!,
+        restore: reStore ? 1 : 0
+      }).then(async () => {
+        await finishTransaction({purchase, isConsumable: true});
+      }).finally(() => {
+        setLoading(false);
+        Toast.removeAll();
+      });
+      setTimeout(() => {
+        Toast.show('购买成功');
+      });
     },
     onPurchaseError: (error) => {
       if (error.code !== ErrorCode.UserCancelled) {
@@ -31,14 +49,8 @@ const BecameVip = () => {
       }
     },
   });
-  // const priceStepList = [
-  //   { price: 4.88, title: '1天会员' },
-  //   { price: 8.88, title: '3天会员' },
-  //   { price: 88.88, title: '30会员' },
-  //   { price: 365, title: '365会员' },
-  // ]
   const [payId, setPayId] = useState<string>('');
-  const [priceStepList, setPriceStepList] = useState<Pay[]>([])
+  const [priceStepList, setPriceStepList] = useState<SubscriptionOffer[]>([])
   const list = [
     i18n.t("becameVip.desc_1"),
     i18n.t("becameVip.desc_2"),
@@ -48,26 +60,23 @@ const BecameVip = () => {
   ];
 
   const getPriceStepList = async () => {
-    // const result = await getPayProduct();
-    // console.log(result.data);
-    // setPayId(result.data.pay_product[0].pay_id!)
-    const payId = 'f1_subscribe_week'
-    // const intiBlb = await initConnection()
-    console.log('intiBlb', connected)
-    // console.log('result.data.pay_product[0].pay_id!', result.data.pay_product[0].pay_id!)
+    const result = await getPayProduct();
+    const payId = result.data.pay_product[0].pay_id!
+    setPayId(payId)
     try {
-      const data = await fetchProducts({skus: [payId], type: 'subs'});
-      // const data = await requestPurchase({
-      //   request: {
-      //     apple: {sku: 'product_id'},
-      //     google: {skus: [payId]},
-      //   },
-      //   type: 'in-app',
-      // });
-      console.log(data);
+      await fetchProducts({skus: [payId], type: 'subs'}).catch(() => {
+        console.log('error')
+        Toast.show('获取谷歌数据失败');
+      });
+      getReStoreProducts()
     } catch (error) {
       console.log(error);
+      Toast.show('获取谷歌数据失败');
     }
+  }
+
+  const getReStoreProducts = async () => {
+    const p = await getAvailablePurchases();
   }
 
   const currentPrice = useMemo(() => {
@@ -75,57 +84,44 @@ const BecameVip = () => {
   }, [selectedPrice, priceStepList])
 
   useEffect(() => {
-    // const purchaseUpdate = purchaseUpdatedListener((...arge) => {
-    //   console.log('purchaseUpdate', arge);
-    // })
-    // return () => {
-    //   purchaseUpdate.remove();
-    //   endConnection()
-    // };
     if (connected) {
       getPriceStepList()
     }
   }, [connected])
 
   useEffect(() => {
-    console.log('products', products)
-  }, [products])
+    console.log('subscriptions', subscriptions)
+    if (subscriptions.length) {
+      setPriceStepList(subscriptions[0].subscriptionOffers!)
+    }
+  }, [subscriptions])
 
   // 调用谷歌支付
   const onPressOut = async (repay: boolean) => {
-    // if (loading) return false;
-    // const [paymentRequest, priceOption] = await getPaymentRequest(userInfo, +currentPrice.price || 0)
-    // paymentRequest
-    //   .canMakePayment()
-    //   .then((canMakePayment) => {
-    //     if (canMakePayment) {
-          // showPaymentForm(paymentRequest).then(async (res) => {
-          //   setLoading(true)
-          //   console.log(res);
-          //   if (repay) Toast.loading('恢复购买中')
-          //   return false;
-          //   await GooglePay({
-          //     // product_id: priceOption.product_id,
-          //     // purchase_token: response.purchaseToken,
-          //     // zi_id: response.orderId,
-          //     price: `${currentPrice.price}`,
-          //     currency: priceOption.total.amount.currency,
-          //     restore: repay
-          //   }).finally(() => {
-          //     setLoading(false);
-          //     Toast.removeAll();
-          //   });
-          //   setTimeout(() => {
-          //     Toast.show('购买成功');
-          //   });
-          // });
-      //   } else {
-      //     Toast.show('Google Pay 不支持');
-      //   }
-      // })
-      // .catch((error) => {
-      //   console.log(`paymentRequest.canMakePayment() error: ${error}`);
-      // });
+    setReStore(repay);
+    if (loading) return false;
+    // await requestPurchase({
+    //   request: {
+    //     apple: {sku: currentPrice.id},
+    //     google: {skus: [payId], obfuscatedAccountIdAndroid: userInfo.uid! },
+    //   },
+    //   type: 'in-app',
+    // });
+    await requestPurchase({
+      request: {
+        apple: {sku: currentPrice.id},
+        google: {
+          skus: [payId],
+          obfuscatedAccountId: userInfo.uid,
+          subscriptionOffers:
+            priceStepList.map((offer) => ({
+              sku: payId,
+              offerToken: offer.offerTokenAndroid!,
+            })) || [],
+        },
+      },
+      type: 'subs',
+    })
   }
 
   useEffect(() => {
@@ -141,6 +137,14 @@ const BecameVip = () => {
       )
     })
   }, []);
+
+  useEffect(() => {
+    if (currentPrice) {
+      // requestSubscription(currentPrice.id)
+    }
+  }, [
+    currentPrice
+  ])
 
   const Warp: FC<{ children: React.ReactNode, index: number }> = ({ children, index }) => {
     if (selectedPrice === index) {
@@ -189,7 +193,7 @@ const BecameVip = () => {
               <TouchableOpacity key={`${index}`} onPress={() => setSelectedPrice(index)}>
                 <Warp index={index}>
                   <Flex justify='between' align='center' style={[{ height: '100%' }]}>
-                    <Text style={styles.priceTitle}>{item.tip}</Text>
+                    <Text style={styles.priceTitle}>{item.period?.unit}</Text>
                     <Flex align='baseline'>
                       <Text style={styles.priceUnit}>¥</Text>
                       <Text style={styles.priceText}>{item.price || 0}</Text>

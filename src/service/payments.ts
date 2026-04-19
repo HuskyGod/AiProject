@@ -15,7 +15,7 @@ export const GooglePay = (option: {
   ziId: string,
   price: string,
   currency: string,
-  restore: boolean
+  restore: 1 | 0
 }) => {
   const formData = new FormData();
   formData.append("productId", option.productId);

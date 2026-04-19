@@ -1,6 +1,7 @@
 import { Alert, StyleSheet, Text, View } from 'react-native'
 import React, { useEffect } from 'react'
 import { ErrorCode, useIAP } from 'react-native-iap';
+import { getPayProduct } from '../../service/payments';
 
 const TestBeCameVip = () => {
   const {connected, subscriptions, getActiveSubscriptions, fetchProducts, requestPurchase, finishTransaction} =
@@ -18,34 +19,13 @@ const TestBeCameVip = () => {
 
 
   const getPriceStepList = async () => {
-    // const result = await getPayProduct();
-    // console.log(result.data);
-    // setPayId(result.data.pay_product[0].pay_id!)
+    const result = await getPayProduct();
+    setPayId(result.data.pay_product[0].pay_id!)
     const payId = 'f1_subscribe_week'
-    // const intiBlb = await initConnection()
     console.log('intiBlb subs', payId, connected)
-    // console.log('result.data.pay_product[0].pay_id!', result.data.pay_product[0].pay_id!)
     try {
-      await fetchProducts({skus: ['vip-year-plan', "vip-month-plan", "vip-week-plan"], type: 'subs'});
-      const data = await getActiveSubscriptions();
-      console.log('data', data)
-      // const data = await fetchProducts({skus: [payId], type: 'subs'});
-      // const subscription = subscriptions[0];
-      // const data = await requestPurchase({
-      //   request: {
-      //     apple: {sku: 'premium_monthly'},
-      //     google: {
-      //       skus: ['premium_monthly'],
-      //       subscriptionOffers:
-      //         subscription.subscriptionOfferDetailsAndroid?.map((offer) => ({
-      //           sku: subscription.id,
-      //           offerToken: offer.offerToken,
-      //         })) || [],
-      //     },
-      //   },
-      //   type: 'subs',
-      // })
-      console.log(data);
+      const data = await fetchProducts({skus: [payId], type: 'subs'});
+      console.log('data', data);
     } catch (error) {
       Alert.alert('Error');
       console.log(error);
