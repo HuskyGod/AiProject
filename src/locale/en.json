@@ -81,7 +81,9 @@
     "saveImageError": "An error occurred while saving the image",
     "loadingUserInfo": "Loading user information",
     "to": "Go to",
-    "needLogin": "You need to log in to continue"
+    "needLogin": "You need to log in to continue",
+    "subscribeSuccess": "Subscription successful",
+    "googlePayError": "Your current Google Pay environment is abnormal"
   },
   "becameVip": {
     "desc_1": "Unlimited usage requires VIP membership",

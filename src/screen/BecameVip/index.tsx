@@ -1,7 +1,7 @@
 import { Alert, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React, { FC, useContext, useEffect, useMemo, useState } from 'react'
 import styles from './style'
-import { Flex, Toast } from '@ant-design/react-native';
+import { Flex, Modal, Toast } from '@ant-design/react-native';
 import CustomButton from '../../component/Button';
 import { adaptWidth } from '../../utils/responsive_utils';
 import LinearGradient from 'react-native-linear-gradient';
@@ -11,7 +11,7 @@ import { Pay } from '../../model/PayProduct';
 import getPaymentRequest from '../../utils/GooglePlay';
 import UserContext from '../../context/userInfo';
 import { PaymentRequest } from '@google/react-native-make-payment';
-import { ErrorCode,  SubscriptionOffer, useIAP } from 'react-native-iap';
+import { ErrorCode,  getAvailablePurchases,  Purchase,  SubscriptionOffer, useIAP } from 'react-native-iap';
 import { i18n } from '../../utils/i18';
 
 const BecameVip = () => {
@@ -19,33 +19,26 @@ const BecameVip = () => {
   const userInfo = useContext(UserContext)
   const [loading, setLoading] = useState(false);
   const [selectedPrice, setSelectedPrice] = useState(0);
-  const [reStore, setReStore] = useState(false);
-  const {connected, subscriptions, fetchProducts, getAvailablePurchases, requestPurchase, finishTransaction} =
+  // const [purchase, setPurchase] = useState<Purchase>();
+  const {connected, subscriptions, fetchProducts, requestPurchase, finishTransaction} =
   useIAP({
     onPurchaseSuccess: async (purchase) => {
       console.log('Purchase successful:', purchase);
+      onPayFromToken(purchase, false)
       // Validate on your server, then finish
-      setLoading(true);
-      await GooglePay({
-        productId: payId,
-        purchaseToken: purchase.purchaseToken!,
-        ziId: currentPrice.id,
-        price: `${currentPrice.price}`,
-        currency: currentPrice.currency!,
-        restore: reStore ? 1 : 0
-      }).then(async () => {
-        await finishTransaction({purchase, isConsumable: true});
-      }).finally(() => {
-        setLoading(false);
-        Toast.removeAll();
-      });
-      setTimeout(() => {
-        Toast.show('购买成功');
-      });
+      
     },
     onPurchaseError: (error) => {
       if (error.code !== ErrorCode.UserCancelled) {
         Alert.alert('Error', error.message);
+      }
+    },
+    onError: (error) => {
+      if (error.message.includes("facebook::jni::JniException error")) {
+        // Modal.alert(i18n.t("common.hint"), i18n.t("toast.googlePayError"));
+        Modal.alert(i18n.t("common.hint"), i18n.t("toast.googlePayError"), [
+          { text: i18n.t("toast.confirm"), style: 'cancel' }
+        ])
       }
     },
   });
@@ -59,26 +52,74 @@ const BecameVip = () => {
     i18n.t("becameVip.desc_5")
   ];
 
+  // 获取订阅列表
   const getPriceStepList = async () => {
     const result = await getPayProduct();
     const payId = result.data.pay_product[0].pay_id!
     setPayId(payId)
     try {
+      // 获取账号是否有购买过订阅
+      getReStoreProducts(payId)
       await fetchProducts({skus: [payId], type: 'subs'}).catch(() => {
         console.log('error')
-        Toast.show('获取谷歌数据失败');
       });
-      getReStoreProducts()
     } catch (error) {
       console.log(error);
-      Toast.show('获取谷歌数据失败');
     }
   }
 
-  const getReStoreProducts = async () => {
-    const p = await getAvailablePurchases();
+  // 通过token调后端订阅
+  const onPayFromToken = async (purchase: Purchase, reStore: boolean) => {
+    setLoading(true);
+    await GooglePay({
+        productId: payId,
+        purchaseToken: purchase.purchaseToken!,
+        ziId: currentPrice.id,
+        price: `${currentPrice.price}`,
+        currency: currentPrice.currency!,
+        restore: reStore ? 1 : 0
+      }).then(async () => {
+        await finishTransaction({purchase, isConsumable: true});
+        setTimeout(() => {
+          Toast.show(i18n.t("toast.subscribeSuccess"));
+          userInfo.reload();
+          navigation.goBack();
+        });
+      }).finally(() => {
+        setLoading(false);
+        Toast.removeAll();
+      });
+  };
+
+  // 获取账号是否有购买过订阅 (买过才能购买产品)
+  const getReStoreProducts = async (payId: string) => {
+    const purchases = await getAvailablePurchases();
+    if (purchases && purchases.length > 0) {
+      // 2. 处理恢复的购买记录
+      purchases.map(purchase => {
+        console.log('购买记录', purchase);
+        if (purchase.productId === payId) {
+          // 解锁订阅功能
+          navigation.setOptions({
+            rightIcon: (
+              <TouchableOpacity onPress={() => onPayFromToken(purchase, true)}>
+                <Flex align='center'>
+                  <View><Image source={require('../../assets/common/reload.png')} style={styles.reloadIcon} /></View>
+                  <Text style={styles.reloadText}>{i18n.t("becameVip.restorePurchase")}</Text>
+                </Flex>
+              </TouchableOpacity>
+            )
+          })
+          console.log('恢复订阅成功');
+        }
+      })
+      // console.log('找到可购买的订阅啦');
+    } else {
+      console.log('没有恢复的订阅记录');
+    }
   }
 
+  // 当前选中的价格
   const currentPrice = useMemo(() => {
     return priceStepList[selectedPrice] || {}
   }, [selectedPrice, priceStepList])
@@ -97,16 +138,11 @@ const BecameVip = () => {
   }, [subscriptions])
 
   // 调用谷歌支付
-  const onPressOut = async (repay: boolean) => {
-    setReStore(repay);
+  const onPressOut = async (repay: boolean, purchases?: Purchase) => {
     if (loading) return false;
-    // await requestPurchase({
-    //   request: {
-    //     apple: {sku: currentPrice.id},
-    //     google: {skus: [payId], obfuscatedAccountIdAndroid: userInfo.uid! },
-    //   },
-    //   type: 'in-app',
-    // });
+    if (repay) {
+      
+    }
     await requestPurchase({
       request: {
         apple: {sku: currentPrice.id},
@@ -124,19 +160,9 @@ const BecameVip = () => {
     })
   }
 
-  useEffect(() => {
-    // getPriceStepList()
-    navigation.setOptions({
-      rightIcon: (
-        <TouchableOpacity onPress={() => onPressOut(true)}>
-          <Flex align='center'>
-            <View><Image source={require('../../assets/common/reload.png')} style={styles.reloadIcon} /></View>
-            <Text style={styles.reloadText}>{i18n.t("becameVip.restorePurchase")}</Text>
-          </Flex>
-        </TouchableOpacity>
-      )
-    })
-  }, []);
+  // useEffect(() => {
+  //   // getPriceStepList()
+  // }, []);
 
   useEffect(() => {
     if (currentPrice) {
@@ -195,15 +221,16 @@ const BecameVip = () => {
                   <Flex justify='between' align='center' style={[{ height: '100%' }]}>
                     <Text style={styles.priceTitle}>{item.period?.unit}</Text>
                     <Flex align='baseline'>
-                      <Text style={styles.priceUnit}>¥</Text>
-                      <Text style={styles.priceText}>{item.price || 0}</Text>
+                      <Text style={styles.priceUnit}>{item.displayPrice}</Text>
+                      {/* <Text style={styles.priceUnit}>¥</Text> */}
+                      {/* <Text style={styles.priceText}>{item.price || 0}</Text> */}
                     </Flex>
                   </Flex>
                 </Warp>
               </TouchableOpacity>
             ))}
           </View>
-          {priceStepList.length ? (<CustomButton loading={loading} title={`${i18n.t("becameVip.immediately")} ${currentPrice.price || 0}元`} onPressOut={() => onPressOut(false)} />) : null}
+          {priceStepList.length ? (<CustomButton loading={loading} title={`${i18n.t("becameVip.immediately")} ${currentPrice.displayPrice}`} onPressOut={() => onPressOut(false)} />) : null}
           <Flex justify='center' align='center' style={{ marginVertical: adaptWidth(30) }}>
             <Text style={styles.agreementText}>{i18n.t("becameVip.iHaveAgreed")}</Text>
             <TouchableOpacity><Text style={styles.underlineText}>{i18n.t("becameVip.userAgreement")}</Text></TouchableOpacity>

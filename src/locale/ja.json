@@ -81,7 +81,9 @@
     "saveImageError": "画像の保存中にエラーが発生しました",
     "loadingUserInfo": "ユーザー情報を読み込み中",
     "to": "移動",
-    "needLogin": "操作を続けるにはログインが必要です"
+    "needLogin": "操作を続けるにはログインが必要です",
+    "subscribeSuccess": "登録完了",
+    "googlePayError": "現在のGoogle Pay環境に異常があります"
   },
   "becameVip": {
     "desc_1": "無制限使用にはVIPメンバーシップが必要です",

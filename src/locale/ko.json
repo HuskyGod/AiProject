@@ -81,7 +81,9 @@
     "saveImageError": "이미지 저장 중 오류 발생",
     "loadingUserInfo": "사용자 정보를 불러오는 중",
     "to": "이동",
-    "needLogin": "계속하려면 로그인해야 합니다"
+    "needLogin": "계속하려면 로그인해야 합니다",
+    "subscribeSuccess": "구독 성공",
+    "googlePayError": "현재 Google Pay 환경에 문제가 있습니다"
   },
   "becameVip": {
     "desc_1": "무제한 사용에는 VIP 멤버십이 필요합니다",

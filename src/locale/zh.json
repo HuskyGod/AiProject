@@ -81,7 +81,9 @@
     "saveImageError": "保存图片时发生错误",
     "loadingUserInfo": "获取用户信息中",
     "to": "跳转",
-    "needLogin": "你需要登录才能继续操作"
+    "needLogin": "你需要登录才能继续操作",
+    "subscribeSuccess": "订阅成功",
+    "googlePayError": "您当前的Google支付环境异常"
   },
   "becameVip": {
     "desc_1": "需要会员功能不限量使用",

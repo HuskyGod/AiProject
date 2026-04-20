@@ -82,6 +82,8 @@
     "loadingUserInfo": "Cargando información del usuario",
     "to": "Ir a",
     "needLogin": "Necesitas iniciar sesión para continuar",
+    "subscribeSuccess": "Suscripción exitosa",
+    "googlePayError": "El entorno actual de Google Pay es anormal"
   },
   "becameVip": {
     "desc_1": "El uso ilimitado requiere membresía VIP",
