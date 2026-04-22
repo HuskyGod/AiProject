@@ -1,7 +1,33 @@
-import { Toast } from "@ant-design/react-native";
+import { Modal, Toast } from "@ant-design/react-native";
 import { getItem } from "./storage";
 import DeviceInfo from "react-native-device-info";
 import RNFetchBlob from "rn-fetch-blob";
+import { ERROR_LIST, LINK_VIP_CODE, SHOW_ERROR_MESSAGE_CODE, SHOW_ERROR_MODAL_CODE } from "../const";
+import { i18n } from "./i18";
+import navigation from "./navigation"
+
+// 处理错误状态
+export const handleError = (error: any) => {
+  console.log('handleError', error);
+  if (error.err_no === SHOW_ERROR_MESSAGE_CODE) {
+    Toast.removeAll();
+    setTimeout(() => Toast.show(error.err_msg), 50);
+  }
+  if (error.err_no === SHOW_ERROR_MODAL_CODE) {
+    Toast.removeAll();
+    Modal.alert(i18n.t("common.hint"), error.err_msg, [
+      {
+        text: i18n.t("toast.confirm"),
+        style: 'cancel'
+      },
+    ])
+  }
+  if (error.err_no === LINK_VIP_CODE) {
+    Toast.removeAll();
+    navigation.navigate('BecameVip');
+  }
+  return Promise.reject(error);
+}
 
 const fetchRequire = async (url: string, option: RequestInit) => {
   const token = await getItem('token');
@@ -31,8 +57,22 @@ const fetchRequire = async (url: string, option: RequestInit) => {
     return res.json()
   }).then((res) => {
     console.log('require success', url, res)
-    if (res.err_no > 0) {
-      Toast.show(res.err_msg);
+    // if (res.err_no === 1003) {
+    //   Toast.removeAll();
+    //   setTimeout(() => {
+    //     Toast.show(res.err_msg);
+    //   }, 50);
+    //   return Promise.reject(res);
+    // }
+    // if (res.err_no === 1003) {
+    //   Toast.removeAll();
+    //   setTimeout(() => {
+    //     Toast.show(res.err_msg);
+    //   }, 50);
+    //   return Promise.reject(res);
+    // }
+    if (ERROR_LIST.includes(res.err_no)) {
+      handleError(res);
       return Promise.reject(res);
     }
     return Promise.resolve(res);

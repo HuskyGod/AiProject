@@ -64,14 +64,13 @@ export const showSelectVideo: () => Promise<Asset> = () => {
 }
 
 // 上传图片模板 1：模板 2：人脸图
-export const uploadImageWithTemplate = (type: 1 | 2, afterSelect?: (res: Asset) => void) => {
-  return showImagePicker().then((res) => {
-    const formdata = new FormData();
-    formdata.append("img_type", `${type}`);
-    afterSelect && afterSelect(res);
-    formdata.append("image", { ...res, name: res.fileName, size: res.fileSize });
-    return UpLoadImage(formdata);
-  })
+export const uploadImageWithTemplate = async (type: 1 | 2, afterSelect?: (res: Asset) => void) => {
+  const res = await showImagePicker()
+  const formdata = new FormData();
+  formdata.append("img_type", `${type}`);
+  afterSelect && afterSelect(res);
+  formdata.append("image", { ...res, name: res.fileName, size: res.fileSize });
+  return UpLoadImage(formdata);
 }
 
 // 上传图片模板
@@ -127,19 +126,19 @@ export async function saveImageToAlbum(url: string, fileName: string, cb?: () =>
     };
 
     const ret = await RNFS.downloadFile(options);
-    const loading = Toast.loading(i18n.t("toast.saveImageing"))
+    const loading = Toast.loading({ content: i18n.t("toast.saveImageing"), duration: 0 })
     ret.promise.then((res) => {
       if (res && res.statusCode === 200) {
         console.log('res', res, downloadDest);
         const promise = CameraRoll.save(`file://${downloadDest}`);
         promise.then((result) => {
-          Toast.removeAll()
+          Toast.remove(loading);
           cb && cb()
           setTimeout(() => Toast.show(i18n.t("toast.saveImageSuccess")), 50);
           // Alert.alert('成功', '图片已保存至相册');
         }).catch((error) => {
           console.log(error)
-          Toast.removeAll()
+          Toast.remove(loading);
           cb && cb()
           // Alert.alert('失败', '保存失败');
           setTimeout(() => Toast.fail(i18n.t("toast.saveFail")), 50);
@@ -147,7 +146,7 @@ export async function saveImageToAlbum(url: string, fileName: string, cb?: () =>
       }
     }).catch((err) => {
       console.log(err);
-      Toast.removeAll()
+      Toast.remove(loading);
       setTimeout(() => Toast.fail(i18n.t("toast.downloadImageError")), 500);
     });
     return ret;
