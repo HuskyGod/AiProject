@@ -218,6 +218,21 @@ const CreateAi = () => {
     return (videoFaceType === 2 ? !templateInfo?.id : false) || !videoInfo || !targetInfo || !currentChannel;
   }, [currentType, templateInfo, targetInfo, currentChannel, videoFaceType])
 
+  // 提示错误信息
+  const errorMessage = useMemo(() => {
+    if (!targetInfo) {
+      return i18n.t("toast.uploadImage")
+    }
+    if ((currentType === 1 && !templateInfo?.id) || (currentType === 2 && !videoInfo)) {
+      return i18n.t("toast.uploadTemplate")
+    }
+    // 上传视频时又选择类型为多个人脸需要上传单人脸图
+    if (!templateInfo?.id && currentType === 2 && videoFaceType === 2) {
+      return i18n.t("toast.uploadTemplateFace")
+    }
+    return ""
+  }, [videoFaceType, targetInfo])
+
   // 获取价格 '获取渠道信息中'
   const getPrice = async () => {
     Toast.loading(i18n.t("createAI.channelInformationing"));
@@ -332,7 +347,7 @@ const CreateAi = () => {
       {/* 按钮 */}
       <View style={{ width: '100%', position: 'relative' }}>
         {price?.price === 0 ? (<Image style={style.free} source={require('../../assets/ai/active-free.png')} />) : null}
-        <View style={style.btnBox}><CustomButton loading={loading} disable={!!disbaleButton} title={i18n.t("createAI.startToCreate")} onPressOut={onPress} /></View>
+        <View style={style.btnBox}><CustomButton errorMeesage={errorMessage} loading={loading} disable={!!disbaleButton} title={i18n.t("createAI.startToCreate")} onPressOut={onPress} /></View>
       </View>
     </Flex>
   )

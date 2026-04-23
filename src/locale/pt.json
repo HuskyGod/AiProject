@@ -83,7 +83,10 @@
     "to": "Ir para",
     "needLogin": "Você precisa fazer login para continuar",
     "subscribeSuccess": "Assinatura bem-sucedida",
-    "googlePayError": "O ambiente atual do Google Pay está anormal"
+    "googlePayError": "O ambiente atual do Google Pay está anormal",
+    "uploadImage": "Por favor, faça o upload de uma imagem do rosto",
+    "uploadTemplate": "Por favor, faça o upload do modelo",
+    "uploadTemplateFace": "Por favor, faça o upload de uma imagem de um único rosto correspondente ao modelo"
   },
   "becameVip": {
     "desc_1": "Uso ilimitado requer assinatura VIP",

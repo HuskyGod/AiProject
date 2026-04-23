@@ -83,7 +83,10 @@
     "to": "이동",
     "needLogin": "계속하려면 로그인해야 합니다",
     "subscribeSuccess": "구독 성공",
-    "googlePayError": "현재 Google Pay 환경에 문제가 있습니다"
+    "googlePayError": "현재 Google Pay 환경에 문제가 있습니다",
+    "uploadImage": "얼굴 사진을 업로드해주세요",
+    "uploadTemplate": "템플릿을 업로드해주세요",
+    "uploadTemplateFace": "템플릿에 해당하는 단일 얼굴 사진을 업로드해주세요"
   },
   "becameVip": {
     "desc_1": "무제한 사용에는 VIP 멤버십이 필요합니다",

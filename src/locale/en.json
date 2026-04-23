@@ -83,7 +83,10 @@
     "to": "Go to",
     "needLogin": "You need to log in to continue",
     "subscribeSuccess": "Subscription successful",
-    "googlePayError": "Your current Google Pay environment is abnormal"
+    "googlePayError": "Your current Google Pay environment is abnormal",
+    "uploadImage": "Please upload a face image",
+    "uploadTemplate": "Please upload the template",
+    "uploadTemplateFace": "Please upload a single face image corresponding to the template"
   },
   "becameVip": {
     "desc_1": "Unlimited usage requires VIP membership",

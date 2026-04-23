@@ -83,7 +83,10 @@
     "to": "移動",
     "needLogin": "操作を続けるにはログインが必要です",
     "subscribeSuccess": "登録完了",
-    "googlePayError": "現在のGoogle Pay環境に異常があります"
+    "googlePayError": "現在のGoogle Pay環境に異常があります",
+    "uploadImage": "顔画像をアップロードしてください",
+    "uploadTemplate": "テンプレートをアップロードしてください",
+    "uploadTemplateFace": "テンプレートに対応する単一の顔画像をアップロードしてください"
   },
   "becameVip": {
     "desc_1": "無制限使用にはVIPメンバーシップが必要です",

@@ -38,8 +38,8 @@ const fetchRequire = async (url: string, option: RequestInit) => {
     header["jwt-token"] = `${token}`;
   }
   if (languageTag) {
-    // header["Accept-Language"] = `${languageTag}`;
-    header["Accept-Language"] = `zh-CN`;
+    header["Accept-Language"] = `${languageTag}`;
+    // header["Accept-Language"] = `zh-CN`;
   }
   if (appid) {
     header["appid"] = `${appid}`;

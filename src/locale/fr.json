@@ -83,7 +83,10 @@
     "to": "Aller à",
     "needLogin": "Vous devez vous connecter pour continuer",
     "subscribeSuccess": "Abonnement réussi",
-    "googlePayError": "L'environnement Google Pay actuel est anormal"
+    "googlePayError": "L'environnement Google Pay actuel est anormal",
+    "uploadImage": "Veuillez télécharger une image du visage",
+    "uploadTemplate": "Veuillez télécharger le modèle",
+    "uploadTemplateFace": "Veuillez télécharger une image d'un seul visage correspondant au modèle"
   },
   "becameVip": {
     "desc_1": "L'utilisation illimitée nécessite l'adhésion VIP",

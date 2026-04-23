@@ -83,7 +83,10 @@
     "to": "الانتقال",
     "needLogin": "يجب أن تسجل الدخول للمتابعة",
     "subscribeSuccess": "تم الاشتراك بنجاح",
-    "googlePayError": "بيئة Google Pay الحالية غير صالحة"
+    "googlePayError": "بيئة Google Pay الحالية غير صالحة",
+    "uploadImage": "يرجى تحميل صورة الوجه",
+    "uploadTemplate": "يرجى تحميل القالب",
+    "uploadTemplateFace": "يرجى تحميل صورة وجه واحدة مطابقة للقالب"
   },
   "becameVip": {
     "desc_1": "الاستخدام غير المحدود يتطلب عضوية مميزة",

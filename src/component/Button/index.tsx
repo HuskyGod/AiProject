@@ -1,7 +1,7 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React, { FC } from 'react'
 import LinearGradient from 'react-native-linear-gradient'
-import { ActivityIndicator, ButtonProps, Flex } from '@ant-design/react-native'
+import { ActivityIndicator, ButtonProps, Flex, Toast } from '@ant-design/react-native'
 import styles from './style'
 import { adaptWidth } from '../../utils/responsive_utils'
 import currentTheme from '../../../theme'
@@ -10,7 +10,8 @@ interface Props extends ButtonProps {
   disable?: boolean
   loading?: boolean
   title?: string,
-  size?: "small" | "large"
+  size?: "small" | "large",
+  errorMeesage?: string
 }
 const CustomButton: FC<Props> = (props) => {
   const height = props.size === "small" ? 70 : 100
@@ -18,7 +19,12 @@ const CustomButton: FC<Props> = (props) => {
   const borderRadius = props.size === "small" ? 50 : 50
   // 按钮
   const onPress: ButtonProps['onPressOut'] = (...arge) => {
-    if (props.disable) return false;
+    if (props.disable) {
+      if (props.errorMeesage) {
+        Toast.show(props.errorMeesage)
+      }
+      return false
+    };
     if (props.loading) return false;
     props.onPressOut && props.onPressOut(...arge);
   }
