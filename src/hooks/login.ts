@@ -38,16 +38,16 @@ export const useUserInfoHook = () => {
   };
 
   const getUserInfo = async (id?: string, name?: string) => {
-    Toast.loading(i18n.t("toast.loadingUserInfo"))
-      loginOrGetUseInfo({ openid: id || deviceId, deviceName: name || deviceName }).then((data) => {
-        Toast.removeAll();
-        // console.log('登录成功')
-        // data.data.jwt_token
-        setItem('token', data.data.jwt_token as string)
-        setUserInfo(data.data)
-        console.log('获取数据成功', data)
-        setLoading(false);
-      })
+    const loading = Toast.loading({ content: i18n.t("toast.loadingUserInfo"), duration: 0 })
+    loginOrGetUseInfo({ openid: id || deviceId, deviceName: name || deviceName }).then((data) => {
+      Toast.remove(loading);
+      // console.log('登录成功')
+      // data.data.jwt_token
+      setItem('token', data.data.jwt_token as string)
+      setUserInfo(data.data)
+      console.log('获取数据成功', data)
+      setLoading(false);
+    })
   }
   
   useEffect(() => {

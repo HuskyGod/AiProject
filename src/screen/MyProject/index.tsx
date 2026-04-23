@@ -10,8 +10,10 @@ import { JobList } from '../../model/JobList'
 import { chunkArray } from '../../utils'
 import TabView from '../../component/Tab'
 import { i18n } from '../../utils/i18'
+import { useNavigation } from '@react-navigation/native'
 
 const Project: FC<{ item: JobList, reload: (value: boolean) => void }> = ({ item, reload }) => {
+  const navigation = useNavigation();
   const textList = useMemo(() => { 
     if (item.status_code === 2) {
       const result = [
@@ -61,8 +63,14 @@ const Project: FC<{ item: JobList, reload: (value: boolean) => void }> = ({ item
     ])
   }
 
+  const onPress = () => {
+    if (item.status_code === 1) {
+      navigation.navigate('ProjectDetails', { orderId: item.order_id });
+    }
+  }
+
   return (
-    <View style={style.container}>
+    <TouchableOpacity onPress={onPress} style={style.container}>
       <Flex style={style.configBox}>
         {/* {item.status_code === 1 && item.result_type === 2 && (
           <TouchableOpacity style={style.configItem}>
@@ -99,7 +107,7 @@ const Project: FC<{ item: JobList, reload: (value: boolean) => void }> = ({ item
           ))
         }
       </View>
-    </View>
+    </TouchableOpacity>
   )
 }
 

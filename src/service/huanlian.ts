@@ -92,7 +92,7 @@ export const ImageRongHe = (option: { tongdao: number | string, template_id: num
   formData.append('template_id', option.template_id);
   formData.append('target_id', option.target_id);
   formData.append('face_match_list', JSON.stringify([option.face_match_list]));
-  return postFromData('/huanlian/ImageRongHe/', formData);
+  return postFromData<{ order_id: string }>('/huanlian/ImageRongHe/', formData);
 }
 
 // 视频换脸开始
@@ -105,7 +105,7 @@ export const VideoRongHe = (option: { ref_id?: number | string, tongdao: number 
     formData.append('ref_id', option.ref_id);
   }
   formData.append('select_target_face_info', JSON.stringify(option.select_target_face_info));
-  return postFromData('/huanlian/VideoRongHe/', formData);
+  return postFromData<{ order_id: string }>('/huanlian/VideoRongHe/', formData);
 }
 
 // 获取变清晰渠道

@@ -1,8 +1,9 @@
 import { Image, ImageBackground, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import style from './style'
+import { Image as ImageType } from '../../model/HomeInfo' 
 import { Carousel, Flex, Icon, ViewProps } from '@ant-design/react-native'
-import { adaptHeight, adaptWidth } from '../../utils/responsive_utils'
+import { adaptWidth } from '../../utils/responsive_utils'
 import { useNavigation } from '@react-navigation/native'
 import UserContext from '../../context/userInfo'
 import { getHomeInfo } from '../../service/huanlian'
@@ -91,17 +92,17 @@ const Home = () => {
 
   // 轮播滚动项目
   const CarouselList = useMemo(() => {
-    const list = [] as { type: number, title: string, images: (HomeInfo['fashion_images'])[] }[];
+    const list = [] as { type: 1 | 2, title: string, images: (HomeInfo['fashion_images'])[] }[];
     // 流行图片
     const fashionImage = {
       title: i18n.t("home.fashionImage"),
-      type: 1,
+      type: 1 as 1 | 2,
       images: chunkArray(homeInfo.fashion_images.splice(0, 4), 2)
     }
     // 流行视频
     const fashionVideo = {
       title: i18n.t("home.fashionVideo"),
-      type: 2,
+      type: 2 as 1 | 2,
       images: chunkArray(homeInfo.fashion_videos.splice(0, 4), 2)
     }
     if (fashionImage.images.length) {
@@ -132,7 +133,7 @@ const Home = () => {
   }, [homeInfo]);
 
   // 跳转AI生成页面
-  const onLink = (child: (Image | Video) & { type: 1 | 2 }) => {
+  const onLink = (child: (ImageType) & { type: 1 | 2 }) => {
     navigation.navigate('CreateAi', child)
   }
 

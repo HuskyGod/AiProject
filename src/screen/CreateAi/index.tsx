@@ -6,7 +6,6 @@ import style from './style'
 import LinearGradient from 'react-native-linear-gradient'
 import { adaptWidth } from '../../utils/responsive_utils'
 import CustomButton from '../../component/Button'
-import a from '@ant-design/react-native/lib/modal/alert'
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native'
 import { getAbilityImageRonghePrice, getAbilityVideoRonghePrice, getImageChannel, getVideoChannel, ImageRongHe, VideoRongHe } from '../../service/huanlian'
 import { Channl } from '../../model/Channl'
@@ -255,6 +254,10 @@ const CreateAi = () => {
         template_id: templateInfo?.id!,
         target_id: targetInfo?.id!,
         face_match_list: { select_target_face_info: currentSelectTarget.face_rect, select_muban_face_info: currentSelect.face_rect }
+      }).then(({ data }) => {
+        if (data?.order_id) {
+          navigation.navigate('ProjectDetails', { orderId: data.order_id });
+        }
       }).finally(() => setLoading(false));
     } else {
       await VideoRongHe({
@@ -263,9 +266,13 @@ const CreateAi = () => {
         target_id: targetInfo?.id!,
         select_target_face_info: currentSelectTarget.face_rect,
         ref_id: videoFaceType === 2 ? templateInfo?.id : undefined
+      }).then(({ data }) => {
+        if (data) {
+          navigation.navigate('MyProject');
+        }
       }).finally(() => setLoading(false));
     }
-    navigation.goBack();
+    // navigation.goBack();
   }
 
   useEffect(() => {

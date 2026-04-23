@@ -7,10 +7,7 @@ import { adaptWidth } from '../../utils/responsive_utils';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { getPayProduct, GooglePay } from '../../service/payments';
-import { Pay } from '../../model/PayProduct';
-import getPaymentRequest from '../../utils/GooglePlay';
 import UserContext from '../../context/userInfo';
-import { PaymentRequest } from '@google/react-native-make-payment';
 import { ErrorCode,  getAvailablePurchases,  Purchase,  SubscriptionOffer, useIAP } from 'react-native-iap';
 import { i18n } from '../../utils/i18';
 
